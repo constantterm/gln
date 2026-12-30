@@ -23,9 +23,9 @@ One exit from this directory is [NumberFields/AllDegrees/Vojta/ExplicitBounds/St
 The [binary form stage](NumberFields/BinaryForm/Statement.lean#L11) takes a root certificate, size hypotheses and a bound $k$. For every prime $p$ above that bound and each choice of local data and nonnegative weights, it asks for an exponent vector. Writing $B$ for `sizeBound`, $V$ for the specified stage space and a bar for the reduction in the source, the size constraint and the witness have the form
 
 $$
- B(d,q,r,s,l,m,\kappa)\le k\lt p,
- \qquad \exists e\in\mathbb N^d,\quad
- \overline{\prod_{i=1}^d X_{\mathrm{numer},i}^{e_i}}\in V.
+B(d,q,r,s,l,m,\kappa)\le k\lt p,
+\qquad \exists e\in\mathbb N^d,\quad
+\overline{\prod_{i=1}^d X_{\mathrm{numer},i}^{e_i}}\in V.
 $$
 
 The order allows $e$ to depend on the prime and the weights. Swapping those quantifiers would ask for a simultaneous certificate.

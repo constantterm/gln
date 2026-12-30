@@ -23,7 +23,7 @@ One exit from this directory is [ProPReciprocityLaw/Statement](ProPReciprocityLa
 [HasGoodReduction](PadicSection/Statement.lean#L12) asks for a valuation subring $V$ of $F$ extending the prescribed valuation on the base. If $i$ denotes the composite through $k$, the same $V$ must satisfy both tests
 
 $$
-\forall a\in\mathbb Q_p,\quad i(a)\in V\quad \Longleftrightarrow\quad |a|_p\le 1,
+\forall a\in\mathbb Q_p,\quad i(a)\in V\quad \Longleftrightarrow\quad \lvert a\rvert_p\le 1,
 \qquad g(k,F)\le g_{\mathrm{res}}(V).
 $$
 
