@@ -1,3 +1,0 @@
-import GaussianModel.QuaternionForms.Rings.TensorPowers
-import GaussianModel.QuaternionForms.Rings.Subring
-import GaussianModel.QuaternionForms.Rings.RightIdeal

@@ -1,3 +1,0 @@
-import GaussianModel.QuaternionForms.Disc.ChangeOfGroup.GreenMeasure
-import GaussianModel.QuaternionForms.Disc.ChangeOfGroup.GenericPoints
-import GaussianModel.QuaternionForms.Disc.Potential.Theorems

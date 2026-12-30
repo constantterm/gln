@@ -1,2 +1,0 @@
-import GaussianModel.RationalPoints.Construction.Configurations.CycleExpansion
-import GaussianModel.RationalPoints.Construction.Configurations.Variance

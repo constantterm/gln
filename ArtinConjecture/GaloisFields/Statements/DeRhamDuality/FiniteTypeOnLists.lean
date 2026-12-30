@@ -1,6 +1,0 @@
-import ArtinConjecture.GaloisFields.Statements.DeRhamDuality.FiniteDimensionality
-import ArtinConjecture.GaloisFields.Statements.LocallySymmetricSpaces.FiniteFreeResolution
-set_option autoImplicit false
-namespace ArtinGalois.ListCohomologyFiniteness
-def ListFinitenessOfArithResolution : Prop := ArtinGalois.ArithmeticFiniteResolution.ArithRes → ArtinGalois.DeRhamListComparison.ListFinG
-end ArtinGalois.ListCohomologyFiniteness

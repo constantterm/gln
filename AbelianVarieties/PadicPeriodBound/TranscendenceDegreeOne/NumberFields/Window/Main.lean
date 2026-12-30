@@ -1,7 +1,0 @@
-import AbelianVarieties.PadicPeriodBound.TranscendenceDegreeOne.NumberFields.Window.AtFixedPlace
-import AbelianVarieties.PadicPeriodBound.TranscendenceDegreeOne.Heights.SmallIndexReductions.Main
-import AbelianVarieties.PadicPeriodBound.TranscendenceDegreeOne.Lattices.LengthsOfValues.Main
-
-namespace TranscendenceDegreeOne.E
-theorem window_proposition : FixedPlaceWindowProperty := freeGeneratorClaim_of_lemmas window_at_fixed_place (wg_of small_index_reduction freePointLengthStatement_holds lengths_of_values_general_point)
-end TranscendenceDegreeOne.E

@@ -1,7 +1,0 @@
-import ArtinConjecture.GaloisFields.AutomorphicForms.ThetaComponents.LocalComponentsReduction
-import ArtinConjecture.GaloisFields.Statements.ConditionalForms.Part19
-set_option autoImplicit false
-
-theorem ArtinGalois.ConditionalImplications.localComponentsOfIsoAndSmooth_holds : ArtinGalois.ConditionalImplications.LocalComponentsOfIsoAndSmooth := by
-  unfold ArtinGalois.ConditionalImplications.LocalComponentsOfIsoAndSmooth
-  exact ArtinGaloisProofs.LocalComponentTransfer.assemble

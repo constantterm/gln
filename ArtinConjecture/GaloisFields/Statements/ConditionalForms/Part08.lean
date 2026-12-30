@@ -1,7 +1,0 @@
-import ArtinConjecture.GaloisFields.Statements.Slices.UniformOrderCentralCharacter
-import ArtinConjecture.GaloisFields.Statements.ThetaSystems.InfinitesimalCentralCharacter
-import ArtinConjecture.GaloisFields.Statements.ThetaSystems.ArchimedeanRegularity
-set_option autoImplicit false
-namespace ArtinGalois.ConditionalImplications
-def CentralCharacterOfArchRegularity : Prop := ArtinGalois.BaseChangeLemmaOfInputs.CenInf → ArtinGalois.BaseChangeLemmaOfInputs.ConjStd → ArtinGalois.AutomorphicHeckeAnalysis.Th.ArchReg → ArtinGalois.BaseChangeLemmaOfInputs.KSysCen
-end ArtinGalois.ConditionalImplications

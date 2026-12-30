@@ -1,5 +1,0 @@
-import ArtinConjecture.GaloisFields.Topology.TruncationTriangulation.RestrictionFromNeighbourhood
-set_option autoImplicit false
-theorem ArtinGalois.NeighbourhoodTriangulation.geometryOfNeighbourhoodTriang_holds : ArtinGalois.NeighbourhoodTriangulation.GeometryOfNeighbourhoodTriang := by
-  unfold ArtinGalois.NeighbourhoodTriangulation.GeometryOfNeighbourhoodTriang
-  exact fun h => ArtinGaloisProofs.TriangulationFreenessSplit.triangulation_of_nhdsTriangulation h

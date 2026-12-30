@@ -1,7 +1,0 @@
-import ArtinConjecture.GaloisFields.RealGroups.ArchimedeanTestFunction.Steps
-set_option autoImplicit false
-open Matrix MeasureTheory
-noncomputable section
-namespace ArtinGalois.EllipticWhittakerLocal
-def ArchimedeanTestFunctionOfWeak : Prop := ArchimedeanTestFunctionWeak → ArchimedeanTestFunctionExists
-end ArtinGalois.EllipticWhittakerLocal

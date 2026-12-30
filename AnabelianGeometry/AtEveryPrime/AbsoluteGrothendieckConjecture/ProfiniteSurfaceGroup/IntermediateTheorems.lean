@@ -1,9 +1,0 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.ProfiniteSurfaceGroup.IntermediateTheorems
-import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.ProfiniteSurfaceGroup.Malnormality.Main
-
-namespace AbsoluteGrothendieck.ProfiniteSurfaceGroupLocal
-variable (p : ℕ) [Fact p.Prime]
-
-theorem malnormality_holds_atEveryPrime : CuspGroupsModuloProPKernelAtEveryPrime p := Malnormality.malnormality_of_proL_quotient_atEveryPrime p largest_proL_quotient_holds
-
-end AbsoluteGrothendieck.ProfiniteSurfaceGroupLocal

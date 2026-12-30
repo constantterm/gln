@@ -1,5 +1,0 @@
-import ArtinConjecture.GaloisFields.LFunctions.IntegralInterchange.Reduction
-import ArtinConjecture.GaloisFields.LFunctions.MeanValues.BasicEstimates
-set_option autoImplicit false
-
-theorem ArtinGalois.AuxiliaryFactorMean.swap_holds : ArtinGalois.AuxiliaryFactorMean.Swap := ArtinGaloisProofs.A6Swap.swap_of_basicEstimates ArtinGalois.MeanValueTheory.basicEstimates_holds

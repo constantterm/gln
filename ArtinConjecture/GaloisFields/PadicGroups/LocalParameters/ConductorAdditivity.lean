@@ -1,7 +1,0 @@
-import ArtinConjecture.GaloisFields.Statements.RamifiedPlaces.ConductorAdditivity
-import ArtinConjecture.GaloisFields.PadicGroups.LocalParameters.ArtinConductor
-set_option autoImplicit false
-
-theorem ArtinGalois.SumConductorAdditivity.sumBC_holds : ArtinGalois.SumConductorAdditivity.SumConductorBoundOfConductors := by
-  unfold ArtinGalois.SumConductorAdditivity.SumConductorBoundOfConductors ArtinGalois.StepConductorPieces.ConductorDirectSum
-  exact ArtinGaloisProofs.sumB.conductorExponent_isSum_eq_sum

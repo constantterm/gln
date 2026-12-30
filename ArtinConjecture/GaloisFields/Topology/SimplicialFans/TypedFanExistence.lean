@@ -1,9 +1,0 @@
-import ArtinConjecture.GaloisFields.Topology.SimplicialFans.TypedFanSpreading
-import ArtinConjecture.GaloisFields.Topology.ConeFan.ProperActionOnRays
-
-set_option autoImplicit false
-
-theorem ArtinGalois.SmallRelativeCycleSubdivision.fineFanOfOrderedSubdivision_holds : ArtinGalois.SmallRelativeCycleSubdivision.FineFanOfOrderedSubdivision := by
-  unfold ArtinGalois.SmallRelativeCycleSubdivision.FineFanOfOrderedSubdivision
-  intro hK hO
-  exact ArtinGaloisProofs.OrderedFanFaceToFace.typedFan_of_componentFans (ArtinGaloisProofs.OrderedFanFaceToFace.cFanEx2_of (ArtinGaloisProofs.OrderedFanFaceToFace.oFanGen2_of hK hO) ArtinGalois.OpenConeFanExistence.stabRaysProper_holds)

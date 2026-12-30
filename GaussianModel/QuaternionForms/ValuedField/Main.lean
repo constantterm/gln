@@ -1,2 +1,0 @@
-import GaussianModel.QuaternionForms.ValuedField.Row.Results
-import GaussianModel.QuaternionForms.ValuedField.Depth.Results

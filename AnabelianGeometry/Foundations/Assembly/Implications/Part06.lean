@@ -1,5 +1,0 @@
-import AnabelianGeometry.Foundations.AbelianVarieties.ZarhinJacobians.Main
-import AnabelianGeometry.Foundations.Assembly.Hypotheses.Conjunction
-
-theorem PadicSections.G.AssembledImplicationsSixth.holds : PadicSections.G.HypothesisConjunction.ConjunctImplication :=
-  PadicSections.G.ZarhinThetaJacobians.thetaCorrespondenceImplication_holds

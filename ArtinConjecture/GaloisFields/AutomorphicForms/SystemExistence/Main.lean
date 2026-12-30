@@ -1,4 +1,0 @@
-import ArtinConjecture.GaloisFields.AutomorphicForms.SystemExistence.Assembly
-set_option autoImplicit false
-
-theorem ArtinGalois.AutomorphicHeckeAnalysis.Sx.testSystem_exists : ArtinGalois.AutomorphicHeckeAnalysis.Sx.SystemExistenceOfNormalisation := ArtinGaloisProofs.TestSystemExistence.assembleZ

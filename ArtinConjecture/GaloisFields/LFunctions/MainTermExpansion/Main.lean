@@ -1,6 +1,0 @@
-import ArtinConjecture.GaloisFields.LFunctions.MainTermExpansion.Assembly
-import ArtinConjecture.GaloisFields.LFunctions.MainTermExpansion.DiagonalMean
-set_option autoImplicit false
-
-theorem ArtinGalois.AutomorphicHeckeAnalysis.Pl.yExp3_holds : ArtinGalois.AutomorphicHeckeAnalysis.Pl.ExpansionOfRestrictedResidue :=
-  ArtinGaloisProofs.ResidueExpansionBound.yExp3_of_matchedMeanEqOne ArtinGaloisProofs.ResidueExpansionBound.matchedMeanEqOne_holds

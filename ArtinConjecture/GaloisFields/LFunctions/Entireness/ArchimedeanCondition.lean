@@ -1,8 +1,0 @@
-import ArtinConjecture.GaloisFields.Statements.RankinSelberg.ArchimedeanParameters
-import ArtinConjecture.GaloisFields.LFunctions.Entireness.ArchimedeanReduction
-set_option autoImplicit false
-
-theorem ArtinGalois.FamilyConductorBounds.localEntirenessOfArchimedeanBound_holds : ArtinGalois.FamilyConductorBounds.LocalEntirenessOfArchimedeanBound := by
-  unfold ArtinGalois.FamilyConductorBounds.LocalEntirenessOfArchimedeanBound ArtinGalois.FamilyConductorBounds.BaseChangeArchimedeanBounded
-  intro hCD hInf
-  exact ArtinGaloisProofs.entLocC.main hCD hInf

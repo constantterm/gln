@@ -1,8 +1,0 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.DeterminantFactorization.DeterminantTheorem
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.DeterminantFactorization.CuspidalDouble.OneCusp
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.DeterminantFactorization.SurfaceGroups.WeightOneMarked
-namespace AbsoluteGrothendieck.DeterminantFactorization
-variable (p : ℕ) [Fact p.Prime]
-theorem surfaceGroupKernelWithCusps_holds : SurfaceGroupPropertyKWithCusps p := CuspidalDouble.surfaceGroupKernelWithCusps_of_firstProperty p (surfaceSubgroupFirstProperty_holds p)
-theorem weightOneHomWithCusps_holds : WeightOneHomWithCusps p := ProPSurfaceGroups.gr_W1 p (surfaceGroupKernelWithCusps_holds p)
-end AbsoluteGrothendieck.DeterminantFactorization

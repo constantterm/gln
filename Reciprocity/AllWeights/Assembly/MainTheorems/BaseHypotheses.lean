@@ -1,9 +1,0 @@
-import Functoriality.SmallRank.Statements.SolubleTransfers.Statement
-import Functoriality.SmallRank.Statements.GaloisRepresentations.ConjugateSelfDual
-import Functoriality.SmallRank.Statements.Functoriality.MainTheorems
-import Functoriality.SmallRank.PadicGroups.ZelevinskyClassification.Statement02
-import Functoriality.SmallRank.EllipticCurves.HasseWeil.ReductionType
-
-def ReciprocityAllWeights.ReciprocityHypotheses : Prop := SolubleTowers.Towers ∧ UnitaryTraceFormula.GalWeak ∧ AutomorphicRepresentationsGL.SupercuspidalCorrespondenceExists ∧ TotallyRealAndCMFunctoriality.FunctorialityTheorems ∧ TotallyRealModularity.ModularityTotallyRealSubfields ∧ TotallyRealModularity.LocalFactorNonIntegralJ
-
-theorem ReciprocityAllWeights.baseRoot : ReciprocityAllWeights.ReciprocityHypotheses → ReciprocityAllWeights.ReciprocityHypotheses := id

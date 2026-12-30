@@ -1,6 +1,0 @@
-import ArtinConjecture.GaloisFields.Statements.LocalConstants.NodesWithLocalConstants
-import ArtinConjecture.GaloisFields.Statements.BaseChange.HeckeApproximation
-set_option autoImplicit false
-namespace ArtinGalois.ConditionalReductions
-def GammaQuotientOfHeckeApproximation : Prop := ArtinGalois.HeckeCharacterApproximation.HeckeApproximationReduction → ArtinGalois.LocalConstantReductions.GammaQuotientOfLocalConstants
-end ArtinGalois.ConditionalReductions

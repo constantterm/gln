@@ -1,2 +1,0 @@
-import ArtinConjecture.SolubleLayers.LinearMethod.Blocks.Basic
-import ArtinConjecture.SolubleLayers.LinearMethod.Blocks.HolomorphicPolynomials

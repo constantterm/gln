@@ -1,9 +1,0 @@
-import AutomorphicForms.UnramifiedPlaces.PotentialAutomorphy.Parameters.LFunctionLemmas
-import AutomorphicForms.UnramifiedPlaces.LocalGroups.Main
-import AutomorphicForms.UnramifiedPlaces.LocalGroups.LocalMaps
-
-namespace UnramifiedPlaces.PotentialAutomorphy
-
-theorem s_one : GeneralLinearForms.B.One := ParameterLFunctionLemmas.one_of_sig (UnramifiedPlaces.sig_of UnramifiedPlaces.weightTwoAll)
-
-end UnramifiedPlaces.PotentialAutomorphy

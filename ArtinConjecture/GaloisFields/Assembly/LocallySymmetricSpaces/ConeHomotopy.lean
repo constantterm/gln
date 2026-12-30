@@ -1,7 +1,0 @@
-import ArtinConjecture.GaloisFields.Statements.DeRhamDuality.CupProductOnCone
-import ArtinConjecture.GaloisFields.Topology.ConeHomotopy.Main
-import ArtinConjecture.GaloisFields.Assembly.LocallySymmetricSpaces.PointHomotopy
-set_option autoImplicit false
-
-theorem ArtinGalois.CupProductOnCone.alexanderWhitneyHomotopy_holds : ArtinGalois.CupProductOnCone.AlexanderWhitneyHomotopy :=
-  ArtinGalois.PointwiseConeHomotopy.alexanderWhitneyHomotopyOfPointwise_holds ArtinGalois.PointwiseConeHomotopy.pointwiseHomotopyOperator_holds

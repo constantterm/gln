@@ -1,7 +1,0 @@
-import ArtinConjecture.GaloisFields.PadicHodgeTheory.CompletionSplitting.DirectSumFiniteSupport
-set_option autoImplicit false
-
-theorem ArtinGalois.PadicHodgeTateDualityStatements.sumC_holds : ArtinGalois.PadicHodgeTateDualityStatements.CircleModuleSumAllPrimes := by
-  unfold ArtinGalois.PadicHodgeTateDualityStatements.CircleModuleSumAllPrimes
-  intro q _
-  exact ArtinGaloisProofs.DirectSumFiniteSupport.sum_main q

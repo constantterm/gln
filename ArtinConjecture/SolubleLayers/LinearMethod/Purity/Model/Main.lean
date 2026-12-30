@@ -1,8 +1,0 @@
-import ArtinConjecture.SolubleLayers.LinearMethod.Purity.Model.Holomorphy
-import ArtinConjecture.SolubleLayers.LinearMethod.Purity.Model.NormRelations
-import ArtinConjecture.SolubleLayers.LinearMethod.Purity.Model.Nonvanishing
-import ArtinConjecture.SolubleLayers.LinearMethod.Purity.Boundary.Model
-import ArtinConjecture.SolubleLayers.LinearMethod.Purity.Model.ArtinFormalism
-noncomputable section
-namespace ArtinSoluble.L.Purity₂.Mod.Point
-end ArtinSoluble.L.Purity₂.Mod.Point

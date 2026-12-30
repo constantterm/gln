@@ -1,8 +1,0 @@
-import ArtinConjecture.GaloisFields.Statements.LocallySymmetricSpaces.Comparison
-import ArtinConjecture.GaloisFields.HomologicalAlgebra.ShuffleComparison.RepresentationMatching
-set_option autoImplicit false
-open ArtinGalois.GaussianShuffleComparison in
-theorem ArtinGalois.GaussianShuffleComparison.shuffleComparison_holds : ArtinGalois.GaussianShuffleComparison.ComparisonOfGaussConvergence := by
-  unfold ArtinGalois.GaussianShuffleComparison.ComparisonOfGaussConvergence
-  intro h1 h2 h3
-  exact ArtinGaloisProofs.LabelCocycleComparison.comp_of_rest h1 h2 h3

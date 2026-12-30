@@ -1,8 +1,0 @@
-import ArtinConjecture.GaloisFields.AutomorphicForms.CyclicStep.ConductorAssembly
-import ArtinConjecture.GaloisFields.AutomorphicForms.CyclicStep.PrimeDegreePlaces
-import ArtinConjecture.GaloisFields.AutomorphicForms.CyclicStep.ConductorGlobal
-import ArtinConjecture.GaloisFields.AutomorphicForms.CyclicStep.ConductorSplitPlaces
-set_option autoImplicit false
-
-theorem ArtinGalois.StepConductorPieces.stepCondC2_holds : ArtinGalois.StepConductorPieces.StepCondC2 :=
-  ArtinGaloisProofs.stepCond2.join ArtinGaloisProofs.stepCond2.dicho ArtinGaloisProofs.stepCond2.splitB ArtinGaloisProofs.stepCond2.inducedBaseChangeMatchesTwistSum_of

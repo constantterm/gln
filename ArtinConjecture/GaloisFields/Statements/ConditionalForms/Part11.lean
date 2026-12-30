@@ -1,6 +1,0 @@
-import ArtinConjecture.GaloisFields.Statements.TestFunctions.LocalTestFunctions
-import ArtinConjecture.GaloisFields.Statements.MassFormula.SpectralMass
-set_option autoImplicit false
-namespace ArtinGalois.ConditionalImplications
-def MembershipOfSchurOrthogonality : Prop := ArtinGalois.AutomorphicHeckeAnalysis.SpectralMassPieces.SchurS → ArtinGalois.AutomorphicHeckeAnalysis.Sx.MemberLocalComponentsClaim
-end ArtinGalois.ConditionalImplications

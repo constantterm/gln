@@ -1,3 +1,0 @@
-import GaussianModel.FormsAsCovers.SheafTests.FlatCoordinates.CoordinatesFlat
-import GaussianModel.FormsAsCovers.SheafTests.FlatCoordinates.LevelAddresses
-import GaussianModel.FormsAsCovers.SheafTests.FlatCoordinates.AdelicFrames

@@ -1,3 +1,0 @@
-import GaussianModel.RankTwo.BaseChange.ClassCalculus.Limits
-import GaussianModel.RankTwo.BaseChange.ClassCalculus.Family
-import GaussianModel.RankTwo.BaseChange.ClassCalculus.Rulings

@@ -1,3 +1,0 @@
-import ArtinConjecture.GaloisFields.AutomorphicForms.GlobalIdentification.Assembly
-set_option autoImplicit false
-theorem ArtinGalois.AutomorphicHeckeAnalysis.LocalStrongMultiplicityOne.globId_holds : ArtinGalois.AutomorphicHeckeAnalysis.LocalStrongMultiplicityOne.GlobId := ArtinGaloisProofs.GlobalParameterIdentity.main

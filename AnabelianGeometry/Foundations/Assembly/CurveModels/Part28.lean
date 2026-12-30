@@ -1,7 +1,0 @@
-import Mathlib
-import AnabelianGeometry.Foundations.Statements.CurveModels.Part08
-import AnabelianGeometry.Foundations.Curves.SimpleZeroFunction.DiscCriterion
-import AnabelianGeometry.Foundations.Curves.SimpleZeroFunction.GaloisFixedFunction
-namespace PadicSections.G.LocalCurveModels
-theorem LtJ_Z_of : PadicSections.G.LocalCurveModels.GaloisFixedSimpleZeroExists := PadicSections.G.LocalCurveModels.galoisFixedSimpleZeroExists_holds
-end PadicSections.G.LocalCurveModels

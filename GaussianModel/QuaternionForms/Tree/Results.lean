@@ -1,2 +1,0 @@
-import GaussianModel.QuaternionForms.Tree.Main
-import GaussianModel.QuaternionForms.Position.Theorems

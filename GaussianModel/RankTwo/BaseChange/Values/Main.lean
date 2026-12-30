@@ -1,2 +1,0 @@
-import GaussianModel.RankTwo.BaseChange.Values.ApproximateIsomorphism
-import GaussianModel.RankTwo.BaseChange.Values.IndependentPoints

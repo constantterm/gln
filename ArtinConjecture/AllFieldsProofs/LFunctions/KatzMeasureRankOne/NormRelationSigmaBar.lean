@@ -1,7 +1,0 @@
-import ArtinConjecture.AllFieldsProofs.LFunctions.KatzMeasureRankOne.NormRelationTransport
-import ArtinConjecture.AllFieldsProofs.LFunctions.KatzMeasureRankOne.NormRelationSigma
-import ArtinConjecture.AllFieldsProofs.LFunctions.KatzMeasureRankOne.Conjugation
-set_option autoImplicit false
-
-theorem ArtinAllFieldsProofs.C.KatzMeasureRankOne.katzNormRelationSigmaBar_holds : ArtinAllFieldsProofs.C.KatzMeasureRankOne.KatzNormRelationSigmaBar :=
-  ArtinAllFieldsLemmas.KatzNormRelationTransport.main ArtinAllFieldsProofs.C.KatzMeasureRankOne.katzNormRelationSigma_holds ArtinAllFieldsProofs.C.KatzMeasureRankOne.conj_holds

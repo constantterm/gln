@@ -1,6 +1,0 @@
-import ArtinConjecture.GaloisFields.Statements.ConverseTheorem.LowerBound
-import ArtinConjecture.GaloisFields.Statements.ThetaSystems.ArchimedeanRestriction
-set_option autoImplicit false
-namespace ArtinGalois.ConditionalImplications
-def FamilySystemOfConductorRestriction : Prop := ArtinGalois.BaseChangeLemmaOfInputs.ConductorRestrictionDegreeOne → ArtinGalois.BaseChangeLemmaOfInputs.FamilySystemOfParameterExistence
-end ArtinGalois.ConditionalImplications

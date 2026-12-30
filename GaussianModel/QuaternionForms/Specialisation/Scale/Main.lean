@@ -1,2 +1,0 @@
-import GaussianModel.QuaternionForms.Specialisation.Place.Main
-import GaussianModel.QuaternionForms.Specialisation.Scale.ValuedField

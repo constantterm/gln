@@ -1,7 +1,0 @@
-import ArtinConjecture.GaloisFields.MeasureTheory.EulerProductMean.HolomorphicLimit
-import ArtinConjecture.GaloisFields.MeasureTheory.EulerProductMean.Reduction
-import ArtinConjecture.GaloisFields.MeasureTheory.EulerProductMean.Factorization
-set_option autoImplicit false
-
-theorem ArtinGalois.AutomorphicHeckeAnalysis.L6.j_holds : ArtinGalois.AutomorphicHeckeAnalysis.L6.J :=
-  ArtinGaloisProofs.a12_l6.asm ArtinGalois.AutomorphicHeckeAnalysis.L6.xFact_holds ArtinGalois.AutomorphicHeckeAnalysis.L6.xProd_holds

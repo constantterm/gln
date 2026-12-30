@@ -1,7 +1,0 @@
-import ArtinConjecture.GaloisFields.PadicHodgeTheory.DeRhamFamilies.FibreDescent
-set_option autoImplicit false
-namespace ArtinGalois.TateLocalDuality
-
-def TateNondegenerateOfEuler : Prop := ArtinGalois.PadicHodgeTateDualityStatements.TateEulerC → ArtinGalois.PadicHodgeTateDualityStatements.TateDualityNondegenerateAllPrimes
-
-end ArtinGalois.TateLocalDuality

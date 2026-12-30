@@ -1,9 +1,0 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.WeierstrassCurve.VariableChangePointEquiv
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.TateUniformization.WeierstrassVariableChangeAdditive
-
-theorem WeierstrassCurve.Affine.Point.vcInvFun_add {K : Type*} [Field K] [DecidableEq K]
-    (C : WeierstrassCurve.VariableChange K) (W : WeierstrassCurve.Affine K) (P Q : W.Point) :
-    WeierstrassCurve.Affine.Point.vcInvFun C W (P + Q) =
-      WeierstrassCurve.Affine.Point.vcInvFun C W P + WeierstrassCurve.Affine.Point.vcInvFun C W Q := by p2m_exact_reverting @_root_.FermatProofs.S_WeierstrassCurve_Affine_Point_vcInvFun_add.solution

@@ -1,7 +1,0 @@
-import ArtinConjecture.GaloisFields.Statements.Periods.ProductMeasureFubini
-import ArtinConjecture.GaloisFields.Statements.Periods.PeriodInvariance
-set_option autoImplicit false
-namespace ArtinGalois.AutomorphicHeckeAnalysis.ProductMeasureFubini
-def J2 : Prop := W2 → GeneralLinearFubiniProduct → Hilbert90CutoffProduct → ArtinGalois.AutomorphicHeckeAnalysis.PeriodInvarianceFactorisation.PhiFac → ArtinGalois.AutomorphicHeckeAnalysis.PeriodInvarianceFactorisation.BarLoc → ArtinGalois.AutomorphicHeckeAnalysis.PeriodInvarianceFactorisation.PeriodLeftTranslationInvariant → ArtinGalois.AutomorphicHeckeAnalysis.PeriodInvarianceFactorisation.Lift →
-  ArtinGalois.AutomorphicHeckeAnalysis.Mz.XLocY
-end ArtinGalois.AutomorphicHeckeAnalysis.ProductMeasureFubini

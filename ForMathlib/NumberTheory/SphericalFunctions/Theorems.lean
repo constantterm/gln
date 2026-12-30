@@ -1,5 +1,0 @@
-import ForMathlib.NumberTheory.SphericalFunctions.Cauchy
-import ForMathlib.NumberTheory.SphericalFunctions.LocalField
-import ForMathlib.NumberTheory.SphericalFunctions.Satake
-import ForMathlib.NumberTheory.SphericalFunctions.Unitriangular
-import ForMathlib.NumberTheory.SphericalFunctions.Whittaker

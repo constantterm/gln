@@ -1,2 +1,0 @@
-import GaussianModel.FormsAsCovers.ShtukaGraph.Bands.FlatAtFinitePlaces
-import GaussianModel.FormsAsCovers.ShtukaGraph.Bands.UnitFlatBound

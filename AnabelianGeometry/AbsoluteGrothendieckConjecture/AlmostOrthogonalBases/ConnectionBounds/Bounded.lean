@@ -1,8 +1,0 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.AlmostOrthogonalBases.ConnectionBounds.Statement
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.AlmostOrthogonalBases.BoundedConnection.Main
-
-namespace AbsoluteGrothendieck.UniformSenBounds.Core
-
-theorem connection_uniformly_bounded : connectionUniformlyBounded := ConnectionBoundedness.connection_bounded_on_leaf_bundle
-
-end AbsoluteGrothendieck.UniformSenBounds.Core

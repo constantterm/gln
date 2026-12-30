@@ -1,8 +1,0 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.GaussFields.AlmostPurity.FromKummerStep
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.GaussFields.AlmostPurity.Kummer.Main
-
-namespace AbsoluteGrothendieck.GaussFields.AlmostPurity₂
-
-theorem almostPurity_holds : almostPurityLemma := almostPurity_of_kummer_step almostPurity_kummer_step_holds
-
-end AbsoluteGrothendieck.GaussFields.AlmostPurity₂

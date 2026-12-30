@@ -1,3 +1,0 @@
-import ArtinConjecture.AllFieldsProofs.EveryField.BlockStrata.Induction.Levels
-import ArtinConjecture.AllFieldsProofs.EveryField.BlockStrata.Induction.Exactness
-import ArtinConjecture.AllFieldsProofs.EveryField.BlockStrata.Induction.FiniteLevelReduction

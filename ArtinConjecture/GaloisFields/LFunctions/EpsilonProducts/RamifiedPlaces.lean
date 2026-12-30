@@ -1,6 +1,0 @@
-import ArtinConjecture.GaloisFields.LFunctions.EpsilonProducts.RamifiedFromParameters
-set_option autoImplicit false
-
-theorem ArtinGalois.AutomorphicHeckeAnalysis.EpsilonOnSParameter.epsilonOnSOfParameter_holds : ArtinGalois.AutomorphicHeckeAnalysis.EpsilonOnSParameter.EpsilonOnSOfParameter := by
-  unfold ArtinGalois.AutomorphicHeckeAnalysis.EpsilonOnSParameter.EpsilonOnSOfParameter
-  exact ArtinGaloisProofs.RamifiedPlacesEpsilonPart.epsilon_ramified_of_epsilon_parameters

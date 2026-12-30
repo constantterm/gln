@@ -1,9 +1,0 @@
-import ArtinConjecture.GaloisFields.Statements.DeRhamDuality.StraightSimplexDeRhamMap
-import ArtinConjecture.GaloisFields.Topology.CapProduct.PoincareDuality
-import ArtinConjecture.GaloisFields.Assembly.LocallySymmetricSpaces.CapCycle
-import ArtinConjecture.GaloisFields.Assembly.LocallySymmetricSpaces.CupCone
-
-set_option autoImplicit false
-
-theorem ArtinGalois.Z.capPoincareDuality_holds : ArtinGalois.Z.CapPoincareDuality :=
-  ArtinGalois.Z.capPoincareDualityOfCupCone_holds ArtinGalois.Z.capCyc_holds ArtinGalois.Z.cupCone_holds

@@ -1,9 +1,0 @@
-import Mathlib
-import AnabelianGeometry.Foundations.PadicHodgeTheory.PeriodRing.Statements
-import AnabelianGeometry.Foundations.PadicHodgeTheory.RamifiedWittVectors.Assembly
-import AnabelianGeometry.Foundations.PadicHodgeTheory.RamifiedWittVectors.Localization
-import AnabelianGeometry.Foundations.PadicHodgeTheory.RamifiedWittVectors.IntegralRing
-namespace PadicSections.G.RamifiedWittVectorsMain
-open PadicSections.G.HilbertFormsHodgeTate
-theorem M1_of : M1 := PadicSections.G.RamifiedWittAssembly.glue PadicSections.G.RamifiedWittLocalization.loc_of PadicSections.G.RamifiedWittIntegralRing.int_of
-end PadicSections.G.RamifiedWittVectorsMain

@@ -1,8 +1,0 @@
-import ArtinConjecture.GaloisFields.TraceFormula.SliceIntegrand.Smoothness
-import ArtinConjecture.GaloisFields.Adeles.DeterminantTopology.CornerEmbedding
-import ArtinConjecture.GaloisFields.Adeles.DeterminantTopology.FiniteAbsoluteValue
-set_option autoImplicit false
-
-theorem ArtinGalois.AutomorphicHeckeAnalysis.SD.slice_pointwise_bound_holds : ArtinGalois.AutomorphicHeckeAnalysis.SD.IntegrandDifferentiableContinuous :=
-  ArtinGaloisProofs.BlockRightDerivatives.slice_pointwise_of_smooth_of_locallyConstant ArtinGaloisProofs.BlockRightDerivatives.smooth_holds (by exact ArtinGalois.AutomorphicHeckeAnalysis.SliceCoordinateContinuity.finitePartLocallyConstant_holds)
-    (by exact ArtinGalois.AutomorphicHeckeAnalysis.SliceCoordinateContinuity.coordinatesContinuous_holds)

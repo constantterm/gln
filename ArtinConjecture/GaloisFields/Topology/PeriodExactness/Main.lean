@@ -1,8 +1,0 @@
-import ArtinConjecture.GaloisFields.Statements.DeRhamDuality.Nondegeneracy
-import ArtinConjecture.GaloisFields.Topology.PeriodExactness.FromDeRhamInjectivity
-import ArtinConjecture.GaloisFields.Topology.DeRhamTheorem.Injectivity
-set_option autoImplicit false
-noncomputable section
-
-theorem ArtinGalois.PoincarePairingNondegeneracy.perExact_holds : ArtinGalois.PoincarePairingNondegeneracy.PerExact :=
-  ArtinGalois.PeriodExactnessFromDeRham.perExactJ_holds ArtinGalois.DeRhamListComparison.dRInjG_holds

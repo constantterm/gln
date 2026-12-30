@@ -1,4 +1,0 @@
-import Functoriality.Statements.LocalFields.ArtinConductor.BrauerInduction
-namespace WeilDeligneDictionary.EpsilonArtinConductor
-theorem artEpsOf : EpsilonArtinConductorReduction := IntegralConductorCharacters.artEps_main
-end WeilDeligneDictionary.EpsilonArtinConductor

@@ -1,5 +1,0 @@
-import ArtinConjecture.GaloisFields.AutomorphicForms.PeterssonProduct.HeckeOrthogonality
-import ArtinConjecture.GaloisFields.AutomorphicForms.PeterssonProduct.Separation
-set_option autoImplicit false
-
-theorem ArtinGalois.AutomorphicHeckeAnalysis.Mz.xVol_holds : ArtinGalois.AutomorphicHeckeAnalysis.Mz.MassChainVolumeHeckeOrthogonality := ArtinGaloisProofs.PeterssonFiniteVolume₂.xVol_of ArtinGaloisProofs.PeterssonFiniteVolume₂.petSep

@@ -1,5 +1,0 @@
-import ArtinConjecture.GaloisFields.RealGroups.ArchimedeanTestFunction.PositivityInjectivity
-set_option autoImplicit false
-namespace ArtinGalois.EllipticWhittakerLocal
-def ColumnInductionOfFourier : Prop := CharacterFormFourierInjective → UnipotentOrbitIntegrableOfDecay → WhittakerColumnInduction
-end ArtinGalois.EllipticWhittakerLocal

@@ -1,4 +1,0 @@
-import ArtinConjecture.GaloisFields.AutomorphicForms.SpectralProjection.Assembly
-set_option autoImplicit false
-
-theorem ArtinGalois.AutomorphicHeckeAnalysis.Mz.xProjY_holds : ArtinGalois.AutomorphicHeckeAnalysis.Mz.XProjY := ArtinGaloisProofs.HeckeSpectralProjection.spectral_projection_holds

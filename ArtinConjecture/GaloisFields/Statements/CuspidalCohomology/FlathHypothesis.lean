@@ -1,5 +1,0 @@
-import ArtinConjecture.GaloisFields.Statements.CuspidalCohomology.CompleteHypotheses
-set_option autoImplicit false
-namespace ArtinGalois.CuspidalCohomologyInputs
-def FlathOpenLevel : Prop := FlathFactorisationOpenLevel
-end ArtinGalois.CuspidalCohomologyInputs

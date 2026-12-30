@@ -1,2 +1,0 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.ConstantClasses.LevelRings.DivisionByVariable
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.ConstantClasses.LevelRings.SpectralNorm

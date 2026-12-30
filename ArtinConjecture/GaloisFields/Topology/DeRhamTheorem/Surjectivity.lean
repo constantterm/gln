@@ -1,6 +1,0 @@
-import ArtinConjecture.GaloisFields.Topology.DeRhamTheorem.SurjectivityByWhitneyForms
-set_option autoImplicit false
-namespace ArtinGalois.DeRhamListComparison
-theorem dRSurjG_holds : ArtinGalois.DeRhamListComparison.DeRhamSurjectiveAllDegrees := by
-  exact ArtinGaloisProofs.DeRhamSurjectivity.deRham_surjective
-end ArtinGalois.DeRhamListComparison

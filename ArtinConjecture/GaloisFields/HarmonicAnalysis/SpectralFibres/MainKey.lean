@@ -1,7 +1,0 @@
-import ArtinConjecture.GaloisFields.Statements.ConditionalForms.Part14
-import ArtinConjecture.GaloisFields.HarmonicAnalysis.SpectralFibres.FibreEquationKey
-set_option autoImplicit false
-theorem ArtinGalois.ConditionalImplications.fibrewiseOfMeasurableFibreFamily_holds : ArtinGalois.ConditionalImplications.FibrewiseOfMeasurableFibreFamily := by
-  unfold ArtinGalois.ConditionalImplications.FibrewiseOfMeasurableFibreFamily
-  intro hV hH
-  exact ArtinGaloisProofs.SmoothingAdjointKey.fibrewiseOfVolumeGrowth_of_fibreFamily ArtinGaloisProofs.SmoothingAdjointKey.kfAdj ArtinGaloisProofs.SmoothingAdjointKey.kfEv hV hH

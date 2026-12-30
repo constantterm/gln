@@ -1,3 +1,0 @@
-import Reciprocity.FontaineMazur.WeilPairing.NullDivisors.StepDivisors
-import Reciprocity.FontaineMazur.WeilPairing.NullDivisors.PositiveNullDivisor
-import Reciprocity.FontaineMazur.WeilPairing.NullDivisors.Cutoff

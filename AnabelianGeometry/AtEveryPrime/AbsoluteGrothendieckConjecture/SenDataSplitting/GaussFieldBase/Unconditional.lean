@@ -1,8 +1,0 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.SenDataSplitting.GaussFieldBase.Unconditional
-import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.SenDataSplitting.GaussFieldBase.Main
-
-namespace AbsoluteGrothendieck.W71.GaussFieldBase
-
-theorem base_all_atEveryPrime (p : ℕ) [Fact p.Prime] : AbsoluteGrothendieck.L0.LeafBaseOverGaussFieldAtEveryPrime p := leafBaseOverGaussField_of_restriction_atEveryPrime p AbsoluteGrothendieck.GaussFieldAbelConverse.restrictionToOpenSubgroup_holds₂
-
-end AbsoluteGrothendieck.W71.GaussFieldBase

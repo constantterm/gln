@@ -1,5 +1,0 @@
-import ArtinConjecture.GaloisFields.Statements.RelativeHomology.WithoutConnectedness
-set_option autoImplicit false
-namespace ArtinGalois.SmallRelativeCycleSubdivision
-def IndependenceOfFanRays : Prop := ArtinGalois.TFan.PFanRays → ArtinGalois.OneLevelIndependence.Indep ∧ ArtinGalois.TwistedCoverLabel.TwistedLabellingIndependence ∧ ArtinGalois.LabelledCapChange.LabelledCapsHomologous
-end ArtinGalois.SmallRelativeCycleSubdivision

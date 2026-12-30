@@ -1,3 +1,0 @@
-import GaussianModel.FormsAsCovers.Cover.DivisorEquations.Fibres
-import GaussianModel.FormsAsCovers.Cover.DivisorEquations.PrincipalDivisor
-import GaussianModel.FormsAsCovers.Cover.DivisorEquations.OrderInequalities

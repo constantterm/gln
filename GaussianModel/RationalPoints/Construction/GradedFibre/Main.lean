@@ -1,4 +1,0 @@
-import GaussianModel.RationalPoints.Construction.GradedFibre.GradingLemma
-import GaussianModel.RationalPoints.Construction.GradedFibre.Examples
-import GaussianModel.RationalPoints.Construction.GradedFibre.Pairing
-import GaussianModel.RationalPoints.Construction.GradedFibre.ForgetfulChain

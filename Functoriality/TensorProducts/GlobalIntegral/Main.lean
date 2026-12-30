@@ -1,4 +1,0 @@
-import Functoriality.TensorProducts.GlobalIntegral.LocalReduction
-import Functoriality.TensorProducts.RelationToCuspForms.FiniteKernel
-import Functoriality.TensorProducts.RelationToCuspForms.TensorKernels
-theorem FontaineMazurTheory.towerPoleOrdersAllFields_holds : FontaineMazurTheory.TowerPoleOrdersAllFields := FontaineMazurTheory.Z.towerPoleOrdersAllFields_of_local FontaineMazurTheory.Z.leftKFiniteKernelExists_holds FontaineMazurTheory.Z.tensorKernelsAndBumps_holds
