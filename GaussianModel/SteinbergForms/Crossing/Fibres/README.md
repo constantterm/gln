@@ -1,0 +1,85 @@
+# Fibres
+
+[Project guide](../../../../README.md) · [Up to Crossing](../README.md)
+
+<code>GaussianModel.SteinbergForms.Crossing.Fibres</code>
+
+**Scope.** 23 local files, 23 Lean files including subdirectories, 3,337 lines.
+
+In [Codes, flows and spectral bounds](../../../README.md).
+
+Source headings in this subtree · 54 def, 19 structure, 10 abbrev, 4 instance, 243 theorem.
+
+## Reading path
+
+One exit from this directory is [ModelExistence](ModelExistence.lean), imported by [Definite/FarClasses/Parameters](../../Definite/FarClasses/Parameters.lean). Follow that import in reverse to see the surrounding argument.
+
+[Fibres/ModelExistence](ModelExistence.lean) → [FarClasses/Parameters](../../Definite/FarClasses/Parameters.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
+
+From [ModelExistence.lean](ModelExistence.lean#L21) at line 21
+
+~~~lean
+theorem Setup.exists_base {φ} (s : Setup C φ) : ∃ (Fn : Lin) (_ : Tensor Fn) (_ : Complete Fn) (_ : IsRich Fn) (𝓕 : Functions 𝔾c s.𝔰.Sym s.cut.field.lin Fn) (𝓜 : 𝓕.Framed)
+~~~
+
+From [WidthPullback.lean](WidthPullback.lean#L99) at line 99
+
+~~~lean
+theorem Joins.pulls_eq (stokes : 𝒜.DeepStokes) (rich : 𝒜.Rich) {f : Fin 2 → _} (p : ∀ i, (A i).cover.Pulls (f i)) : f 0 = f 1 := by
+~~~
+
+## Files here
+
+Imports precede their local users. The last column gives one local dependency when available, otherwise a project dependency or an external import.
+
+| File | Object or construction | Result | Reads |
+| --- | --- | --- | --- |
+| [FrobeniusIsogenyCongruence.lean](FrobeniusIsogenyCongruence.lean) | [<code>Whole</code>](FrobeniusIsogenyCongruence.lean#L14) | [<code>Whole.specialises</code>](FrobeniusIsogenyCongruence.lean#L92) | [Congruences/Product](../../Legs/Congruences/Product.lean) |
+| [BlockPermutations.lean](BlockPermutations.lean) | [<code>Blocks</code>](BlockPermutations.lean#L20) | [<code>exists_merges</code>](BlockPermutations.lean#L106) | [AbsoluteConstants/Basic](../../AbsoluteConstants/Basic.lean) |
+| [ArtinFrobeniusLifts.lean](ArtinFrobeniusLifts.lean) | [<code>Quot</code>](ArtinFrobeniusLifts.lean#L110) | [<code>Quot.Sees.exists_isFrob</code>](ArtinFrobeniusLifts.lean#L150) | [GaloisClosure/FrobeniusClassWeil](../../Sheets/GaloisClosure/FrobeniusClassWeil.lean) |
+| [HolomorphicLifting.lean](HolomorphicLifting.lean) | [<code>subst</code>](HolomorphicLifting.lean#L12) | [<code>map_mem_holo</code>](HolomorphicLifting.lean#L169) | [ZeroEstimates/GraphCongruences](../../Sheets/ZeroEstimates/GraphCongruences.lean) |
+| [LevelCompatibility.lean](LevelCompatibility.lean) | [<code>Mark</code>](LevelCompatibility.lean#L93) | [<code>exists_level_near</code>](LevelCompatibility.lean#L160) | [HolomorphicLifting](HolomorphicLifting.lean) |
+| [CentralTranslates.lean](CentralTranslates.lean) | [<code>IsQuad</code>](CentralTranslates.lean#L18) | [<code>IsQuad.precedes</code>](CentralTranslates.lean#L152) | [FrobeniusIsogenyCongruence](FrobeniusIsogenyCongruence.lean) |
+| [SecondLegContainment.lean](SecondLegContainment.lean) | [<code>Mark.total</code>](SecondLegContainment.lean#L85) | [<code>lim_leg</code>](SecondLegContainment.lean#L136) | [LevelCompatibility](LevelCompatibility.lean) |
+| [AnnulusSubspaces.lean](AnnulusSubspaces.lean) | [<code>cols</code>](AnnulusSubspaces.lean#L17) | [<code>top</code>](AnnulusSubspaces.lean#L200) | [Stokes/GridMonomials](../Stokes/GridMonomials.lean) |
+| [PackedFamilies.lean](PackedFamilies.lean) | [<code>Packs</code>](PackedFamilies.lean#L85) | [<code>Shares.meets</code>](PackedFamilies.lean#L89) | [AnnulusSubspaces](AnnulusSubspaces.lean) |
+| [WeilGroupAction.lean](WeilGroupAction.lean) | — | [<code>exists_diagonal_mem</code>](WeilGroupAction.lean#L171) | [CentralTranslates](CentralTranslates.lean) |
+| [InnerBranches.lean](InnerBranches.lean) | [<code>Inner</code>](InnerBranches.lean#L87) | [<code>exists_inner_approach</code>](InnerBranches.lean#L163) | [SecondLegContainment](SecondLegContainment.lean) |
+| [ConjugateCombination.lean](ConjugateCombination.lean) | [<code>Expr</code>](ConjugateCombination.lean#L21) | [<code>exists_mix</code>](ConjugateCombination.lean#L144) | [ArtinFrobeniusLifts](ArtinFrobeniusLifts.lean) |
+| [DegreeOnePrimes.lean](DegreeOnePrimes.lean) | [<code>AtPrime</code>](DegreeOnePrimes.lean#L37) | [<code>nearFrobenius</code>](DegreeOnePrimes.lean#L91) | [InnerBranches](InnerBranches.lean) |
+| [Defs.lean](Defs.lean) | [<code>Ready</code>](Defs.lean#L65) | [<code>Ready.exists_approach</code>](Defs.lean#L153) | [DegreeOnePrimes](DegreeOnePrimes.lean) |
+| [AnnulusExtension.lean](AnnulusExtension.lean) | [<code>Link</code>](AnnulusExtension.lean#L51) | [<code>meets</code>](AnnulusExtension.lean#L76) | [Defs](Defs.lean) |
+| [FreeCompositum.lean](FreeCompositum.lean) | — | [<code>isFree</code>](FreeCompositum.lean#L15) | [Sections/FibreSplitting](../Sections/FibreSplitting.lean) |
+| [FieldTower.lean](FieldTower.lean) | [<code>Hom</code>](FieldTower.lean#L60) | [<code>incl_action</code>](FieldTower.lean#L164) | [BlockPermutations](BlockPermutations.lean) |
+| [PartialModel.lean](PartialModel.lean) | [<code>Joins</code>](PartialModel.lean#L142) | [<code>Joins.link</code>](PartialModel.lean#L151) | [FieldTower](FieldTower.lean) |
+| [BasisTerms.lean](BasisTerms.lean) | [<code>Cut</code>](BasisTerms.lean#L19) | [<code>exists_cut</code>](BasisTerms.lean#L25) | [FieldTower](FieldTower.lean) |
+| [WidthPullback.lean](WidthPullback.lean) | [<code>toModel</code>](WidthPullback.lean#L35) | [<code>Joins.pulls_eq</code>](WidthPullback.lean#L99) | [PartialModel](PartialModel.lean) |
+| [FibresAtPrime.lean](FibresAtPrime.lean) | [<code>Harbour</code>](FibresAtPrime.lean#L38) | [<code>pulls</code>](FibresAtPrime.lean#L209) | [WidthPullback](WidthPullback.lean) |
+| [Main.lean](Main.lean) | [<code>_root_.SteinbergForms.Functions.Framed.Extends.over</code>](Main.lean#L11) | [<code>Fibres.SmallFibreConnection.hasScheme</code>](Main.lean#L68) | [FibresAtPrime](FibresAtPrime.lean) |
+| [ModelExistence.lean](ModelExistence.lean) | [<code>_root_.SteinbergForms.Canonical.Base.spread</code>](ModelExistence.lean#L13) | [<code>Setup.exists_base</code>](ModelExistence.lean#L21) | [Main](Main.lean) |
+
+## Inputs from outside
+
+61 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| FilledFibre | 8 | [FibreMap/RealTranslation](../../FilledFibre/FibreMap/RealTranslation.lean) → [Fibres/WidthPullback](WidthPullback.lean) |
+| Sheets | 8 | [GaloisClosure/FrobeniusClassWeil](../../Sheets/GaloisClosure/FrobeniusClassWeil.lean) → [Fibres/ArtinFrobeniusLifts](ArtinFrobeniusLifts.lean) |
+| Model | 5 | [Model/Main](../../Model/Main.lean) → [Fibres/Main](Main.lean) |
+| Descent | 4 | [Classes/Defs](../../Descent/Classes/Defs.lean) → [Fibres/DegreeOnePrimes](DegreeOnePrimes.lean) |
+| HodgeMetric | 4 | [HodgeMetric/Main](../../HodgeMetric/Main.lean) → [Fibres/WidthPullback](WidthPullback.lean) |
+
+## Used outside by
+
+17 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| FilledFibre | 6 | [Fibres/ConjugateCombination](ConjugateCombination.lean) → [BaseFunctions/Main](../../FilledFibre/AnnulusChow/BaseFunctions/Main.lean) |
+| Canonical | 4 | [Fibres/WidthPullback](WidthPullback.lean) → [Separation/SeparatedLabels](../../Canonical/Separation/SeparatedLabels.lean) |
+| Definite | 3 | [Fibres/ModelExistence](ModelExistence.lean) → [FarClasses/Parameters](../../Definite/FarClasses/Parameters.lean) |
+| Averaging | 1 | [Fibres/BasisTerms](BasisTerms.lean) → [Averaging/ConjugateBasis](../Averaging/ConjugateBasis.lean) |
+| Choices.lean | 1 | [Fibres/BasisTerms](BasisTerms.lean) → [Crossing/Choices](../Choices.lean) |
+
+Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

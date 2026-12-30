@@ -1,0 +1,58 @@
+# Variable Change
+
+[Project guide](../../../../../README.md) · [Up to EllipticCurves](../README.md)
+
+<code>AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.VariableChange</code>
+
+**Scope.** 3 local files, 3 Lean files including subdirectories, 36 lines.
+
+In [Birational operations and resolution](../../../../README.md).
+
+Source headings in this subtree · 3 theorem.
+
+## Reading path
+
+One exit from this directory is [WeierstrassInverseAdditive](WeierstrassInverseAdditive.lean), imported by [Proofs/TateUniformization/WeierstrassPointsSignTwist](../../../Proofs/TateUniformization/WeierstrassPointsSignTwist.lean). Follow that import in reverse to see the surrounding argument.
+
+[VariableChange/WeierstrassInverseAdditive](WeierstrassInverseAdditive.lean) → [TateUniformization/WeierstrassPointsSignTwist](../../../Proofs/TateUniformization/WeierstrassPointsSignTwist.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
+
+From [WeierstrassInverseAdditive.lean](WeierstrassInverseAdditive.lean#L6) at line 6
+
+~~~lean
+theorem WeierstrassCurve.Affine.Point.vcInvFun_add {K : Type*} [Field K] [DecidableEq K]
+~~~
+
+From [WeierstrassTateNormalFormStabilizer.lean](WeierstrassTateNormalFormStabilizer.lean#L7) at line 7
+
+~~~lean
+theorem WeierstrassCurve.variableChange_smul_eq_self_iff_of_tateNormalForm
+~~~
+
+## Files here
+
+Imports precede their local users. The last column gives one local dependency when available, otherwise a project dependency or an external import.
+
+| File | Object or construction | Result | Reads |
+| --- | --- | --- | --- |
+| [WeierstrassTateNormalFormStabilizer.lean](WeierstrassTateNormalFormStabilizer.lean) | — | [<code>WeierstrassCurve.variableChange_smul_eq_self_iff_of_tateNormalForm</code>](WeierstrassTateNormalFormStabilizer.lean#L7) | [TateCurve/WeierstrassTateNormalFormAutomorphisms](../../../Proofs/TateCurve/WeierstrassTateNormalFormAutomorphisms.lean) |
+| [WeierstrassInverseAdditive.lean](WeierstrassInverseAdditive.lean) | — | [<code>WeierstrassCurve.Affine.Point.vcInvFun_add</code>](WeierstrassInverseAdditive.lean#L6) | [TateUniformization/WeierstrassVariableChangeAdditive](../../../Proofs/TateUniformization/WeierstrassVariableChangeAdditive.lean) |
+| [WeierstrassIsomorphismOfEqualJInvariantFactored.lean](WeierstrassIsomorphismOfEqualJInvariantFactored.lean) | — | [<code>exists_variableChange_map_of_j_eq_of_sq_factored</code>](WeierstrassIsomorphismOfEqualJInvariantFactored.lean#L6) | [TateUniformization/WeierstrassVariableChangeOfJInvariantFactored](../../../Proofs/TateUniformization/WeierstrassVariableChangeOfJInvariantFactored.lean) |
+
+## Inputs from outside
+
+7 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| Proofs | 6 | [Proofs/OpenCommand](../../../Proofs/OpenCommand.lean) → [VariableChange/WeierstrassInverseAdditive](WeierstrassInverseAdditive.lean) |
+| Definitions | 1 | [WeierstrassCurve/VariableChangePointEquiv](../../../Definitions/WeierstrassCurve/VariableChangePointEquiv.lean) → [VariableChange/WeierstrassInverseAdditive](WeierstrassInverseAdditive.lean) |
+
+## Used outside by
+
+3 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| Proofs | 3 | [VariableChange/WeierstrassInverseAdditive](WeierstrassInverseAdditive.lean) → [TateUniformization/WeierstrassPointsSignTwist](../../../Proofs/TateUniformization/WeierstrassPointsSignTwist.lean) |
+
+Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

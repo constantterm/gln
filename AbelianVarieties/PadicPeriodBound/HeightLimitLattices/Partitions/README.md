@@ -1,0 +1,67 @@
+# Partitions
+
+[Project guide](../../../../README.md) · [Up to HeightLimitLattices](../README.md)
+
+<code>AbelianVarieties.PadicPeriodBound.HeightLimitLattices.Partitions</code>
+
+**Scope.** 6 local files, 6 Lean files including subdirectories, 706 lines.
+
+In [Abelian varieties and effective bounds](../../../README.md).
+
+Source headings in this subtree · 9 def, 2 abbrev, 1 instance, 41 theorem.
+
+## Reading path
+
+One exit from this directory is [ShiftedSumNorm](ShiftedSumNorm.lean), imported by [HeightLimitLattices/TorsionCongruence/ShortFixedVectors](../TorsionCongruence/ShortFixedVectors.lean). Follow that import in reverse to see the surrounding argument.
+
+[Partitions/ShiftedSumNorm](ShiftedSumNorm.lean) → [TorsionCongruence/ShortFixedVectors](../TorsionCongruence/ShortFixedVectors.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
+
+From [ShiftedSumNorm.lean](ShiftedSumNorm.lean#L95) at line 95
+
+~~~lean
+theorem shiftedSumNormUpperBound_holds : ShiftedSumNormUpperBound := by
+~~~
+
+From [FiniteSet.lean](FiniteSet.lean#L130) at line 130
+
+~~~lean
+theorem partitionSystemStatement_holds : PartitionSystemStatement := by
+~~~
+
+## Files here
+
+Imports precede their local users. The last column gives one local dependency when available, otherwise a project dependency or an external import.
+
+| File | Object or construction | Result | Reads |
+| --- | --- | --- | --- |
+| [DisjointFlat.lean](DisjointFlat.lean) | — | [<code>flat_disjoint_index_sets</code>](DisjointFlat.lean#L22) | [TorsionCongruence/LimitConeStatements](../TorsionCongruence/LimitConeStatements.lean) |
+| [Entropy.lean](Entropy.lean) | — | [<code>Det.H_le</code>](Entropy.lean#L62) | [TorsionCongruence/LimitConeStatements](../TorsionCongruence/LimitConeStatements.lean) |
+| [FiniteSet.lean](FiniteSet.lean) | [<code>Wd</code>](FiniteSet.lean#L10) | [<code>partitionSystemStatement_holds</code>](FiniteSet.lean#L130) | [Entropy](Entropy.lean) |
+| [LetterChains.lean](LetterChains.lean) | [<code>K3</code>](LetterChains.lean#L11) | [<code>flat5</code>](LetterChains.lean#L106) | [TorsionCongruence/FourierOperatorStatements](../TorsionCongruence/FourierOperatorStatements.lean) |
+| [ShiftedSumNorm.lean](ShiftedSumNorm.lean) | [<code>upSz</code>](ShiftedSumNorm.lean#L38) | [<code>shiftedSumNormUpperBound_holds</code>](ShiftedSumNorm.lean#L95) | [HeightLimitLattices/Cells](../Cells.lean) |
+| [ChangeOfBasis.lean](ChangeOfBasis.lean) | [<code>actZ</code>](ChangeOfBasis.lean#L66) | [<code>unif_shear</code>](ChangeOfBasis.lean#L72) | [Parts/Part02](../Parts/Part02.lean) |
+
+## Inputs from outside
+
+8 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| TorsionCongruence | 3 | [TorsionCongruence/LimitConeStatements](../TorsionCongruence/LimitConeStatements.lean) → [Partitions/DisjointFlat](DisjointFlat.lean) |
+| AbcConjecture | 2 | [HadamardValuedLattices/Entropy](../../../../AbcConjecture/Foundations/HadamardValuedLattices/Entropy.lean) → [Partitions/Entropy](Entropy.lean) |
+| Cells.lean | 2 | [HeightLimitLattices/Cells](../Cells.lean) → [Partitions/ShiftedSumNorm](ShiftedSumNorm.lean) |
+| Parts | 1 | [Parts/Part02](../Parts/Part02.lean) → [Partitions/ChangeOfBasis](ChangeOfBasis.lean) |
+
+## Used outside by
+
+8 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| TorsionCongruence | 2 | [Partitions/FiniteSet](FiniteSet.lean) → [TorsionCongruence/ShortFixedVectors](../TorsionCongruence/ShortFixedVectors.lean) |
+| End.lean | 1 | [Partitions/ChangeOfBasis](ChangeOfBasis.lean) → [HeightLimitLattices/End](../End.lean) |
+| LevelData | 1 | [Partitions/ShiftedSumNorm](ShiftedSumNorm.lean) → [LevelData/CellAction](../LevelData/CellAction.lean) |
+| MonomialMatrices | 1 | [Partitions/FiniteSet](FiniteSet.lean) → [MonomialMatrices/Statement](../MonomialMatrices/Statement.lean) |
+| Parts | 1 | [Partitions/LetterChains](LetterChains.lean) → [Parts/Part01](../Parts/Part01.lean) |
+
+Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

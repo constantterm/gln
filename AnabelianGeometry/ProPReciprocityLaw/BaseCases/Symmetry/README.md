@@ -1,0 +1,64 @@
+# Symmetry
+
+[Project guide](../../../../README.md) · [Up to BaseCases](../README.md)
+
+<code>AnabelianGeometry.ProPReciprocityLaw.BaseCases.Symmetry</code>
+
+**Scope.** 9 local files, 9 Lean files including subdirectories, 1,660 lines.
+
+In [Reconstructing curves and covers from groups](../../../README.md).
+
+Source headings in this subtree · 17 def, 8 structure, 1 instance, 186 theorem.
+
+## Reading path
+
+One exit from this directory is [Main](Main.lean), imported by [ProPReciprocityLaw/BaseCases/Main](../Main.lean). Follow that import in reverse to see the surrounding argument.
+
+[Symmetry/Main](Main.lean) → [BaseCases/Main](../Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
+
+From [Main.lean](Main.lean#L193) at line 193
+
+~~~lean
+theorem symmetryStep : FormsStep → StabilizerStep → HasseStep → SymmetryStep := by
+~~~
+
+From [Group.lean](Group.lean#L183) at line 183
+
+~~~lean
+theorem discrete (hΔ : StabilizerStep) : {x ∈ S.group | x.1 ∈ maximalCompact l}.Finite := by
+~~~
+
+## Files here
+
+Imports precede their local users. The last column gives one local dependency when available, otherwise a project dependency or an external import.
+
+| File | Object or construction | Result | Reads |
+| --- | --- | --- | --- |
+| [Series.lean](Series.lean) | [<code>HasDiscSeries</code>](Series.lean#L65) | [<code>derivative_eq</code>](Series.lean#L169) | <code>Mathlib</code> |
+| [Mobius.lean](Mobius.lean) | [<code>entriesIn</code>](Mobius.lean#L23) | [<code>HasDiscSeries.exists_slash</code>](Mobius.lean#L208) | [Series](Series.lean) |
+| [Graded.lean](Graded.lean) | [<code>IsLocallyFiniteAction</code>](Graded.lean#L18) | [<code>finite_zeros</code>](Graded.lean#L234) | [Forms/Basic](../Forms/Basic.lean) |
+| [Taylor.lean](Taylor.lean) | [<code>HasIntegralTaylor</code>](Taylor.lean#L115) | [<code>hasIntegralTaylor</code>](Taylor.lean#L222) | [Series](Series.lean) |
+| [Matrices.lean](Matrices.lean) | [<code>integersAway</code>](Matrices.lean#L15) | [<code>eq_one_or_neg_one</code>](Matrices.lean#L102) | [Mobius](Mobius.lean) |
+| [Ramanujan.lean](Ramanujan.lean) | [<code>IsRamanujanAt</code>](Ramanujan.lean#L20) | [<code>IsDiscSolution.unique</code>](Ramanujan.lean#L147) | [Taylor](Taylor.lean) |
+| [Zeros.lean](Zeros.lean) | — | [<code>exists_zero</code>](Zeros.lean#L65) | [Taylor](Taylor.lean) |
+| [Group.lean](Group.lean) | [<code>Setting</code>](Group.lean#L39) | [<code>discrete</code>](Group.lean#L183) | [Zeros](Zeros.lean) |
+| [Main.lean](Main.lean) | [<code>IsNormalized</code>](Main.lean#L23) | [<code>symmetryStep</code>](Main.lean#L193) | [Group](Group.lean) |
+
+## Inputs from outside
+
+3 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| Forms | 2 | [Forms/Basic](../Forms/Basic.lean) → [Symmetry/Graded](Graded.lean) |
+| Steps.lean | 1 | [BaseCases/Steps](../Steps.lean) → [Symmetry/Mobius](Mobius.lean) |
+
+## Used outside by
+
+1 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| Main.lean | 1 | [Symmetry/Main](Main.lean) → [BaseCases/Main](../Main.lean) |
+
+Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

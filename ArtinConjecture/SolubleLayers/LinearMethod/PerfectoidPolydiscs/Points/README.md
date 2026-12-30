@@ -1,0 +1,62 @@
+# Points
+
+[Project guide](../../../../../README.md) · [Up to PerfectoidPolydiscs](../README.md)
+
+<code>ArtinConjecture.SolubleLayers.LinearMethod.PerfectoidPolydiscs.Points</code>
+
+**Scope.** 4 local files, 4 Lean files including subdirectories, 629 lines.
+
+In [Artin representations over varying fields](../../../../README.md).
+
+Source headings in this subtree · 6 def, 2 structure, 48 theorem.
+
+## Reading path
+
+One exit from this directory is [PolydiscValues](PolydiscValues.lean), imported by [LinearMethod/PerfectoidPolydiscs/BerkovichPoints](../BerkovichPoints.lean). Follow that import in reverse to see the surrounding argument.
+
+[Points/PolydiscValues](PolydiscValues.lean) → [PerfectoidPolydiscs/BerkovichPoints](../BerkovichPoints.lean) → … 19 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
+
+From [PolydiscValues.lean](PolydiscValues.lean#L132) at line 132
+
+~~~lean
+theorem ball_subset {c : ℂ_[p]} (c1 : ‖c‖ < 1) : ball D ‖c‖ ⊆ closure (cpt D '' {x | D.rad x ≤ ‖c‖}) := fun x hx => by
+~~~
+
+From [BerkovichTheorem.lean](BerkovichTheorem.lean#L74) at line 74
+
+~~~lean
+theorem ax_field (k : Type) [NontriviallyNormedField k] [CompleteSpace k] [IsUltrametricDist k] [NormedAlgebra ℂ_[p] k] {Ω : Geo p}
+~~~
+
+## Files here
+
+Imports precede their local users. The last column gives one local dependency when available, otherwise a project dependency or an external import.
+
+| File | Object or construction | Result | Reads |
+| --- | --- | --- | --- |
+| [AxLemma.lean](AxLemma.lean) | [<code>loss</code>](AxLemma.lean#L54) | [<code>ax_lemma</code>](AxLemma.lean#L86) | <code>Mathlib</code> |
+| [NullstellensatzLattice.lean](NullstellensatzLattice.lean) | [<code>Hom</code>](NullstellensatzLattice.lean#L15) | [<code>amalgamate</code>](NullstellensatzLattice.lean#L230) | [Polydiscs/HolomorphicFunctions](../../../CharacterMainConjecture/ExplicitReciprocity/Polydiscs/HolomorphicFunctions.lean) |
+| [BerkovichTheorem.lean](BerkovichTheorem.lean) | — | [<code>ax_field</code>](BerkovichTheorem.lean#L74) | [NullstellensatzLattice](NullstellensatzLattice.lean) |
+| [PolydiscValues.lean](PolydiscValues.lean) | [<code>coordChar</code>](PolydiscValues.lean#L12) | [<code>ball_subset</code>](PolydiscValues.lean#L132) | [NullstellensatzLattice](NullstellensatzLattice.lean) |
+
+## Inputs from outside
+
+3 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| Algebra | 1 | [TateAlgebras/WeierstrassPreparation](../../../Algebra/TateAlgebras/WeierstrassPreparation.lean) → [Points/NullstellensatzLattice](NullstellensatzLattice.lean) |
+| CharacterMainConjecture | 1 | [Polydiscs/HolomorphicFunctions](../../../CharacterMainConjecture/ExplicitReciprocity/Polydiscs/HolomorphicFunctions.lean) → [Points/NullstellensatzLattice](NullstellensatzLattice.lean) |
+| ResidueField.lean | 1 | [PerfectoidPolydiscs/ResidueField](../ResidueField.lean) → [Points/NullstellensatzLattice](NullstellensatzLattice.lean) |
+
+## Used outside by
+
+4 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| BerkovichPoints.lean | 2 | [Points/BerkovichTheorem](BerkovichTheorem.lean) → [PerfectoidPolydiscs/BerkovichPoints](../BerkovichPoints.lean) |
+| Diagonal | 1 | [Points/PolydiscValues](PolydiscValues.lean) → [Diagonal/TriangularClasses](../Diagonal/TriangularClasses.lean) |
+| ProfiniteCovers | 1 | [Points/AxLemma](AxLemma.lean) → [ProfiniteCovers/EquivariantPartition](../ProfiniteCovers/EquivariantPartition.lean) |
+
+Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

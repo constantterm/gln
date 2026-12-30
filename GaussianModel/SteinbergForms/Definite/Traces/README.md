@@ -1,0 +1,65 @@
+# Traces
+
+[Project guide](../../../../README.md) · [Up to Definite](../README.md)
+
+<code>GaussianModel.SteinbergForms.Definite.Traces</code>
+
+**Scope.** 7 local files, 7 Lean files including subdirectories, 1,388 lines.
+
+In [Codes, flows and spectral bounds](../../../README.md).
+
+Source headings in this subtree · 33 def, 6 structure, 2 instance, 121 theorem.
+
+## Reading path
+
+One exit from this directory is [BuildingEulerCharacteristic](BuildingEulerCharacteristic.lean), imported by [WangSpecialCase/Traces/BuildingEulerCharacteristic](../WangSpecialCase/Traces/BuildingEulerCharacteristic.lean). Follow that import in reverse to see the surrounding argument.
+
+[Traces/BuildingEulerCharacteristic](BuildingEulerCharacteristic.lean) → [Traces/BuildingEulerCharacteristic](../WangSpecialCase/Traces/BuildingEulerCharacteristic.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
+
+From [BuildingEulerCharacteristic.lean](BuildingEulerCharacteristic.lean#L91) at line 91
+
+~~~lean
+theorem steinberg_le : (finrank ℝ (steinberg e) : ℝ) ≤ ∑ S ∈ faces 0, (finrank ℝ (invariants t S) : ℝ) - ∑ S ∈ faces 1, (finrank ℝ (invariants t S) : ℝ) := by
+~~~
+
+From [Main.lean](Main.lean#L72) at line 72
+
+~~~lean
+theorem IsTest.finrank_le (t : IsTest U e) (zero : ∫ u, e u = 0) : Module.finrank ℝ (steinberg e) ≤ Module.finrank ℂ (image e) := by
+~~~
+
+## Files here
+
+Imports precede their local users. The last column gives one local dependency when available, otherwise a project dependency or an external import.
+
+| File | Object or construction | Result | Reads |
+| --- | --- | --- | --- |
+| [Garland.lean](Garland.lean) | [<code>Apart</code>](Garland.lean#L129) | [<code>euler_of_form</code>](Garland.lean#L236) | <code>Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional</code> |
+| [CompactTraceFormula.lean](CompactTraceFormula.lean) | [<code>Tame</code>](CompactTraceFormula.lean#L16) | [<code>trace_mem_recurrent</code>](CompactTraceFormula.lean#L252) | [ArithmeticGroups/LatticesCocompact](../../ArithmeticGroups/LatticesCocompact.lean) |
+| [Coxeter.lean](Coxeter.lean) | [<code>Weak</code>](Coxeter.lean#L20) | [<code>exists_coxeter</code>](Coxeter.lean#L266) | [Definite/Defs](../Defs.lean) |
+| [RegularFunctions.lean](RegularFunctions.lean) | [<code>Frame</code>](RegularFunctions.lean#L93) | [<code>exists_traces</code>](RegularFunctions.lean#L193) | [Coxeter](Coxeter.lean) |
+| [ParahoricLevels.lean](ParahoricLevels.lean) | [<code>rooms</code>](ParahoricLevels.lean#L51) | [<code>finrank_range</code>](ParahoricLevels.lean#L141) | [RegularFunctions](RegularFunctions.lean) |
+| [BuildingEulerCharacteristic.lean](BuildingEulerCharacteristic.lean) | [<code>average</code>](BuildingEulerCharacteristic.lean#L39) | [<code>steinberg_le</code>](BuildingEulerCharacteristic.lean#L91) | [ParahoricLevels](ParahoricLevels.lean) |
+| [Main.lean](Main.lean) | [<code>frame</code>](Main.lean#L15) | [<code>IsTest.finrank_le</code>](Main.lean#L72) | [BuildingEulerCharacteristic](BuildingEulerCharacteristic.lean) |
+
+## Inputs from outside
+
+6 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| OrbitalIntegralsBits | 2 | [OrbitalIntegralsBits/Main](../OrbitalIntegralsBits/Main.lean) → [Traces/Main](Main.lean) |
+| ArithmeticGroups | 1 | [ArithmeticGroups/LatticesCocompact](../../ArithmeticGroups/LatticesCocompact.lean) → [Traces/CompactTraceFormula](CompactTraceFormula.lean) |
+| Canonical | 1 | [BumpFunctions/Centre](../../Canonical/Atoms/BumpFunctions/Centre.lean) → [Traces/Main](Main.lean) |
+| Defs.lean | 1 | [Definite/Defs](../Defs.lean) → [Traces/Coxeter](Coxeter.lean) |
+| Unitary | 1 | [Building/Kernel](../../Unitary/Building/Kernel.lean) → [Traces/ParahoricLevels](ParahoricLevels.lean) |
+
+## Used outside by
+
+3 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| WangSpecialCase | 3 | [Traces/BuildingEulerCharacteristic](BuildingEulerCharacteristic.lean) → [Traces/BuildingEulerCharacteristic](../WangSpecialCase/Traces/BuildingEulerCharacteristic.lean) |
+
+Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

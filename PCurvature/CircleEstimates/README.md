@@ -1,0 +1,59 @@
+# Circle Estimates
+
+[Project guide](../../README.md) · [Up to PCurvature](../README.md)
+
+<code>PCurvature.CircleEstimates</code>
+
+Part of [Differential equations and reduction](../README.md). The statements relate connections in characteristic zero to conditions after reduction. Different presentations use fields, reductions or scalar equations. Keep the allowed primes and exceptional loci attached to each translation.
+
+**Scope.** 2 local files, 2 Lean files including subdirectories, 208 lines.
+
+Source headings in this subtree · 4 def, 14 theorem.
+
+## Reading path
+
+One exit from this directory is [Main](Main.lean), imported by [PCurvature/ConjugateConnections/ConjugateMonodromy](../ConjugateConnections/ConjugateMonodromy.lean). Follow that import in reverse to see the surrounding argument.
+
+[CircleEstimates/Main](Main.lean) → [ConjugateConnections/ConjugateMonodromy](../ConjugateConnections/ConjugateMonodromy.lean) → … 5 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
+
+From [Main.lean](Main.lean#L81) at line 81
+
+~~~lean
+theorem Sys.Tame.three_circles [DecidableEq ι] (hS : S.Tame) (hI : S.Irred) : ∃ w C : ℕ, ∀ N ≥ 1, ∀ (h : Matrix ι ι ℂ[X]) (ε : ℝ), (∀ i j, (h i j).natDegree ≤ N) →
+~~~
+
+From [SuperexponentialDecay.lean](SuperexponentialDecay.lean#L82) at line 82
+
+~~~lean
+theorem TinyJet.spread (h : TinyJet N f a) (hU : IsOpen U) (hc : IsPreconnected U) (d : ∀ k, DifferentiableOn ℂ (f k) U) {B : ℂ → ℝ}
+~~~
+
+## Files here
+
+Imports precede their local users. The last column gives one local dependency when available, otherwise a project dependency or an external import.
+
+| File | Object or construction | Result | Reads |
+| --- | --- | --- | --- |
+| [SuperexponentialDecay.lean](SuperexponentialDecay.lean) | [<code>jet</code>](SuperexponentialDecay.lean#L8) | [<code>TinyJet.spread</code>](SuperexponentialDecay.lean#L82) | <code>Mathlib.Analysis.Complex.Liouville</code> |
+| [Main.lean](Main.lean) | [<code>comb</code>](Main.lean#L16) | [<code>Sys.Tame.three_circles</code>](Main.lean#L81) | [SuperexponentialDecay](SuperexponentialDecay.lean) |
+
+## Inputs from outside
+
+4 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| Basic | 1 | [Basic/FundamentalMatrix](../Basic/FundamentalMatrix.lean) → [CircleEstimates/Main](Main.lean) |
+| DifferentialEquations | 1 | [DifferentialEquations/Main](../DifferentialEquations/Main.lean) → [CircleEstimates/Main](Main.lean) |
+| Germs | 1 | [Germs/TaylorSeries](../Germs/TaylorSeries.lean) → [CircleEstimates/Main](Main.lean) |
+| TameSystems | 1 | [TameSystems/Irreducibility](../TameSystems/Irreducibility.lean) → [CircleEstimates/Main](Main.lean) |
+
+## Used outside by
+
+1 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| ConjugateConnections | 1 | [CircleEstimates/Main](Main.lean) → [ConjugateConnections/ConjugateMonodromy](../ConjugateConnections/ConjugateMonodromy.lean) |
+
+Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

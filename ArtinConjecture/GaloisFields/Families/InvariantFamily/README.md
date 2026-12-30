@@ -1,0 +1,71 @@
+# Invariant Family
+
+[Project guide](../../../../README.md) · [Up to Families](../README.md)
+
+<code>ArtinConjecture.GaloisFields.Families.InvariantFamily</code>
+
+**Scope.** 9 local files, 9 Lean files including subdirectories, 1,538 lines.
+
+In [Artin representations over varying fields](../../../README.md).
+
+Source headings in this subtree · 13 def, 1 abbrev, 111 theorem.
+
+## Reading path
+
+One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean). Follow that import in reverse to see the surrounding argument.
+
+[InvariantFamily/Main](Main.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
+
+From [Main.lean](Main.lean#L16) at line 16
+
+~~~lean
+theorem ArtinGalois.Fam.nonAbelianPointTheoremReduction_holds : ArtinGalois.Fam.NonAbelianPointTheoremReduction := by
+~~~
+
+From [IntegralityCongruence.lean](IntegralityCongruence.lean#L173) at line 173
+
+~~~lean
+theorem limOf_const {χ : Arith D} {y : bT D c →+* Ql B.p} {Fs : ℕ → RamanujanSelberg.G D.K D.N → ℂ} (h : LimOf χ y Fs) (o : c.O) :
+~~~
+
+## Files here
+
+Imports precede their local users. The last column gives one local dependency when available, otherwise a project dependency or an external import.
+
+| File | Object or construction | Result | Reads |
+| --- | --- | --- | --- |
+| [GaloisActionPlaces.lean](GaloisActionPlaces.lean) | — | [<code>mv_absNorm</code>](GaloisActionPlaces.lean#L90) | [Families/GoodPointImplications](../../Statements/Families/GoodPointImplications.lean) |
+| [LimitBase.lean](LimitBase.lean) | [<code>IwasawaAlgebraOverIntegers</code>](LimitBase.lean#L75) | [<code>exists_base</code>](LimitBase.lean#L342) | [Families/GoodPointImplications](../../Statements/Families/GoodPointImplications.lean) |
+| [OccurrenceFieldMaps.lean](OccurrenceFieldMaps.lean) | — | [<code>occ_comp_of_occ</code>](OccurrenceFieldMaps.lean#L82) | [Families/GoodPointImplications](../../Statements/Families/GoodPointImplications.lean) |
+| [IntegralityCongruence.lean](IntegralityCongruence.lean) | [<code>normLeOneSubring₃</code>](IntegralityCongruence.lean#L25) | [<code>limOf_const</code>](IntegralityCongruence.lean#L173) | [LimitBase](LimitBase.lean) |
+| [HeckePolynomial.lean](HeckePolynomial.lean) | [<code>qT</code>](HeckePolynomial.lean#L71) | [<code>sys_eq_hp</code>](HeckePolynomial.lean#L221) | [IntegralityCongruence](IntegralityCongruence.lean) |
+| [LimitSurjective.lean](LimitSurjective.lean) | [<code>red</code>](LimitSurjective.lean#L14) | [<code>lim_surjective</code>](LimitSurjective.lean#L144) | [IntegralityCongruence](IntegralityCongruence.lean) |
+| [ComponentThroughPoint.lean](ComponentThroughPoint.lean) | — | [<code>comp_unique</code>](ComponentThroughPoint.lean#L54) | [LimitSurjective](LimitSurjective.lean) |
+| [InvariantCuspForm.lean](InvariantCuspForm.lean) | [<code>centralHeckeOperatorInv</code>](InvariantCuspForm.lean#L118) | [<code>isInv_form</code>](InvariantCuspForm.lean#L156) | [HeckePolynomial](HeckePolynomial.lean) |
+| [Main.lean](Main.lean) | — | [<code>ArtinGalois.Fam.nonAbelianPointTheoremReduction_holds</code>](Main.lean#L16) | [InvariantCuspForm](InvariantCuspForm.lean) |
+
+## Inputs from outside
+
+19 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| Statements | 10 | [Families/GoodPointImplications](../../Statements/Families/GoodPointImplications.lean) → [InvariantFamily/Main](Main.lean) |
+| EigenSystemBounds | 2 | [EigenSystemBounds/CharacterValueField](../EigenSystemBounds/CharacterValueField.lean) → [InvariantFamily/IntegralityCongruence](IntegralityCongruence.lean) |
+| EisensteinPoints | 2 | [EisensteinPoints/EisensteinPolynomial](../EisensteinPoints/EisensteinPolynomial.lean) → [InvariantFamily/HeckePolynomial](HeckePolynomial.lean) |
+| LevelSubgroups | 2 | [LevelSubgroups/OpenCompact](../LevelSubgroups/OpenCompact.lean) → [InvariantFamily/InvariantCuspForm](InvariantCuspForm.lean) |
+| AutomorphicForms | 1 | [Rationality/SatakeAndInfinity](../../AutomorphicForms/Rationality/SatakeAndInfinity.lean) → [InvariantFamily/InvariantCuspForm](InvariantCuspForm.lean) |
+
+## Used outside by
+
+14 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| Parts | 6 | [InvariantFamily/HeckePolynomial](HeckePolynomial.lean) → [Parts/Part12](../../Parts/Part12.lean) |
+| SolubleLayers | 3 | [InvariantFamily/Main](Main.lean) → [Assembly/AuxiliaryHeckeAlgebra](../../../SolubleLayers/LinearMethod/Assembly/AuxiliaryHeckeAlgebra.lean) |
+| ModelHeckeData | 2 | [InvariantFamily/GaloisActionPlaces](GaloisActionPlaces.lean) → [ModelHeckeData/GaloisInvariance](../ModelHeckeData/GaloisInvariance.lean) |
+| BaseChangeMap | 1 | [InvariantFamily/InvariantCuspForm](InvariantCuspForm.lean) → [BaseChangeMap/SatakeComparison](../BaseChangeMap/SatakeComparison.lean) |
+| ClassicalPointSelection | 1 | [InvariantFamily/LimitBase](LimitBase.lean) → [ClassicalPointSelection/LocalContinuity](../ClassicalPointSelection/LocalContinuity.lean) |
+
+Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -1,0 +1,57 @@
+# Power Series Derivations
+
+[Project guide](../../../../README.md) · [Up to RankInduction](../README.md)
+
+<code>ArtinConjecture.AllFieldsProofs.RankInduction.PowerSeriesDerivations</code>
+
+**Scope.** 2 local files, 2 Lean files including subdirectories, 130 lines.
+
+In [Artin representations over varying fields](../../../README.md).
+
+Source headings in this subtree · 1 def, 9 theorem.
+
+## Reading path
+
+One exit from this directory is [Basic](Basic.lean), imported by [RankInduction/ObstructionVanishing/DerivationOfLift](../ObstructionVanishing/DerivationOfLift.lean). Follow that import in reverse to see the surrounding argument.
+
+[PowerSeriesDerivations/Basic](Basic.lean) → [ObstructionVanishing/DerivationOfLift](../ObstructionVanishing/DerivationOfLift.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
+
+From [Basic.lean](Basic.lean#L9) at line 9
+
+~~~lean
+theorem ser_exists_der {M : Type} [AddCommGroup M] [Module (Ser O τ) M] [Module O M] [IsScalarTower O (Ser O τ) M] (m : τ → M) :
+~~~
+
+From [PartialDerivatives.lean](PartialDerivatives.lean#L83) at line 83
+
+~~~lean
+theorem exists_der [IsCNL O] {M : Type} [AddCommGroup M] [Module (Ser O τ) M] [Module O M] [IsScalarTower O (Ser O τ) M] (m : τ → M) :
+~~~
+
+## Files here
+
+Imports precede their local users. The last column gives one local dependency when available, otherwise a project dependency or an external import.
+
+| File | Object or construction | Result | Reads |
+| --- | --- | --- | --- |
+| [PartialDerivatives.lean](PartialDerivatives.lean) | [<code>pd</code>](PartialDerivatives.lean#L64) | [<code>exists_der</code>](PartialDerivatives.lean#L83) | [RankInduction/SeriesRings](../../../AllFields/EveryField/RankInduction/SeriesRings.lean) |
+| [Basic.lean](Basic.lean) | — | [<code>ser_exists_der</code>](Basic.lean#L9) | [PartialDerivatives](PartialDerivatives.lean) |
+
+## Inputs from outside
+
+3 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| AllFields | 2 | [RankInduction/SeriesRings](../../../AllFields/EveryField/RankInduction/SeriesRings.lean) → [PowerSeriesDerivations/Basic](Basic.lean) |
+| ForMathlib | 1 | [Compatibility/Lemmas](../../../../ForMathlib/Compatibility/Lemmas.lean) → [PowerSeriesDerivations/PartialDerivatives](PartialDerivatives.lean) |
+
+## Used outside by
+
+1 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| ObstructionVanishing | 1 | [PowerSeriesDerivations/Basic](Basic.lean) → [ObstructionVanishing/DerivationOfLift](../ObstructionVanishing/DerivationOfLift.lean) |
+
+Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

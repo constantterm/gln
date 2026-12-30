@@ -1,0 +1,62 @@
+# Length Ultraproduct
+
+[Project guide](../../../../README.md) · [Up to HadamardValuedLattices](../README.md)
+
+<code>AbcConjecture.Foundations.HadamardValuedLattices.LengthUltraproduct</code>
+
+**Scope.** 3 local files, 3 Lean files including subdirectories, 181 lines.
+
+In [Heights, jets and uniform bounds](../../../README.md).
+
+Source headings in this subtree · 2 def, 1 abbrev, 14 theorem.
+
+## Reading path
+
+One exit from this directory is [LimitLength](LimitLength.lean), imported by [Foundations/HadamardValuedLattices/Ultraproduct](../Ultraproduct.lean). Follow that import in reverse to see the surrounding argument.
+
+[LengthUltraproduct/LimitLength](LimitLength.lean) → [HadamardValuedLattices/Ultraproduct](../Ultraproduct.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
+
+From [LimitLength.lean](LimitLength.lean#L130) at line 130
+
+~~~lean
+theorem exists_len (hc : ∃ s : ℕ → Set I, (∀ n, s n ∈ 𝒰) ∧ ∀ i, (∀ n, i ∈ s n) → (M i).Complete) :
+~~~
+
+From [ProductEndomorphisms.lean](ProductEndomorphisms.lean#L13) at line 13
+
+~~~lean
+theorem piSub_pow (S : ∀ i, (M i).Sub Unit) : piSub (fun i => (S i).pow ι) = (piSub S).pow ι :=
+~~~
+
+## Files here
+
+Imports precede their local users. The last column gives one local dependency when available, otherwise a project dependency or an external import.
+
+| File | Object or construction | Result | Reads |
+| --- | --- | --- | --- |
+| [ProductEndomorphisms.lean](ProductEndomorphisms.lean) | — | [<code>piSub_pow</code>](ProductEndomorphisms.lean#L13) | [HadamardValuedLattices/WordNormalForm](../WordNormalForm.lean) |
+| [LimitLength.lean](LimitLength.lean) | [<code>limRel</code>](LimitLength.lean#L19) | [<code>exists_len</code>](LimitLength.lean#L130) | [HadamardValuedLattices/RelativeLengthLemmas](../RelativeLengthLemmas.lean) |
+| [Subquotients.lean](Subquotients.lean) | — | [<code>cls_eq_of_keepsLg</code>](Subquotients.lean#L22) | [HadamardValuedLattices/Subquotients](../Subquotients.lean) |
+
+## Inputs from outside
+
+5 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| RealUltralimit.lean | 1 | [HadamardValuedLattices/RealUltralimit](../RealUltralimit.lean) → [LengthUltraproduct/LimitLength](LimitLength.lean) |
+| RelativeLengthLemmas.lean | 1 | [HadamardValuedLattices/RelativeLengthLemmas](../RelativeLengthLemmas.lean) → [LengthUltraproduct/LimitLength](LimitLength.lean) |
+| Subquotients.lean | 1 | [HadamardValuedLattices/Subquotients](../Subquotients.lean) → [LengthUltraproduct/Subquotients](Subquotients.lean) |
+| Ultraproduct.lean | 1 | [HadamardValuedLattices/Ultraproduct](../Ultraproduct.lean) → [LengthUltraproduct/Subquotients](Subquotients.lean) |
+| WordNormalForm.lean | 1 | [HadamardValuedLattices/WordNormalForm](../WordNormalForm.lean) → [LengthUltraproduct/ProductEndomorphisms](ProductEndomorphisms.lean) |
+
+## Used outside by
+
+3 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| Ultraproduct.lean | 2 | [LengthUltraproduct/LimitLength](LimitLength.lean) → [HadamardValuedLattices/Ultraproduct](../Ultraproduct.lean) |
+| UltraproductMaps.lean | 1 | [LengthUltraproduct/Subquotients](Subquotients.lean) → [HadamardValuedLattices/UltraproductMaps](../UltraproductMaps.lean) |
+
+Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

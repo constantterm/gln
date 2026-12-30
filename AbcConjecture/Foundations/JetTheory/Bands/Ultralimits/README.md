@@ -1,0 +1,56 @@
+# Ultralimits
+
+[Project guide](../../../../../README.md) · [Up to Bands](../README.md)
+
+<code>AbcConjecture.Foundations.JetTheory.Bands.Ultralimits</code>
+
+**Scope.** 2 local files, 2 Lean files including subdirectories, 191 lines.
+
+In [Heights, jets and uniform bounds](../../../../README.md).
+
+Source headings in this subtree · 2 def, 1 structure, 19 theorem.
+
+## Reading path
+
+One exit from this directory is [Chain](Chain.lean), imported by [JetTheory/Bands/Degenerations](../Degenerations.lean). Follow that import in reverse to see the surrounding argument.
+
+[Ultralimits/Chain](Chain.lean) → [Bands/Degenerations](../Degenerations.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
+
+From [Chain.lean](Chain.lean#L67) at line 67
+
+~~~lean
+theorem exists_ext_chain (S : ℕ → Stage K G) (E : ∀ n, Ext (S n) (S (n + 1))) :
+~~~
+
+From [EquivariantMaps.lean](EquivariantMaps.lean#L85) at line 85
+
+~~~lean
+theorem exists_moved {O P : Obj K G} (U : EquivariantUltraproduct 𝒰 (fun _ => O) P) (c : I → G) (ρ : G →* G)
+~~~
+
+## Files here
+
+Imports precede their local users. The last column gives one local dependency when available, otherwise a project dependency or an external import.
+
+| File | Object or construction | Result | Reads |
+| --- | --- | --- | --- |
+| [EquivariantMaps.lean](EquivariantMaps.lean) | [<code>EquivariantUltraproduct</code>](EquivariantMaps.lean#L21) | [<code>exists_moved</code>](EquivariantMaps.lean#L85) | [Bands/Ultraproducts](../Ultraproducts.lean) |
+| [Chain.lean](Chain.lean) | [<code>iter</code>](Chain.lean#L18) | [<code>exists_ext_chain</code>](Chain.lean#L67) | [EquivariantMaps](EquivariantMaps.lean) |
+
+## Inputs from outside
+
+1 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| Ultraproducts.lean | 1 | [Bands/Ultraproducts](../Ultraproducts.lean) → [Ultralimits/EquivariantMaps](EquivariantMaps.lean) |
+
+## Used outside by
+
+1 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| Degenerations.lean | 1 | [Ultralimits/Chain](Chain.lean) → [Bands/Degenerations](../Degenerations.lean) |
+
+Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -1,0 +1,70 @@
+# Mobius Coordinate
+
+[Project guide](../../../../README.md) · [Up to Curves](../README.md)
+
+<code>AnabelianGeometry.Foundations.Curves.MobiusCoordinate</code>
+
+**Scope.** 10 local files, 10 Lean files including subdirectories, 678 lines.
+
+In [Reconstructing curves and covers from groups](../../../README.md).
+
+Source headings in this subtree · 2 def, 1 abbrev, 39 theorem.
+
+## Reading path
+
+One exit from this directory is [Frobenius](Frobenius.lean), imported by [FundamentalGroups/RepresentationPullback/Part01](../../FundamentalGroups/RepresentationPullback/Part01.lean). Follow that import in reverse to see the surrounding argument.
+
+[MobiusCoordinate/Frobenius](Frobenius.lean) → [RepresentationPullback/Part01](../../FundamentalGroups/RepresentationPullback/Part01.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
+
+From [Frobenius.lean](Frobenius.lean#L32) at line 32
+
+~~~lean
+theorem positiveDegreePowerIsFrobeniusPower_holds : PositiveDegreePowerIsFrobeniusPower := by
+~~~
+
+From [ResidueFieldCardinality.lean](ResidueFieldCardinality.lean#L9) at line 9
+
+~~~lean
+theorem card_residueField_below_eq_prime_pow {C : Type} [Field C] (p : ℕ) [hp : Fact p.Prime] [CharP C p]
+~~~
+
+## Files here
+
+Imports precede their local users. The last column gives one local dependency when available, otherwise a project dependency or an external import.
+
+| File | Object or construction | Result | Reads |
+| --- | --- | --- | --- |
+| [Constants.lean](Constants.lean) | [<code>ClosureConstantField₂</code>](Constants.lean#L11) | [<code>X_not_mem</code>](Constants.lean#L65) | [FiniteFibres/CoordinateStatements](../../Valuations/FiniteFibres/CoordinateStatements.lean) |
+| [InertiaTransport.lean](InertiaTransport.lean) | — | [<code>inertiaAndPositiveDegreeTransport_holds</code>](InertiaTransport.lean#L16) | [FiniteFibres/CoordinateStatements](../../Valuations/FiniteFibres/CoordinateStatements.lean) |
+| [PolynomialValuations.lean](PolynomialValuations.lean) | — | [<code>valuation_aeval_at_infinity</code>](PolynomialValuations.lean#L65) | [Constants](Constants.lean) |
+| [ResidueFieldCardinality.lean](ResidueFieldCardinality.lean) | — | [<code>card_residueField_below_eq_prime_pow</code>](ResidueFieldCardinality.lean#L9) | [FiniteFibres/FrobeniusExistenceStatement](../../Valuations/FiniteFibres/FrobeniusExistenceStatement.lean) |
+| [RationalRepresentation.lean](RationalRepresentation.lean) | [<code>IsConstantCoeffFraction</code>](RationalRepresentation.lean#L11) | [<code>exists_polynomial_quotient_of_mem_kz</code>](RationalRepresentation.lean#L20) | [PolynomialValuations](PolynomialValuations.lean) |
+| [PlaceDichotomy.lean](PlaceDichotomy.lean) | — | [<code>place_dichotomy_of_comap_kz</code>](PlaceDichotomy.lean#L95) | [RationalRepresentation](RationalRepresentation.lean) |
+| [PointsOfPlaces.lean](PointsOfPlaces.lean) | [<code>LiesAtProjectivePoint</code>](PointsOfPlaces.lean#L11) | [<code>exists_distinct_points_of_distinct_places</code>](PointsOfPlaces.lean#L67) | [PlaceDichotomy](PlaceDichotomy.lean) |
+| [Frobenius.lean](Frobenius.lean) | — | [<code>positiveDegreePowerIsFrobeniusPower_holds</code>](Frobenius.lean#L32) | [ResidueFieldCardinality](ResidueFieldCardinality.lean) |
+| [SeparatingCoordinate.lean](SeparatingCoordinate.lean) | — | [<code>moebiusCoordinateSeparatesPoints_holds</code>](SeparatingCoordinate.lean#L38) | [PointsOfPlaces](PointsOfPlaces.lean) |
+| [Main.lean](Main.lean) | — | [<code>twoPointSeparatingRepresentation_holds</code>](Main.lean#L13) | [SeparatingCoordinate](SeparatingCoordinate.lean) |
+
+## Inputs from outside
+
+10 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| Valuations | 8 | [FrobeniusExistence/AlgebraicClosure](../../Valuations/FrobeniusExistence/AlgebraicClosure.lean) → [MobiusCoordinate/Frobenius](Frobenius.lean) |
+| FundamentalGroups | 1 | [FiniteFibres/PowerIntegrality](../../FundamentalGroups/FiniteFibres/PowerIntegrality.lean) → [MobiusCoordinate/Main](Main.lean) |
+| LogarithmicForms | 1 | [LogarithmicForms/FiniteExtensionFunctionField](../LogarithmicForms/FiniteExtensionFunctionField.lean) → [MobiusCoordinate/Frobenius](Frobenius.lean) |
+
+## Used outside by
+
+16 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| FundamentalGroups | 9 | [MobiusCoordinate/Frobenius](Frobenius.lean) → [RepresentationPullback/Part01](../../FundamentalGroups/RepresentationPullback/Part01.lean) |
+| ConstantFieldExtension | 2 | [MobiusCoordinate/ResidueFieldCardinality](ResidueFieldCardinality.lean) → [ConstantFieldExtension/Constants](../ConstantFieldExtension/Constants.lean) |
+| Valuations | 2 | [MobiusCoordinate/Frobenius](Frobenius.lean) → [Approximation/FrobeniusCongruenceBase](../../Valuations/Approximation/FrobeniusCongruenceBase.lean) |
+| Assembly | 1 | [MobiusCoordinate/Main](Main.lean) → [FunctionFieldHomomorphisms/LocalFromParts](../../Assembly/FunctionFieldHomomorphisms/LocalFromParts.lean) |
+| GaloisRepresentations | 1 | [MobiusCoordinate/Frobenius](Frobenius.lean) → [FunctionFieldDescent/Frobenius](../../GaloisRepresentations/FunctionFieldDescent/Frobenius.lean) |
+
+Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

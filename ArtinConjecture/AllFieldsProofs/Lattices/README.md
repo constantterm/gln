@@ -1,0 +1,60 @@
+# Lattices
+
+[Project guide](../../../README.md) · [Up to AllFieldsProofs](../README.md)
+
+<code>ArtinConjecture.AllFieldsProofs.Lattices</code>
+
+**Scope.** 0 local files, 21 Lean files including subdirectories, 2,784 lines.
+
+In [Artin representations over varying fields](../../README.md).
+
+Source headings in this subtree · 57 def, 1 structure, 2 abbrev, 174 theorem, 2 lemma.
+
+## Reading path
+
+One exit from this directory is [LatticeChainComplex/Acyclicity](LatticeChainComplex/Acyclicity.lean), imported by [HomologicalAlgebra/HomologicalDimension/Main](../HomologicalAlgebra/HomologicalDimension/Main.lean). Follow that import in reverse to see the surrounding argument.
+
+[LatticeChainComplex/Acyclicity](LatticeChainComplex/Acyclicity.lean) → [HomologicalDimension/Main](../HomologicalAlgebra/HomologicalDimension/Main.lean) → … 14 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
+
+From [LatticeChainComplex/Acyclicity.lean](LatticeChainComplex/Acyclicity.lean#L224) at line 224
+
+~~~lean
+theorem ArtinAllFieldsProofs.Dim.latAcycJoin_holds : ArtinAllFieldsProofs.Dim.LatAcycJoin := by
+~~~
+
+From [LatticeChainComplex/Assembly.lean](LatticeChainComplex/Assembly.lean#L96) at line 96
+
+~~~lean
+theorem ArtinAllFieldsProofs.Dim.latJoin_holds : ArtinAllFieldsProofs.Dim.LatJoin := by
+~~~
+
+## Subdirectories
+
+| Branch | Files below | Declaration or import hub |
+| --- | ---: | --- |
+| [LatticeChainComplex](LatticeChainComplex/README.md) | 11 | [<code>ArtinAllFieldsProofs.Dim.latAcycJoin_holds</code>](LatticeChainComplex/Acyclicity.lean#L224) |
+| [LatticePairConfiguration](LatticePairConfiguration/README.md) | 4 | [<code>ArtinAllFieldsProofs.Z.X.headCfg_holds</code>](LatticePairConfiguration/Main.lean#L11) |
+| [SelfDualVolume](SelfDualVolume/README.md) | 6 | [<code>ArtinAllFieldsProofs.Z.X.headUnit_holds</code>](SelfDualVolume/WittUnit.lean#L81) |
+
+## Inputs from outside
+
+18 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| SolubleLayers | 6 | [LocalFields/SelfDuality](../../SolubleLayers/CharacterMainConjecture/ExplicitReciprocity/LocalFields/SelfDuality.lean) → [SelfDualVolume/WittSquareRoot](SelfDualVolume/WittSquareRoot.lean) |
+| Adeles | 5 | [SubfieldCoordinates/InducedPlaces](../Adeles/SubfieldCoordinates/InducedPlaces.lean) → [LatticePairConfiguration/SupportCondition](LatticePairConfiguration/SupportCondition.lean) |
+| Statements | 4 | [KatzCocycleTransfer/VolumeConstantIntegral](../Statements/KatzCocycleTransfer/VolumeConstantIntegral.lean) → [SelfDualVolume/WittUnit](SelfDualVolume/WittUnit.lean) |
+| LFunctions | 2 | [KatzMeasure/ImaginaryQuadraticField](../LFunctions/KatzMeasure/ImaginaryQuadraticField.lean) → [SelfDualVolume/WittUnit](SelfDualVolume/WittUnit.lean) |
+| HomologicalAlgebra | 1 | [HomologicalDimension/Lemmas](../HomologicalAlgebra/HomologicalDimension/Lemmas.lean) → [LatticeChainComplex/Defs](LatticeChainComplex/Defs.lean) |
+
+## Used outside by
+
+12 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| HomologicalAlgebra | 9 | [LatticeChainComplex/Acyclicity](LatticeChainComplex/Acyclicity.lean) → [HomologicalDimension/Main](../HomologicalAlgebra/HomologicalDimension/Main.lean) |
+| LFunctions | 3 | [LatticePairConfiguration/Main](LatticePairConfiguration/Main.lean) → [KatzMeasure/Cocycle](../LFunctions/KatzMeasure/Cocycle.lean) |
+
+Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

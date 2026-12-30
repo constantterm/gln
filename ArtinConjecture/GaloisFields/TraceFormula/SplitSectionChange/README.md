@@ -1,0 +1,61 @@
+# Split Section Change
+
+[Project guide](../../../../README.md) · [Up to TraceFormula](../README.md)
+
+<code>ArtinConjecture.GaloisFields.TraceFormula.SplitSectionChange</code>
+
+**Scope.** 7 local files, 7 Lean files including subdirectories, 722 lines.
+
+In [Artin representations over varying fields](../../../README.md).
+
+Source headings in this subtree · 10 def, 55 theorem.
+
+## Reading path
+
+One exit from this directory is [Phase](Phase.lean), imported by [TraceFormula/SplitSectionStep/Main](../SplitSectionStep/Main.lean). Follow that import in reverse to see the surrounding argument.
+
+[SplitSectionChange/Phase](Phase.lean) → [SplitSectionStep/Main](../SplitSectionStep/Main.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
+
+From [Phase.lean](Phase.lean#L14) at line 14
+
+~~~lean
+theorem phase :
+~~~
+
+From [CharacterDifference.lean](CharacterDifference.lean#L111) at line 111
+
+~~~lean
+theorem sum_extend_mul_extend (hrn : r ≤ n) (u v : Fin r → Q.x.K) :
+~~~
+
+## Files here
+
+Imports precede their local users. The last column gives one local dependency when available, otherwise a project dependency or an external import.
+
+| File | Object or construction | Result | Reads |
+| --- | --- | --- | --- |
+| [FirstEntrywiseIdentity.lean](FirstEntrywiseIdentity.lean) | [<code>Y1'</code>](FirstEntrywiseIdentity.lean#L30) | [<code>core1</code>](FirstEntrywiseIdentity.lean#L90) | [SplitSectionStep/HeightDependence](../SplitSectionStep/HeightDependence.lean) |
+| [SecondEntrywiseIdentity.lean](SecondEntrywiseIdentity.lean) | [<code>K2'</code>](SecondEntrywiseIdentity.lean#L15) | [<code>core2</code>](SecondEntrywiseIdentity.lean#L48) | [FirstEntrywiseIdentity](FirstEntrywiseIdentity.lean) |
+| [SectionEntries.lean](SectionEntries.lean) | — | [<code>h2_apply</code>](SectionEntries.lean#L143) | [SecondEntrywiseIdentity](SecondEntrywiseIdentity.lean) |
+| [MatrixIdentities.lean](MatrixIdentities.lean) | [<code>singleRowMatrix₂</code>](MatrixIdentities.lean#L9) | [<code>F4</code>](MatrixIdentities.lean#L91) | [SectionEntries](SectionEntries.lean) |
+| [ArgumentsAgree.lean](ArgumentsAgree.lean) | — | [<code>arg_eq</code>](ArgumentsAgree.lean#L25) | [MatrixIdentities](MatrixIdentities.lean) |
+| [CharacterDifference.lean](CharacterDifference.lean) | — | [<code>sum_extend_mul_extend</code>](CharacterDifference.lean#L111) | [ArgumentsAgree](ArgumentsAgree.lean) |
+| [Phase.lean](Phase.lean) | — | [<code>phase</code>](Phase.lean#L14) | [CharacterDifference](CharacterDifference.lean) |
+
+## Inputs from outside
+
+2 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| SplitSectionStep | 2 | [SplitSectionStep/MatrixCoordinates](../SplitSectionStep/MatrixCoordinates.lean) → [SplitSectionChange/SectionEntries](SectionEntries.lean) |
+
+## Used outside by
+
+1 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| SplitSectionStep | 1 | [SplitSectionChange/Phase](Phase.lean) → [SplitSectionStep/Main](../SplitSectionStep/Main.lean) |
+
+Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

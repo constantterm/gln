@@ -1,0 +1,61 @@
+# Contour Weights
+
+[Project guide](../../../../README.md) · [Up to LFunctions](../README.md)
+
+<code>ArtinConjecture.GaloisFields.LFunctions.ContourWeights</code>
+
+**Scope.** 4 local files, 4 Lean files including subdirectories, 985 lines.
+
+In [Artin representations over varying fields](../../../README.md).
+
+Source headings in this subtree · 7 def, 2 structure, 4 theorem, 49 lemma.
+
+## Reading path
+
+One exit from this directory is [Main](Main.lean), imported by [LFunctions/MeanValueAssembly/ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean). Follow that import in reverse to see the surrounding argument.
+
+[ContourWeights/Main](Main.lean) → [MeanValueAssembly/ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
+
+From [Main.lean](Main.lean#L140) at line 140
+
+~~~lean
+theorem contourWeights_holds : ContourWeightEstimateReduction := by
+~~~
+
+From [SizeConditions.lean](SizeConditions.lean#L129) at line 129
+
+~~~lean
+theorem exists_sizeConditions_and_bound_rpow (hs : Symm) (hnu : ArtinGalois.MeanValueSeriesProperties.ComplexMeasureProperties) (ax : W.Ax c) (δ : ℝ) (hδ : 0 < δ) :
+~~~
+
+## Files here
+
+Imports precede their local users. The last column gives one local dependency when available, otherwise a project dependency or an external import.
+
+| File | Object or construction | Result | Reads |
+| --- | --- | --- | --- |
+| [Couples.lean](Couples.lean) | [<code>Gd</code>](Couples.lean#L16) | [<code>couple_facts</code>](Couples.lean#L155) | [MeanValueStatements/MassAndRank](../MeanValueStatements/MassAndRank.lean) |
+| [WeightBound.lean](WeightBound.lean) | [<code>sv</code>](WeightBound.lean#L10) | [<code>wt_le</code>](WeightBound.lean#L319) | [Couples](Couples.lean) |
+| [SizeConditions.lean](SizeConditions.lean) | [<code>ContourSizeConditions</code>](SizeConditions.lean#L11) | [<code>exists_sizeConditions_and_bound_rpow</code>](SizeConditions.lean#L129) | [WeightBound](WeightBound.lean) |
+| [Main.lean](Main.lean) | [<code>tag</code>](Main.lean#L11) | [<code>contourWeights_holds</code>](Main.lean#L140) | [SizeConditions](SizeConditions.lean) |
+
+## Inputs from outside
+
+3 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| Statements | 2 | [MeanValueTheory/BasicEstimates](../../Statements/MeanValueTheory/BasicEstimates.lean) → [ContourWeights/Main](Main.lean) |
+| MeanValueStatements | 1 | [MeanValueStatements/MassAndRank](../MeanValueStatements/MassAndRank.lean) → [ContourWeights/Couples](Couples.lean) |
+
+## Used outside by
+
+3 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| HorizontalSegments | 1 | [ContourWeights/Main](Main.lean) → [HorizontalSegments/PairFactorMajorant](../HorizontalSegments/PairFactorMajorant.lean) |
+| Matchings | 1 | [ContourWeights/Main](Main.lean) → [Matchings/PairFactorBounded](../Matchings/PairFactorBounded.lean) |
+| MeanValueAssembly | 1 | [ContourWeights/Main](Main.lean) → [MeanValueAssembly/ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) |
+
+Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -1,0 +1,63 @@
+# Fibre Of Place
+
+[Project guide](../../../../README.md) · [Up to Curves](../README.md)
+
+<code>AnabelianGeometry.Foundations.Curves.FibreOfPlace</code>
+
+**Scope.** 4 local files, 4 Lean files including subdirectories, 246 lines.
+
+In [Reconstructing curves and covers from groups](../../../README.md).
+
+Source headings in this subtree · 7 theorem.
+
+## Reading path
+
+One exit from this directory is [Main](Main.lean), imported by [Assembly/CurveModels/Part02](../../Assembly/CurveModels/Part02.lean). Follow that import in reverse to see the surrounding argument.
+
+[FibreOfPlace/Main](Main.lean) → [CurveModels/Part02](../../Assembly/CurveModels/Part02.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
+
+From [Main.lean](Main.lean#L14) at line 14
+
+~~~lean
+theorem fibreOfPlace_holds : PadicSections.G.LocalCurveModels.H.FibreEqSumConjugates := by
+~~~
+
+From [SumOverEmbeddings.lean](SumOverEmbeddings.lean#L28) at line 28
+
+~~~lean
+theorem fibre_sum_over_embeddings_tower [IsAlgClosed K] (hF : IsFunField K F) [FiniteDimensional F L] [FiniteDimensional F N]
+~~~
+
+## Files here
+
+Imports precede their local users. The last column gives one local dependency when available, otherwise a project dependency or an external import.
+
+| File | Object or construction | Result | Reads |
+| --- | --- | --- | --- |
+| [FixedFieldPowers.lean](FixedFieldPowers.lean) | — | [<code>fix_pow</code>](FixedFieldPowers.lean#L31) | <code>Mathlib</code> |
+| [Multiplicity.lean](Multiplicity.lean) | — | [<code>multiplicity_eq_finInsepDegree_mul_card</code>](Multiplicity.lean#L27) | [EmbeddingCount/Lemmas](../EmbeddingCount/Lemmas.lean) |
+| [SumOverEmbeddings.lean](SumOverEmbeddings.lean) | — | [<code>fibre_sum_over_embeddings_tower</code>](SumOverEmbeddings.lean#L28) | [Multiplicity](Multiplicity.lean) |
+| [Main.lean](Main.lean) | — | [<code>fibreOfPlace_holds</code>](Main.lean#L14) | [SumOverEmbeddings](SumOverEmbeddings.lean) |
+
+## Inputs from outside
+
+7 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| EmbeddingCount | 2 | [EmbeddingCount/FunctionFieldMapFinite](../EmbeddingCount/FunctionFieldMapFinite.lean) → [FibreOfPlace/Main](Main.lean) |
+| AbelianVarieties | 1 | [ThetaStatements/Constants](../../AbelianVarieties/ThetaStatements/Constants.lean) → [FibreOfPlace/Multiplicity](Multiplicity.lean) |
+| CurvesGoodReduction | 1 | [Curves/BasicProperties](../../CurvesGoodReduction/Curves/BasicProperties.lean) → [FibreOfPlace/Multiplicity](Multiplicity.lean) |
+| FundamentalGroups | 1 | [KummerCriterion/ValuationSubrings](../../FundamentalGroups/KummerCriterion/ValuationSubrings.lean) → [FibreOfPlace/Multiplicity](Multiplicity.lean) |
+| PolarDivisors | 1 | [PolarDivisors/FundamentalEquality](../PolarDivisors/FundamentalEquality.lean) → [FibreOfPlace/Multiplicity](Multiplicity.lean) |
+
+## Used outside by
+
+2 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| Assembly | 1 | [FibreOfPlace/Main](Main.lean) → [CurveModels/Part02](../../Assembly/CurveModels/Part02.lean) |
+| EllipticCurves | 1 | [FibreOfPlace/Main](Main.lean) → [SupersingularFrobenius/GenericPoint](../../EllipticCurves/SupersingularFrobenius/GenericPoint.lean) |
+
+Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

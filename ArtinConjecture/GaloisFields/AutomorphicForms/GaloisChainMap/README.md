@@ -1,0 +1,64 @@
+# Galois Chain Map
+
+[Project guide](../../../../README.md) · [Up to AutomorphicForms](../README.md)
+
+<code>ArtinConjecture.GaloisFields.AutomorphicForms.GaloisChainMap</code>
+
+**Scope.** 6 local files, 6 Lean files including subdirectories, 1,207 lines.
+
+In [Artin representations over varying fields](../../../README.md).
+
+Source headings in this subtree · 21 def, 1 abbrev, 103 theorem.
+
+## Reading path
+
+One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Assembly/FixedPrimesPreliminaries](../../../SolubleLayers/LinearMethod/Assembly/FixedPrimesPreliminaries.lean). Follow that import in reverse to see the surrounding argument.
+
+[GaloisChainMap/Main](Main.lean) → [Assembly/FixedPrimesPreliminaries](../../../SolubleLayers/LinearMethod/Assembly/FixedPrimesPreliminaries.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
+
+From [Main.lean](Main.lean#L9) at line 9
+
+~~~lean
+theorem chainG_holds : ArtinGalois.HarmonicFormComparison.ChainG := by
+~~~
+
+From [CoordinatePermutation.lean](CoordinatePermutation.lean#L242) at line 242
+
+~~~lean
+theorem adelicAut_mul_adelicExp (hdat : IsGamDat D U σ g α Ah J ψ) (hA : IsGamA D g gK Ah a) (x : RamanujanSelberg.G D.K D.N) (Y : RealLieAlgebraCoordinates D j) :
+~~~
+
+## Files here
+
+Imports precede their local users. The last column gives one local dependency when available, otherwise a project dependency or an external import.
+
+| File | Object or construction | Result | Reads |
+| --- | --- | --- | --- |
+| [InfiniteCoordinates.lean](InfiniteCoordinates.lean) | [<code>resE</code>](InfiniteCoordinates.lean#L13) | [<code>a_coord</code>](InfiniteCoordinates.lean#L297) | [CochainModel/ClassMap](../../Statements/CochainModel/ClassMap.lean) |
+| [RationalPoints.lean](RationalPoints.lean) | [<code>cI</code>](RationalPoints.lean#L13) | [<code>adelicAut_rationalPointsToAdelic</code>](RationalPoints.lean#L104) | [InfiniteCoordinates](InfiniteCoordinates.lean) |
+| [CoordinatePermutation.lean](CoordinatePermutation.lean) | [<code>RealCoordinatePermutation</code>](CoordinatePermutation.lean#L41) | [<code>adelicAut_mul_adelicExp</code>](CoordinatePermutation.lean#L242) | [RationalPoints](RationalPoints.lean) |
+| [Intertwiner.lean](Intertwiner.lean) | [<code>Idx</code>](Intertwiner.lean#L13) | [<code>J_rho</code>](Intertwiner.lean#L299) | [CoordinatePermutation](CoordinatePermutation.lean) |
+| [Augmentation.lean](Augmentation.lean) | [<code>PermutedArguments</code>](Augmentation.lean#L13) | [<code>galoisTransport_augmentation</code>](Augmentation.lean#L156) | [Intertwiner](Intertwiner.lean) |
+| [Main.lean](Main.lean) | — | [<code>chainG_holds</code>](Main.lean#L9) | [Augmentation](Augmentation.lean) |
+
+## Inputs from outside
+
+1 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| Statements | 1 | [CochainModel/ClassMap](../../Statements/CochainModel/ClassMap.lean) → [GaloisChainMap/InfiniteCoordinates](InfiniteCoordinates.lean) |
+
+## Used outside by
+
+7 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| DeRhamSquareZero | 1 | [GaloisChainMap/CoordinatePermutation](CoordinatePermutation.lean) → [DeRhamSquareZero/RealBracket](../DeRhamSquareZero/RealBracket.lean) |
+| FormTransport | 1 | [GaloisChainMap/CoordinatePermutation](CoordinatePermutation.lean) → [FormTransport/TangentBasis](../FormTransport/TangentBasis.lean) |
+| LinearAlgebra | 1 | [GaloisChainMap/CoordinatePermutation](CoordinatePermutation.lean) → [Minors/HermitianBasis](../../LinearAlgebra/Minors/HermitianBasis.lean) |
+| SignLemma | 1 | [GaloisChainMap/Main](Main.lean) → [SignLemma/FromHypotheses](../SignLemma/FromHypotheses.lean) |
+| SolubleLayers | 1 | [GaloisChainMap/Main](Main.lean) → [Assembly/FixedPrimesPreliminaries](../../../SolubleLayers/LinearMethod/Assembly/FixedPrimesPreliminaries.lean) |
+
+Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

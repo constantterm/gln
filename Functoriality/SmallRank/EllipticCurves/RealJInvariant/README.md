@@ -1,0 +1,70 @@
+# Real JInvariant
+
+[Project guide](../../../../README.md) · [Up to EllipticCurves](../README.md)
+
+<code>Functoriality.SmallRank.EllipticCurves.RealJInvariant</code>
+
+**Scope.** 8 local files, 8 Lean files including subdirectories, 1,703 lines.
+
+In [Transfers and operations on parameters](../../../README.md).
+
+Source headings in this subtree · 9 def, 1 instance, 90 theorem, 7 lemma.
+
+## Reading path
+
+One exit from this directory is [QuadraticCharacter](QuadraticCharacter.lean), imported by [GaloisRepresentations/Patching/RamifiedCharacter](../../GaloisRepresentations/Patching/RamifiedCharacter.lean). Follow that import in reverse to see the surrounding argument.
+
+[RealJInvariant/QuadraticCharacter](QuadraticCharacter.lean) → [Patching/RamifiedCharacter](../../GaloisRepresentations/Patching/RamifiedCharacter.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
+
+From [QuadraticCharacter.lean](QuadraticCharacter.lean#L164) at line 164
+
+~~~lean
+theorem exs (I : AutomorphicTensorProduct.In) (S : SupercuspidalCorrespondenceExists) (T : LocalLanglandsCorrespondence.ReciprocityTransport) (X : TotallyRealFunctoriality.X2) : ExS := by
+~~~
+
+From [QuadraticTwist.lean](QuadraticTwist.lean#L365) at line 365
+
+~~~lean
+theorem tw2 : QuadraticTwistAlmostAllPlaces := fun K _ => ⟨QuadraticTwistPoints.goodM_variableChange_smul_iff K, QuadraticTwistPoints.goodM_quadratic_twist K⟩
+~~~
+
+## Files here
+
+Imports precede their local users. The last column gives one local dependency when available, otherwise a project dependency or an external import.
+
+| File | Object or construction | Result | Reads |
+| --- | --- | --- | --- |
+| [Statement.lean](Statement.lean) | [<code>RealJModularityCMField</code>](Statement.lean#L4) | — | [EllipticCurves/ComplexMultiplicationModularity](../../Statements/EllipticCurves/ComplexMultiplicationModularity.lean) |
+| [QuadraticTwist.lean](QuadraticTwist.lean) | [<code>res</code>](QuadraticTwist.lean#L196) | [<code>tw2</code>](QuadraticTwist.lean#L365) | [TotallyRealModularity/TwistAndSplitting](../TotallyRealModularity/TwistAndSplitting.lean) |
+| [WeierstrassTwists.lean](WeierstrassTwists.lean) | [<code>QuadraticCharacterTwistProperty</code>](WeierstrassTwists.lean#L71) | [<code>glob</code>](WeierstrassTwists.lean#L110) | [TotallyRealModularity/TwistAndSplitting](../TotallyRealModularity/TwistAndSplitting.lean) |
+| [HasseWeil.lean](HasseWeil.lean) | — | [<code>realJAllOf</code>](HasseWeil.lean#L76) | [Statement](Statement.lean) |
+| [Modularity.lean](Modularity.lean) | — | [<code>realJOf</code>](Modularity.lean#L109) | [WeierstrassTwists](WeierstrassTwists.lean) |
+| [QuadraticCharacter.lean](QuadraticCharacter.lean) | [<code>sg</code>](QuadraticCharacter.lean#L29) | [<code>exs</code>](QuadraticCharacter.lean#L164) | [TotallyRealModularity/QuadraticHeckeCharacter](../TotallyRealModularity/QuadraticHeckeCharacter.lean) |
+| [AutomorphicInduction.lean](AutomorphicInduction.lean) | [<code>GammaComplexQuotient</code>](AutomorphicInduction.lean#L38) | [<code>ellipticElementFullDegree_main_holds</code>](AutomorphicInduction.lean#L515) | [QuadraticCharacter](QuadraticCharacter.lean) |
+| [ComplexMultiplication.lean](ComplexMultiplication.lean) | — | [<code>realJAll</code>](ComplexMultiplication.lean#L254) | [AutomorphicInduction](AutomorphicInduction.lean) |
+
+## Inputs from outside
+
+63 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| TotallyRealModularity | 16 | [TotallyRealModularity/QuadraticHeckeCharacter](../TotallyRealModularity/QuadraticHeckeCharacter.lean) → [RealJInvariant/QuadraticCharacter](QuadraticCharacter.lean) |
+| AutomorphicForms | 9 | [CMBaseChange/SplitPlaceInduction](../../AutomorphicForms/CMBaseChange/SplitPlaceInduction.lean) → [RealJInvariant/QuadraticCharacter](QuadraticCharacter.lean) |
+| GaloisRepresentations | 8 | [HarrisTrick/BaseChangeSupport](../../GaloisRepresentations/HarrisTrick/BaseChangeSupport.lean) → [RealJInvariant/QuadraticCharacter](QuadraticCharacter.lean) |
+| ComplexMultiplication | 5 | [ComplexMultiplication/FieldTransport](../ComplexMultiplication/FieldTransport.lean) → [RealJInvariant/AutomorphicInduction](AutomorphicInduction.lean) |
+| TateModule | 5 | [TateModule/Main](../TateModule/Main.lean) → [RealJInvariant/AutomorphicInduction](AutomorphicInduction.lean) |
+
+## Used outside by
+
+30 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| TotallyRealJInvariant | 5 | [RealJInvariant/ComplexMultiplication](ComplexMultiplication.lean) → [TotallyRealJInvariant/Main](../TotallyRealJInvariant/Main.lean) |
+| GaloisRepresentations | 4 | [RealJInvariant/QuadraticCharacter](QuadraticCharacter.lean) → [Patching/RamifiedCharacter](../../GaloisRepresentations/Patching/RamifiedCharacter.lean) |
+| ModularityOverCMFields | 4 | [RealJInvariant/AutomorphicInduction](AutomorphicInduction.lean) → [ModularityOverCMFields/SphericalCriterion](../ModularityOverCMFields/SphericalCriterion.lean) |
+| Reciprocity | 4 | [RealJInvariant/QuadraticCharacter](QuadraticCharacter.lean) → [BaseChange/SignCharacters](../../../../Reciprocity/RegularWeight/AutomorphicForms/BaseChange/SignCharacters.lean) |
+| TotallyRealModularity | 4 | [RealJInvariant/AutomorphicInduction](AutomorphicInduction.lean) → [TotallyRealModularity/Assembly](../TotallyRealModularity/Assembly.lean) |
+
+Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

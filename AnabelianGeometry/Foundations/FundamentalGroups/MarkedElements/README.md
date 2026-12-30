@@ -1,0 +1,69 @@
+# Marked Elements
+
+[Project guide](../../../../README.md) · [Up to FundamentalGroups](../README.md)
+
+<code>AnabelianGeometry.Foundations.FundamentalGroups.MarkedElements</code>
+
+**Scope.** 10 local files, 10 Lean files including subdirectories, 730 lines.
+
+In [Reconstructing curves and covers from groups](../../../README.md).
+
+Source headings in this subtree · 8 def, 24 theorem.
+
+## Reading path
+
+One exit from this directory is [DualCharacters](DualCharacters.lean), imported by [FundamentalGroups/TripodGroup/GeometricGroup](../TripodGroup/GeometricGroup.lean). Follow that import in reverse to see the surrounding argument.
+
+[MarkedElements/DualCharacters](DualCharacters.lean) → [TripodGroup/GeometricGroup](../TripodGroup/GeometricGroup.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
+
+From [DualCharacters.lean](DualCharacters.lean#L9) at line 9
+
+~~~lean
+theorem inertiaDualCharacters_holds : TypeZeroMarkedElements.InertiaDualCharacters := exists_dual_characters_unit_on_last
+~~~
+
+From [Main.lean](Main.lean#L65) at line 65
+
+~~~lean
+theorem lastMarkedUnitValue_of_inertiaDualCharacters (hK : TypeZeroMarkedElements.InertiaDualCharacters) : LastMarkedUnitValue := TypeZeroMarkedElements.lastMarkedUnitValue_of_dualCharacters hK
+~~~
+
+## Files here
+
+Imports precede their local users. The last column gives one local dependency when available, otherwise a project dependency or an external import.
+
+| File | Object or construction | Result | Reads |
+| --- | --- | --- | --- |
+| [Reduction.lean](Reduction.lean) | [<code>IsAlgClosureFiniteField</code>](Reduction.lean#L13) | [<code>typeZeroMarkedProperties_of_transport</code>](Reduction.lean#L40) | [GenusZero/GroupReduction](../GenusZero/GroupReduction.lean) |
+| [Transport.lean](Transport.lean) | — | [<code>tr_holds</code>](Transport.lean#L39) | [Reduction](Reduction.lean) |
+| [Marks.lean](Marks.lean) | — | [<code>mk_holds</code>](Marks.lean#L26) | [Transport](Transport.lean) |
+| [CharacterCombinations.lean](CharacterCombinations.lean) | [<code>charLinearCombination</code>](CharacterCombinations.lean#L13) | [<code>isUnit_character_marked_two</code>](CharacterCombinations.lean#L51) | [KummerCocycles/InertiaGenerators](../../GaloisCohomology/KummerCocycles/InertiaGenerators.lean) |
+| [DualCharactersStatement.lean](DualCharactersStatement.lean) | [<code>InertiaDualCharacters</code>](DualCharactersStatement.lean#L19) | — | [Transport](Transport.lean) |
+| [DualCharactersUnit.lean](DualCharactersUnit.lean) | — | [<code>exists_dual_characters_unit_on_last</code>](DualCharactersUnit.lean#L12) | [CharacterCombinations](CharacterCombinations.lean) |
+| [Centralizers.lean](Centralizers.lean) | — | [<code>markedElementsHypotheses_of_torsionFree</code>](Centralizers.lean#L74) | [DualCharactersStatement](DualCharactersStatement.lean) |
+| [TorsionFree.lean](TorsionFree.lean) | — | [<code>lowerCentralGradedTorsionFree_holds</code>](TorsionFree.lean#L22) | [DualCharactersStatement](DualCharactersStatement.lean) |
+| [DualCharacters.lean](DualCharacters.lean) | — | [<code>inertiaDualCharacters_holds</code>](DualCharacters.lean#L9) | [DualCharactersUnit](DualCharactersUnit.lean) |
+| [Main.lean](Main.lean) | — | [<code>lastMarkedUnitValue_of_inertiaDualCharacters</code>](Main.lean#L65) | [TorsionFree](TorsionFree.lean) |
+
+## Inputs from outside
+
+12 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| GaloisCohomology | 3 | [KummerCocycles/InertiaGenerators](../../GaloisCohomology/KummerCocycles/InertiaGenerators.lean) → [MarkedElements/DualCharactersStatement](DualCharactersStatement.lean) |
+| GroupTheory | 3 | [GradedLieRing/LyndonSpan](../../GroupTheory/GradedLieRing/LyndonSpan.lean) → [MarkedElements/DualCharactersStatement](DualCharactersStatement.lean) |
+| GenusZero | 2 | [GenusZero/LastMarkedElement](../GenusZero/LastMarkedElement.lean) → [MarkedElements/Main](Main.lean) |
+| ProfiniteGroups | 2 | [DeterminantLaw/LinearCoordinates](../../ProfiniteGroups/DeterminantLaw/LinearCoordinates.lean) → [MarkedElements/Main](Main.lean) |
+| ProLSurjection | 1 | [ProLSurjection/Hyperbolicity](../ProLSurjection/Hyperbolicity.lean) → [MarkedElements/DualCharactersStatement](DualCharactersStatement.lean) |
+
+## Used outside by
+
+4 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| GenusZero | 2 | [MarkedElements/DualCharacters](DualCharacters.lean) → [GenusZero/FromFrobeniusDensity](../GenusZero/FromFrobeniusDensity.lean) |
+| TripodGroup | 2 | [MarkedElements/DualCharacters](DualCharacters.lean) → [TripodGroup/GeometricGroup](../TripodGroup/GeometricGroup.lean) |
+
+Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

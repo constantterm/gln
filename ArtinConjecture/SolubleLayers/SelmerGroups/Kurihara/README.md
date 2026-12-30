@@ -1,0 +1,70 @@
+# Kurihara
+
+[Project guide](../../../../README.md) · [Up to SelmerGroups](../README.md)
+
+<code>ArtinConjecture.SolubleLayers.SelmerGroups.Kurihara</code>
+
+**Scope.** 8 local files, 8 Lean files including subdirectories, 1,195 lines.
+
+In [Artin representations over varying fields](../../../README.md).
+
+Source headings in this subtree · 10 def, 6 structure, 2 abbrev, 104 theorem.
+
+## Reading path
+
+One exit from this directory is [FreeLevels](FreeLevels.lean), imported by [SolubleLayers/LinearMethod/LimitFieldLemmas](../../LinearMethod/LimitFieldLemmas.lean). Follow that import in reverse to see the surrounding argument.
+
+[Kurihara/FreeLevels](FreeLevels.lean) → [LinearMethod/LimitFieldLemmas](../../LinearMethod/LimitFieldLemmas.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
+
+From [FreeLevels.lean](FreeLevels.lean#L160) at line 160
+
+~~~lean
+theorem NormRel.exists_form [Fintype ι] [DecidableEq ι] (hθ : θ.NormRel S) (hT : IsLevel K T) (h : S ⊆ T)
+~~~
+
+From [GaloisNumbers.lean](GaloisNumbers.lean#L223) at line 223
+
+~~~lean
+theorem Through.kurihara_eq_galVec (t : θ.Through S Q f) (hV : V.IsRep A S) (hW : (univRep V S).map f = W)
+~~~
+
+## Files here
+
+Imports precede their local users. The last column gives one local dependency when available, otherwise a project dependency or an external import.
+
+| File | Object or construction | Result | Reads |
+| --- | --- | --- | --- |
+| [Defs.lean](Defs.lean) | [<code>System</code>](Defs.lean#L9) | — | [LimitFields/Defs](../LimitFields/Defs.lean) |
+| [Hypotheses.lean](Hypotheses.lean) | [<code>KuriharaRichHypotheses</code>](Hypotheses.lean#L15) | — | [Defs](Defs.lean) |
+| [EulerFactors.lean](EulerFactors.lean) | — | [<code>NormRel.lower_meas</code>](EulerFactors.lean#L189) | [Defs](Defs.lean) |
+| [FreeLevels.lean](FreeLevels.lean) | — | [<code>NormRel.exists_form</code>](FreeLevels.lean#L160) | [EulerFactors](EulerFactors.lean) |
+| [Main.lean](Main.lean) | [<code>Expands</code>](Main.lean#L49) | [<code>Through.kurihara_mapCoeff</code>](Main.lean#L223) | [FreeLevels](FreeLevels.lean) |
+| [Congruences.lean](Congruences.lean) | — | [<code>Through.dvd_kurihara</code>](Congruences.lean#L128) | [Main](Main.lean) |
+| [GaloisNumbers.lean](GaloisNumbers.lean) | [<code>IsChart</code>](GaloisNumbers.lean#L96) | [<code>Through.kurihara_eq_galVec</code>](GaloisNumbers.lean#L223) | [Main](Main.lean) |
+| [LocalTwist.lean](LocalTwist.lean) | [<code>IsChartDet</code>](LocalTwist.lean#L13) | [<code>Through.kurihara_eq_galVec_of_charts</code>](LocalTwist.lean#L68) | [GaloisNumbers](GaloisNumbers.lean) |
+
+## Inputs from outside
+
+11 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| Algebra | 4 | [Measures/ExpansionFree](../../Algebra/Measures/ExpansionFree.lean) → [Kurihara/FreeLevels](FreeLevels.lean) |
+| LimitFields | 2 | [LimitFields/Main](../LimitFields/Main.lean) → [Kurihara/EulerFactors](EulerFactors.lean) |
+| Lines | 2 | [Lines/GaloisNumbers](../Lines/GaloisNumbers.lean) → [Kurihara/GaloisNumbers](GaloisNumbers.lean) |
+| Representations | 2 | [Representations/Models](../Representations/Models.lean) → [Kurihara/GaloisNumbers](GaloisNumbers.lean) |
+| AuxiliaryPrimes.lean | 1 | [SelmerGroups/AuxiliaryPrimes](../AuxiliaryPrimes.lean) → [Kurihara/FreeLevels](FreeLevels.lean) |
+
+## Used outside by
+
+50 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| FittingIdeals | 15 | [Kurihara/Defs](Defs.lean) → [FittingIdeals/Slice](../../FittingIdeals/Slice.lean) |
+| LinearMethod | 13 | [Kurihara/FreeLevels](FreeLevels.lean) → [LinearMethod/LimitFieldLemmas](../../LinearMethod/LimitFieldLemmas.lean) |
+| TwistPolynomials | 7 | [Kurihara/Main](Main.lean) → [CanonicalMatrices/Rescaling](../../TwistPolynomials/CanonicalMatrices/Rescaling.lean) |
+| AllFieldsProofs | 4 | [Kurihara/GaloisNumbers](GaloisNumbers.lean) → [RetractionNonvanishing/UniversalTwist](../../../AllFieldsProofs/EveryField/RetractionNonvanishing/UniversalTwist.lean) |
+| CharacterMainConjecture | 3 | [Kurihara/GaloisNumbers](GaloisNumbers.lean) → [CharacterMainConjecture/SelmerDeterminant](../../CharacterMainConjecture/SelmerDeterminant.lean) |
+
+Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

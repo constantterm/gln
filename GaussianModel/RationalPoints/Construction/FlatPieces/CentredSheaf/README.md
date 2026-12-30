@@ -1,0 +1,69 @@
+# Centred Sheaf
+
+[Project guide](../../../../../README.md) · [Up to FlatPieces](../README.md)
+
+<code>GaussianModel.RationalPoints.Construction.FlatPieces.CentredSheaf</code>
+
+**Scope.** 11 local files, 11 Lean files including subdirectories, 1,152 lines.
+
+In [Codes, flows and spectral bounds](../../../../README.md).
+
+Source headings in this subtree · 22 def, 5 structure, 1 abbrev, 1 instance, 103 theorem.
+
+## Reading path
+
+One exit from this directory is [Degree](Degree.lean), imported by [Construction/FlatPieces/Main](../Main.lean). Follow that import in reverse to see the surrounding argument.
+
+[CentredSheaf/Degree](Degree.lean) → [FlatPieces/Main](../Main.lean) → … 2 modules … → [Results/Definitions](../../../../../Results/Definitions.lean) → [Results/All](../../../../../Results/All.lean)
+
+From [Degree.lean](Degree.lean#L71) at line 71
+
+~~~lean
+theorem loss : ∃ K : ℝ, ∀ {C η : ℝ} {n : ℕ} (s : Setup b C n N), 0 < n → 0 ≤ η → (∀ᶠ p in general (s.Pt k), (s.fibre (s.lines p)).Recorded η) →
+~~~
+
+From [FlatChain.lean](FlatChain.lean#L17) at line 17
+
+~~~lean
+theorem exists_term [Halves L] (b : WeightedConfiguration.Bond c.spectrum) (hC : 0 < C) (hK : 0 ≤ K) : ∃ β > 0, ∀ ε > 0, ∃ N, ∀ K' : ℝ, ∃ η > 0,
+~~~
+
+## Files here
+
+Imports precede their local users. The last column gives one local dependency when available, otherwise a project dependency or an external import.
+
+| File | Object or construction | Result | Reads |
+| --- | --- | --- | --- |
+| [GeneralFibre.lean](GeneralFibre.lean) | [<code>Fibres</code>](GeneralFibre.lean#L8) | [<code>mismatch</code>](GeneralFibre.lean#L55) | [Gap/Basic](../../GradedFibre/Gap/Basic.lean) |
+| [Chain.lean](Chain.lean) | [<code>Mild</code>](Chain.lean#L72) | [<code>exists_chain</code>](Chain.lean#L143) | [Plane/Defs](../../Plane/Defs.lean) |
+| [GaussianMoments.lean](GaussianMoments.lean) | — | [<code>exists_moment_le</code>](GaussianMoments.lean#L55) | [GradedFibre/Defs](../../GradedFibre/Defs.lean) |
+| [BinomialLaw.lean](BinomialLaw.lean) | [<code>mate</code>](BinomialLaw.lean#L9) | [<code>exists_many</code>](BinomialLaw.lean#L88) | [FlatPieces/Positions](../Positions.lean) |
+| [Realisation.lean](Realisation.lean) | [<code>Realises</code>](Realisation.lean#L60) | [<code>exists_chain</code>](Realisation.lean#L132) | [BinomialLaw](BinomialLaw.lean) |
+| [FlatChain.lean](FlatChain.lean) | [<code>Term</code>](FlatChain.lean#L9) | [<code>exists_term</code>](FlatChain.lean#L17) | [Realisation](Realisation.lean) |
+| [FiniteDegrees.lean](FiniteDegrees.lean) | — | [<code>allFin_F₁</code>](FiniteDegrees.lean#L61) | [Family/Degrees](../../RegularSheaves/Family/Degrees.lean) |
+| [Signs.lean](Signs.lean) | [<code>signHom</code>](Signs.lean#L14) | [<code>bothForms_famSigns</code>](Signs.lean#L72) | [Family/Degrees](../../RegularSheaves/Family/Degrees.lean) |
+| [Sheaf.lean](Sheaf.lean) | [<code>Tuned</code>](Sheaf.lean#L43) | [<code>size_le</code>](Sheaf.lean#L155) | [Realisation](Realisation.lean) |
+| [SheafFibres.lean](SheafFibres.lean) | [<code>fibreAt</code>](SheafFibres.lean#L14) | [<code>realises</code>](SheafFibres.lean#L52) | [Sheaf](Sheaf.lean) |
+| [Degree.lean](Degree.lean) | [<code>along</code>](Degree.lean#L14) | [<code>loss</code>](Degree.lean#L71) | [SheafFibres](SheafFibres.lean) |
+
+## Inputs from outside
+
+21 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| GradedFibre | 8 | [Gap/LowerBound](../../GradedFibre/Gap/LowerBound.lean) → [CentredSheaf/Realisation](Realisation.lean) |
+| RegularSheaves | 4 | [RegularSheaves/ConfigurationSubsheaf](../../RegularSheaves/ConfigurationSubsheaf.lean) → [CentredSheaf/FiniteDegrees](FiniteDegrees.lean) |
+| GradedFlagDegree | 2 | [GradedFlagDegree/HarderNarasimhanLattice](../GradedFlagDegree/HarderNarasimhanLattice.lean) → [CentredSheaf/Degree](Degree.lean) |
+| Links | 2 | [Links/Defs](../Links/Defs.lean) → [CentredSheaf/FiniteDegrees](FiniteDegrees.lean) |
+| Configurations | 1 | [Configurations/Main](../../Configurations/Main.lean) → [CentredSheaf/BinomialLaw](BinomialLaw.lean) |
+
+## Used outside by
+
+2 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| Main.lean | 2 | [CentredSheaf/Degree](Degree.lean) → [FlatPieces/Main](../Main.lean) |
+
+Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

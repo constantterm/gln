@@ -1,0 +1,61 @@
+# Dimension
+
+[Project guide](../../../../../README.md) · [Up to Algebra](../README.md)
+
+<code>AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Dimension</code>
+
+**Scope.** 3 local files, 3 Lean files including subdirectories, 320 lines.
+
+In [Birational operations and resolution](../../../../README.md).
+
+Source headings in this subtree · 15 theorem.
+
+## Reading path
+
+One exit from this directory is [KrullDimensionTranscendenceDegree](KrullDimensionTranscendenceDegree.lean), imported by [GaloisRepresentations/TameLiftingRings/Completion](../../../../../Functoriality/SmallRank/GaloisRepresentations/TameLiftingRings/Completion.lean). Follow that import in reverse to see the surrounding argument.
+
+[Dimension/KrullDimensionTranscendenceDegree](KrullDimensionTranscendenceDegree.lean) → [TameLiftingRings/Completion](../../../../../Functoriality/SmallRank/GaloisRepresentations/TameLiftingRings/Completion.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
+
+From [KrullDimensionTranscendenceDegree.lean](KrullDimensionTranscendenceDegree.lean#L141) at line 141
+
+~~~lean
+theorem Algebra.ringKrullDim_eq_toENat_trdeg_of_finiteType
+~~~
+
+From [QuotientTranscendenceDegree.lean](QuotientTranscendenceDegree.lean#L93) at line 93
+
+~~~lean
+theorem Algebra.trdeg_quotient_lt {K : Type u} {R : Type v} [Field K] [CommRing R] [IsDomain R]
+~~~
+
+## Files here
+
+Imports precede their local users. The last column gives one local dependency when available, otherwise a project dependency or an external import.
+
+| File | Object or construction | Result | Reads |
+| --- | --- | --- | --- |
+| [KrullDimensionTranscendenceDegree.lean](KrullDimensionTranscendenceDegree.lean) | — | [<code>Algebra.ringKrullDim_eq_toENat_trdeg_of_finiteType</code>](KrullDimensionTranscendenceDegree.lean#L141) | [Proofs/OpenCommand](../../../Proofs/OpenCommand.lean) |
+| [LaurentPolynomialKrullDimension.lean](LaurentPolynomialKrullDimension.lean) | — | [<code>AddMonoidAlgebra.ringKrullDim_pi_fin_int_eq</code>](LaurentPolynomialKrullDimension.lean#L77) | [Proofs/OpenCommand](../../../Proofs/OpenCommand.lean) |
+| [QuotientTranscendenceDegree.lean](QuotientTranscendenceDegree.lean) | — | [<code>Algebra.trdeg_quotient_lt</code>](QuotientTranscendenceDegree.lean#L93) | [Proofs/OpenCommand](../../../Proofs/OpenCommand.lean) |
+
+## Inputs from outside
+
+4 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| Proofs | 3 | [Proofs/OpenCommand](../../../Proofs/OpenCommand.lean) → [Dimension/KrullDimensionTranscendenceDegree](KrullDimensionTranscendenceDegree.lean) |
+| ForMathlib | 1 | [Compatibility/Declarations](../../../../../ForMathlib/Compatibility/Declarations.lean) → [Dimension/KrullDimensionTranscendenceDegree](KrullDimensionTranscendenceDegree.lean) |
+
+## Used outside by
+
+10 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| Schemes | 6 | [Dimension/QuotientTranscendenceDegree](QuotientTranscendenceDegree.lean) → [Dimension/KrullStalkDimensionFiniteEndomorphism](../../Schemes/Dimension/KrullStalkDimensionFiniteEndomorphism.lean) |
+| Functoriality | 2 | [Dimension/KrullDimensionTranscendenceDegree](KrullDimensionTranscendenceDegree.lean) → [TameLiftingRings/Completion](../../../../../Functoriality/SmallRank/GaloisRepresentations/TameLiftingRings/Completion.lean) |
+| AbelianVarieties | 1 | [Dimension/QuotientTranscendenceDegree](QuotientTranscendenceDegree.lean) → [MultiplicationMap/JacobianFlatOfQuasiFinite](../../AbelianVarieties/MultiplicationMap/JacobianFlatOfQuasiFinite.lean) |
+| HopfAlgebras | 1 | [Dimension/LaurentPolynomialKrullDimension](LaurentPolynomialKrullDimension.lean) → [HopfAlgebras/GroupLikeRankBound](../HopfAlgebras/GroupLikeRankBound.lean) |
+
+Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

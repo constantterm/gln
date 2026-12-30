@@ -1,0 +1,70 @@
+# Affine Line
+
+[Project guide](../../../../README.md) · [Up to EtaleCohomology](../README.md)
+
+<code>Functoriality.SmallRank.EtaleCohomology.AffineLine</code>
+
+**Scope.** 8 local files, 8 Lean files including subdirectories, 3,785 lines.
+
+In [Transfers and operations on parameters](../../../README.md).
+
+Source headings in this subtree · 18 def, 7 structure, 1 instance, 247 theorem.
+
+## Reading path
+
+One exit from this directory is [ShriekVanishing](ShriekVanishing.lean), imported by [EtaleCohomology/Lefschetz/TraceExtension](../Lefschetz/TraceExtension.lean). Follow that import in reverse to see the surrounding argument.
+
+[AffineLine/ShriekVanishing](ShriekVanishing.lean) → [Lefschetz/TraceExtension](../Lefschetz/TraceExtension.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
+
+From [ShriekVanishing.lean](ShriekVanishing.lean#L2025) at line 2025
+
+~~~lean
+theorem exists_perfOn_norm_of_isChart [IsProper f] (hf : UniversalPushforwardBaseChange Λ f) (he : e.IsExt0) [CompactSpace U] (h : Fin d → Γ(U, ⊤))
+~~~
+
+From [ProjectiveLine.lean](ProjectiveLine.lean#L725) at line 725
+
+~~~lean
+theorem cpt_gam_exists [IsQuasiCompactSeparated S] (Q : P1 S) {ζ : Γ(S, ⊤)} (hζ : Prim (l ^ k) ζ) {M : D Λ S} (hM : Bdd M)
+~~~
+
+## Files here
+
+Imports precede their local users. The last column gives one local dependency when available, otherwise a project dependency or an external import.
+
+| File | Object or construction | Result | Reads |
+| --- | --- | --- | --- |
+| [RootOfUnityCover.lean](RootOfUnityCover.lean) | — | [<code>prim_cover'</code>](RootOfUnityCover.lean#L97) | [PoincareDuality/Defs](../PoincareDuality/Defs.lean) |
+| [ShriekCalculus.lean](ShriekCalculus.lean) | [<code>ProjLineCartesianSquare</code>](ShriekCalculus.lean#L28) | [<code>ProjLineCartesianSquare.map_sq</code>](ShriekCalculus.lean#L249) | [Pushforward/ExtensionByZero](../Pushforward/ExtensionByZero.lean) |
+| [Sections.lean](Sections.lean) | — | [<code>isZero_iff_of_isCartesianOfDegree</code>](Sections.lean#L58) | [ShriekCalculus](ShriekCalculus.lean) |
+| [SmoothBaseChange.lean](SmoothBaseChange.lean) | [<code>SmoothBaseChangeAffineLine</code>](SmoothBaseChange.lean#L135) | [<code>smooth_prim</code>](SmoothBaseChange.lean#L157) | [Pushforward/EtaleLocal](../Pushforward/EtaleLocal.lean) |
+| [ShriekFunctoriality.lean](ShriekFunctoriality.lean) | — | [<code>isCartesianOfDegree_shriek_of_section</code>](ShriekFunctoriality.lean#L67) | [ShriekCalculus](ShriekCalculus.lean) |
+| [ProjectiveLine.lean](ProjectiveLine.lean) | [<code>cpt_Gam</code>](ProjectiveLine.lean#L689) | [<code>cpt_gam_exists</code>](ProjectiveLine.lean#L725) | [Kummer/MultiplicativeGroup](../Kummer/MultiplicativeGroup.lean) |
+| [GysinMap.lean](GysinMap.lean) | [<code>sectionGysinData</code>](GysinMap.lean#L10) | [<code>gysin_naturality</code>](GysinMap.lean#L162) | [ProjectiveLine](ProjectiveLine.lean) |
+| [ShriekVanishing.lean](ShriekVanishing.lean) | [<code>ShriekGysinData</code>](ShriekVanishing.lean#L156) | [<code>exists_perfOn_norm_of_isChart</code>](ShriekVanishing.lean#L2025) | [GysinMap](GysinMap.lean) |
+
+## Inputs from outside
+
+30 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| PoincareDuality | 15 | [PoincareDuality/AffineLineShriek](../PoincareDuality/AffineLineShriek.lean) → [AffineLine/ProjectiveLine](ProjectiveLine.lean) |
+| ProperBaseChange | 5 | [ProperBaseChange/FieldExtensionLimit](../ProperBaseChange/FieldExtensionLimit.lean) → [AffineLine/ShriekVanishing](ShriekVanishing.lean) |
+| Kummer | 4 | [Kummer/ExtendedKummerOperator](../Kummer/ExtendedKummerOperator.lean) → [AffineLine/ProjectiveLine](ProjectiveLine.lean) |
+| Foundations | 3 | [Foundations/Devissage](../Foundations/Devissage.lean) → [AffineLine/ProjectiveLine](ProjectiveLine.lean) |
+| Pushforward | 3 | [Pushforward/EtaleLocal](../Pushforward/EtaleLocal.lean) → [AffineLine/SmoothBaseChange](SmoothBaseChange.lean) |
+
+## Used outside by
+
+29 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| Reciprocity | 16 | [AffineLine/ShriekCalculus](ShriekCalculus.lean) → [MiddleDegreeVanishing/FunctionalSymmetry](../../../../Reciprocity/RegularWeight/EtaleCohomology/MiddleDegreeVanishing/FunctionalSymmetry.lean) |
+| Duality | 3 | [AffineLine/ShriekCalculus](ShriekCalculus.lean) → [Duality/WeakLefschetzOpen](../Duality/WeakLefschetzOpen.lean) |
+| HeckeOperatorsOnStrata | 3 | [AffineLine/ShriekVanishing](ShriekVanishing.lean) → [HeckeOperatorsOnStrata/Localisation](../HeckeOperatorsOnStrata/Localisation.lean) |
+| Lefschetz | 2 | [AffineLine/ShriekVanishing](ShriekVanishing.lean) → [Lefschetz/TraceExtension](../Lefschetz/TraceExtension.lean) |
+| BlowupTowers | 1 | [AffineLine/ShriekVanishing](ShriekVanishing.lean) → [BlowupTowers/OuterChartVanishing](../BlowupTowers/OuterChartVanishing.lean) |
+
+Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

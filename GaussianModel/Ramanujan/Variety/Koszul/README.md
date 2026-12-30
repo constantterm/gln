@@ -1,0 +1,82 @@
+# Koszul
+
+[Project guide](../../../../README.md) · [Up to Variety](../README.md)
+
+<code>GaussianModel.Ramanujan.Variety.Koszul</code>
+
+**Scope.** 13 local files, 29 Lean files including subdirectories, 2,988 lines.
+
+In [Codes, flows and spectral bounds](../../../README.md).
+
+Source headings in this subtree · 33 def, 5 structure, 9 abbrev, 7 instance, 281 theorem.
+
+## Reading path
+
+One exit from this directory is [Complex](Complex.lean), imported by [GaussianModel/Varieties/Defs](../../../Varieties/Defs.lean). Follow that import in reverse to see the surrounding argument.
+
+[Koszul/Complex](Complex.lean) → [Varieties/Defs](../../../Varieties/Defs.lean) → [Pascal/Field](../../../Varieties/Pascal/Field.lean) → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
+
+From [Complex.lean](Complex.lean#L94) at line 94
+
+~~~lean
+theorem exists_d_eq_of_regular [Fintype σ]
+~~~
+
+From [LocalSplitting.lean](LocalSplitting.lean#L80) at line 80
+
+~~~lean
+theorem Deep.flatOn {M : X.Mod} {g g' : X.G} (d : M.Deep X.dim h g') (r : M.Regular h g) : X.FlatOn Z M := by
+~~~
+
+## Subdirectories
+
+| Branch | Files below | Declaration or import hub |
+| --- | ---: | --- |
+| [Duality](Duality/README.md) | 8 | [<code>Coherent.deepAt_modIdeal</code>](Duality/Main.lean#L75) |
+| [StableAnnihilator](StableAnnihilator/README.md) | 8 | [<code>exists_stable</code>](StableAnnihilator/LocalSplitting.lean#L79) |
+
+## Files here
+
+Imports precede their local users. The last column gives one local dependency when available, otherwise a project dependency or an external import.
+
+| File | Object or construction | Result | Reads |
+| --- | --- | --- | --- |
+| [Complex.lean](Complex.lean) | [<code>sign</code>](Complex.lean#L8) | [<code>exists_d_eq_of_regular</code>](Complex.lean#L94) | <code>Mathlib</code> |
+| [Defs.lean](Defs.lean) | [<code>Cochain</code>](Defs.lean#L15) | [<code>Deep.of_le</code>](Defs.lean#L57) | [Complex](Complex.lean) |
+| [ExactSequences.lean](ExactSequences.lean) | — | [<code>koszulExact_H</code>](ExactSequences.lean#L172) | [Defs](Defs.lean) |
+| [GradedComplex.lean](GradedComplex.lean) | [<code>koszul</code>](GradedComplex.lean#L11) | [<code>_root_.RamanujanBound.Variety.RegularSeq.injOn_koszulD</code>](GradedComplex.lean#L149) | [ExactSequences](ExactSequences.lean) |
+| [RightResolution.lean](RightResolution.lean) | — | [<code>exists_koszulClass</code>](RightResolution.lean#L82) | [GradedComplex](GradedComplex.lean) |
+| [LocalCohomologyShift.lean](LocalCohomologyShift.lean) | [<code>GoodFrom</code>](LocalCohomologyShift.lean#L9) | [<code>GoodFrom.coker</code>](LocalCohomologyShift.lean#L24) | [RightResolution](RightResolution.lean) |
+| [Regularity.lean](Regularity.lean) | — | [<code>deep_of_box</code>](Regularity.lean#L149) | [RightResolution](RightResolution.lean) |
+| [Depth.lean](Depth.lean) | — | [<code>Deep.eq_zero_of_smul</code>](Depth.lean#L74) | [Regularity](Regularity.lean) |
+| [LeftResolution.lean](LeftResolution.lean) | [<code>coverDeg</code>](LeftResolution.lean#L56) | [<code>exists_H_eq_bot</code>](LeftResolution.lean#L123) | [Regularity](Regularity.lean) |
+| [Parameters.lean](Parameters.lean) | — | [<code>Mod.Deep.regularSeq</code>](Parameters.lean#L124) | [Depth](Depth.lean) |
+| [RegularQuotient.lean](RegularQuotient.lean) | — | [<code>Mod.eventually_deep_modIdeal</code>](RegularQuotient.lean#L97) | [Depth](Depth.lean) |
+| [FiniteModuleProducts.lean](FiniteModuleProducts.lean) | — | [<code>exists_deep_tensor</code>](FiniteModuleProducts.lean#L58) | [LeftResolution](LeftResolution.lean) |
+| [LocalSplitting.lean](LocalSplitting.lean) | — | [<code>Deep.flatOn</code>](LocalSplitting.lean#L80) | [FiniteModuleProducts](FiniteModuleProducts.lean) |
+
+## Inputs from outside
+
+30 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| CechCohomology | 8 | [CechCohomology/GoodDegrees](../CechCohomology/GoodDegrees.lean) → [Koszul/Regularity](Regularity.lean) |
+| Points | 6 | [Points/Ample](../Points/Ample.lean) → [Koszul/Regularity](Regularity.lean) |
+| Smooth | 6 | [Smooth/FlatOn](../Smooth/FlatOn.lean) → [Koszul/LocalSplitting](LocalSplitting.lean) |
+| Dimension | 5 | [Dimension/ClosedPoints](../Dimension/ClosedPoints.lean) → [Koszul/LocalSplitting](LocalSplitting.lean) |
+| GradedModule | 2 | [GradedModule/GradedPieces](../GradedModule/GradedPieces.lean) → [StableAnnihilator/Cocycles](StableAnnihilator/Cocycles.lean) |
+
+## Used outside by
+
+58 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| Cohomology | 19 | [Koszul/FiniteModuleProducts](FiniteModuleProducts.lean) → [LineBundles/VectorBundleAction](../../../Cohomology/Classes/LineBundles/VectorBundleAction.lean) |
+| Laminations | 7 | [Koszul/FiniteModuleProducts](FiniteModuleProducts.lean) → [Operators/Defs](../../Laminations/Operators/Defs.lean) |
+| Varieties | 7 | [Koszul/Complex](Complex.lean) → [Varieties/Defs](../../../Varieties/Defs.lean) |
+| Lifting | 5 | [Koszul/GradedComplex](GradedComplex.lean) → [Lifting/Koszul](../../Lifting/Koszul.lean) |
+| Arakelov | 4 | [Koszul/Complex](Complex.lean) → [Digits/CechLocalCohomology](../../../Arakelov/Digits/CechLocalCohomology.lean) |
+
+Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

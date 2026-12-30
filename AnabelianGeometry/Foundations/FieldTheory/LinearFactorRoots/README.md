@@ -1,0 +1,64 @@
+# Linear Factor Roots
+
+[Project guide](../../../../README.md) · [Up to FieldTheory](../README.md)
+
+<code>AnabelianGeometry.Foundations.FieldTheory.LinearFactorRoots</code>
+
+**Scope.** 7 local files, 7 Lean files including subdirectories, 798 lines.
+
+In [Reconstructing curves and covers from groups](../../../README.md).
+
+Source headings in this subtree · 2 def, 2 abbrev, 30 theorem.
+
+## Reading path
+
+One exit from this directory is [CyclicExtension](CyclicExtension.lean), imported by [Curves/ChebotarevOnLine/Main](../../Curves/ChebotarevOnLine/Main.lean). Follow that import in reverse to see the surrounding argument.
+
+[LinearFactorRoots/CyclicExtension](CyclicExtension.lean) → [ChebotarevOnLine/Main](../../Curves/ChebotarevOnLine/Main.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
+
+From [CyclicExtension.lean](CyclicExtension.lean#L106) at line 106
+
+~~~lean
+theorem Eq_props (c : HE.Cl (RatFunc (ZMod p))) (hc : c ∈ HE.kSet (K := RatFunc (ZMod p)) p) (q : ℕ)
+~~~
+
+From [Main.lean](Main.lean#L16) at line 16
+
+~~~lean
+theorem kummer_match_nonconstant_holds : PadicSections.G.KummerMatchFunctionNonconstant := by
+~~~
+
+## Files here
+
+Imports precede their local users. The last column gives one local dependency when available, otherwise a project dependency or an external import.
+
+| File | Object or construction | Result | Reads |
+| --- | --- | --- | --- |
+| [SeparableElementMoved.lean](SeparableElementMoved.lean) | — | [<code>move</code>](SeparableElementMoved.lean#L11) | <code>Mathlib</code> |
+| [NoRoot.lean](NoRoot.lean) | [<code>kF</code>](NoRoot.lean#L24) | [<code>no_root</code>](NoRoot.lean#L96) | [MobiusKummerClass/Statements](../../FundamentalGroups/MobiusKummerClass/Statements.lean) |
+| [LargePrimeDegree.lean](LargePrimeDegree.lean) | — | [<code>not_mem</code>](LargePrimeDegree.lean#L14) | [NoRoot](NoRoot.lean) |
+| [NotPower.lean](NotPower.lean) | [<code>iota</code>](NotPower.lean#L47) | [<code>X_sub_constant_ne_pow</code>](NotPower.lean#L100) | [MobiusKummerClass/AutomorphismDegree](../../FundamentalGroups/MobiusKummerClass/AutomorphismDegree.lean) |
+| [CyclicExtension.lean](CyclicExtension.lean) | [<code>LinearFactorRootPolynomial</code>](CyclicExtension.lean#L91) | [<code>Eq_props</code>](CyclicExtension.lean#L106) | [NotPower](NotPower.lean) |
+| [RootMembership.lean](RootMembership.lean) | — | [<code>root_mem_gen</code>](RootMembership.lean#L53) | [UnramifiedCompositum/RootMembership](../UnramifiedCompositum/RootMembership.lean) |
+| [Main.lean](Main.lean) | — | [<code>kummer_match_nonconstant_holds</code>](Main.lean#L16) | [RootMembership](RootMembership.lean) |
+
+## Inputs from outside
+
+9 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| FundamentalGroups | 7 | [MobiusKummerClass/Lemmas](../../FundamentalGroups/MobiusKummerClass/Lemmas.lean) → [LinearFactorRoots/CyclicExtension](CyclicExtension.lean) |
+| RationalFunctionField | 1 | [RationalFunctionField/MobiusCoordinate](../RationalFunctionField/MobiusCoordinate.lean) → [LinearFactorRoots/NoRoot](NoRoot.lean) |
+| UnramifiedCompositum | 1 | [UnramifiedCompositum/RootMembership](../UnramifiedCompositum/RootMembership.lean) → [LinearFactorRoots/RootMembership](RootMembership.lean) |
+
+## Used outside by
+
+2 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| Assembly | 1 | [LinearFactorRoots/Main](Main.lean) → [FunctionFieldHomomorphisms/LocalFromPullback](../../Assembly/FunctionFieldHomomorphisms/LocalFromPullback.lean) |
+| Curves | 1 | [LinearFactorRoots/CyclicExtension](CyclicExtension.lean) → [ChebotarevOnLine/Main](../../Curves/ChebotarevOnLine/Main.lean) |
+
+Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

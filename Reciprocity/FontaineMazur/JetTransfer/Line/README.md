@@ -1,0 +1,66 @@
+# Line
+
+[Project guide](../../../../README.md) · [Up to JetTransfer](../README.md)
+
+<code>Reciprocity.FontaineMazur.JetTransfer.Line</code>
+
+**Scope.** 8 local files, 8 Lean files including subdirectories, 1,338 lines.
+
+In [Local correspondence and global arithmetic](../../../README.md).
+
+Source headings in this subtree · 13 def, 3 structure, 3 abbrev, 75 theorem.
+
+## Reading path
+
+One exit from this directory is [Main](Main.lean), imported by [FontaineMazur/JetTransfer/Ground](../Ground.lean). Follow that import in reverse to see the surrounding argument.
+
+[Line/Main](Main.lean) → [JetTransfer/Ground](../Ground.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
+
+From [Main.lean](Main.lean#L64) at line 64
+
+~~~lean
+theorem exists_hasAllLines : ∃ (Λ : DepthSpace) (G : Ground Λ) (V : Places Λ) (_ : Registers G) (M : Models),
+~~~
+
+From [LimitOfGrounds.lean](LimitOfGrounds.lean#L86) at line 86
+
+~~~lean
+theorem HasBounds.limit {𝔩 : HeightOneSpectrum (𝓞 F)} (lim : D.Lim (fun i => c.factor i • V i 𝔩) (V' 𝔩))
+~~~
+
+## Files here
+
+Imports precede their local users. The last column gives one local dependency when available, otherwise a project dependency or an external import.
+
+| File | Object or construction | Result | Reads |
+| --- | --- | --- | --- |
+| [Sections.lean](Sections.lean) | [<code>stair</code>](Sections.lean#L12) | [<code>localDegree_le_add</code>](Sections.lean#L193) | [ParabolicBundle/Reduction](../../../../GaussianModel/AbcAndZeta/ModuloPrime/ParabolicBundle/Reduction.lean) |
+| [LimitsOfFamilies.lean](LimitsOfFamilies.lean) | [<code>IsLimit</code>](LimitsOfFamilies.lean#L33) | [<code>Tends.le_lengthMod</code>](LimitsOfFamilies.lean#L187) | [Sections](Sections.lean) |
+| [MovingFiltration.lean](MovingFiltration.lean) | [<code>IsCurve</code>](MovingFiltration.lean#L128) | [<code>exists_isCurve</code>](MovingFiltration.lean#L136) | [WittVectors/Curves](../../WittVectors/Curves.lean) |
+| [FiltrationStep.lean](FiltrationStep.lean) | [<code>IsSlight</code>](FiltrationStep.lean#L20) | [<code>IsCurve.tendsto_val_inf</code>](FiltrationStep.lean#L107) | [MovingFiltration](MovingFiltration.lean) |
+| [Bounds.lean](Bounds.lean) | [<code>jetsOn</code>](Bounds.lean#L20) | [<code>HasBounds.hasFamily</code>](Bounds.lean#L115) | [Sections](Sections.lean) |
+| [FirstGround.lean](FirstGround.lean) | — | [<code>hasBounds_first</code>](FirstGround.lean#L175) | [Bounds](Bounds.lean) |
+| [LimitOfGrounds.lean](LimitOfGrounds.lean) | [<code>StepsTend</code>](LimitOfGrounds.lean#L22) | [<code>HasBounds.limit</code>](LimitOfGrounds.lean#L86) | [Bounds](Bounds.lean) |
+| [Main.lean](Main.lean) | [<code>HasLines</code>](Main.lean#L20) | [<code>exists_hasAllLines</code>](Main.lean#L64) | [LimitOfGrounds](LimitOfGrounds.lean) |
+
+## Inputs from outside
+
+14 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| GrowingRank | 4 | [GrowingRank/GroundExistence](../../GrowingRank/GroundExistence.lean) → [Line/Main](Main.lean) |
+| GaussianModel | 2 | [Sections/RiemannRoch](../../../../GaussianModel/AbcAndZeta/Foundations/Sections/RiemannRoch.lean) → [Line/Sections](Sections.lean) |
+| Pencil | 2 | [Pencil/Basic](../Pencil/Basic.lean) → [Line/Bounds](Bounds.lean) |
+| Windows | 2 | [Windows/Height](../../Windows/Height.lean) → [Line/LimitOfGrounds](LimitOfGrounds.lean) |
+| Ground | 1 | [Product/Subspaces](../../Ground/Product/Subspaces.lean) → [Line/LimitsOfFamilies](LimitsOfFamilies.lean) |
+
+## Used outside by
+
+1 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| Ground.lean | 1 | [Line/Main](Main.lean) → [JetTransfer/Ground](../Ground.lean) |
+
+Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

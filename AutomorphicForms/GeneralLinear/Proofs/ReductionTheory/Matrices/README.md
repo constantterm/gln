@@ -1,0 +1,68 @@
+# Matrices
+
+[Project guide](../../../../../README.md) · [Up to ReductionTheory](../README.md)
+
+<code>AutomorphicForms.GeneralLinear.Proofs.ReductionTheory.Matrices</code>
+
+**Scope.** 10 local files, 10 Lean files including subdirectories, 945 lines.
+
+In [Local parameters and global automorphic forms](../../../../README.md).
+
+Source headings in this subtree · 1 def, 80 theorem.
+
+## Reading path
+
+One exit from this directory is [Main](Main.lean), imported by [LocalZetaFunction/Classes/UnipotentCoefficients](../../LocalZetaFunction/Classes/UnipotentCoefficients.lean). Follow that import in reverse to see the surrounding argument.
+
+[Matrices/Main](Main.lean) → [Classes/UnipotentCoefficients](../../LocalZetaFunction/Classes/UnipotentCoefficients.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
+
+From [Main.lean](Main.lean#L12) at line 12
+
+~~~lean
+theorem main : St_mat :=
+~~~
+
+From [ChangeOfRing.lean](ChangeOfRing.lean#L177) at line 177
+
+~~~lean
+theorem main : DiagonalLastRowMapProperties := by
+~~~
+
+## Files here
+
+Imports precede their local users. The last column gives one local dependency when available, otherwise a project dependency or an external import.
+
+| File | Object or construction | Result | Reads |
+| --- | --- | --- | --- |
+| [Assembly.lean](Assembly.lean) | — | [<code>glue</code>](Assembly.lean#L7) | [ReductionTheory/MatrixSubgroups](../../../ReductionTheory/MatrixSubgroups.lean) |
+| [BlockEmbedding.lean](BlockEmbedding.lean) | — | [<code>main</code>](BlockEmbedding.lean#L131) | [ReductionTheory/MatrixSubgroups](../../../ReductionTheory/MatrixSubgroups.lean) |
+| [ChangeOfRing.lean](ChangeOfRing.lean) | — | [<code>main</code>](ChangeOfRing.lean#L177) | [ReductionTheory/MatrixSubgroups](../../../ReductionTheory/MatrixSubgroups.lean) |
+| [ColumnEntries.lean](ColumnEntries.lean) | — | [<code>col_sup</code>](ColumnEntries.lean#L128) | [ReductionTheory/MatrixSubgroups](../../../ReductionTheory/MatrixSubgroups.lean) |
+| [SubgroupClosure.lean](SubgroupClosure.lean) | — | [<code>columnUnipotent_inv₃</code>](SubgroupClosure.lean#L61) | [ReductionTheory/MatrixSubgroups](../../../ReductionTheory/MatrixSubgroups.lean) |
+| [UnipotentMatrices.lean](UnipotentMatrices.lean) | [<code>P</code>](UnipotentMatrices.lean#L46) | [<code>main</code>](UnipotentMatrices.lean#L93) | [ReductionTheory/MatrixSubgroups](../../../ReductionTheory/MatrixSubgroups.lean) |
+| [ColumnsBlocksConjugation.lean](ColumnsBlocksConjugation.lean) | — | [<code>main</code>](ColumnsBlocksConjugation.lean#L134) | [ColumnEntries](ColumnEntries.lean) |
+| [Continuity.lean](Continuity.lean) | — | [<code>main</code>](Continuity.lean#L48) | [ColumnEntries](ColumnEntries.lean) |
+| [Subgroups.lean](Subgroups.lean) | — | [<code>main</code>](Subgroups.lean#L60) | [SubgroupClosure](SubgroupClosure.lean) |
+| [Main.lean](Main.lean) | — | [<code>main</code>](Main.lean#L12) | [Subgroups](Subgroups.lean) |
+
+## Inputs from outside
+
+7 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| ReductionTheory | 7 | [ReductionTheory/MatrixSubgroups](../../../ReductionTheory/MatrixSubgroups.lean) → [Matrices/ChangeOfRing](ChangeOfRing.lean) |
+
+## Used outside by
+
+44 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| GodementJacquet | 6 | [Matrices/ChangeOfRing](ChangeOfRing.lean) → [LocalTestFunctions/LocalFieldComplements](../../GodementJacquet/LocalTestFunctions/LocalFieldComplements.lean) |
+| ArchimedeanConverse | 4 | [Matrices/Main](Main.lean) → [HeckeOperators/Components](../../ArchimedeanConverse/HeckeOperators/Components.lean) |
+| ArchimedeanParameters | 4 | [Matrices/BlockEmbedding](BlockEmbedding.lean) → [RankinSelbergBase/BlockReversal](../../ArchimedeanParameters/RankinSelbergBase/BlockReversal.lean) |
+| EigenvectorFromZeros | 4 | [Matrices/Continuity](Continuity.lean) → [Preliminaries/Closure](../../EigenvectorFromZeros/Preliminaries/Closure.lean) |
+| LocalZetaFunction | 4 | [Matrices/Main](Main.lean) → [Classes/UnipotentCoefficients](../../LocalZetaFunction/Classes/UnipotentCoefficients.lean) |
+
+Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

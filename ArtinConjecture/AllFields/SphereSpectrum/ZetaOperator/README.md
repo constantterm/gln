@@ -1,0 +1,62 @@
+# Zeta Operator
+
+[Project guide](../../../../README.md) · [Up to SphereSpectrum](../README.md)
+
+<code>ArtinConjecture.AllFields.SphereSpectrum.ZetaOperator</code>
+
+**Scope.** 4 local files, 4 Lean files including subdirectories, 640 lines.
+
+In [Artin representations over varying fields](../../../README.md).
+
+Source headings in this subtree · 10 def, 1 structure, 12 abbrev, 1 instance, 47 theorem.
+
+## Reading path
+
+One exit from this directory is [Main](Main.lean), imported by [AllFields/SphereSpectrum/ZetaOperator](../ZetaOperator.lean). Follow that import in reverse to see the surrounding argument.
+
+[ZetaOperator/Main](Main.lean) → [SphereSpectrum/ZetaOperator](../ZetaOperator.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
+
+From [Main.lean](Main.lean#L191) at line 191
+
+~~~lean
+theorem isSphZeta [NumberField.IsTotallyComplex K] {k : Type} [Field k] [CharP k p] [PerfectRing k p] [Algebra (ZMod p) k] [StableData p] [Stable p] {f} {e : EqKer N K k G} (hf : IsEqFund X f)
+~~~
+
+From [PushforwardCocycle.lean](PushforwardCocycle.lean#L102) at line 102
+
+~~~lean
+theorem exists_push {k Z : Type} [Field k] [CharP k p] [PerfectRing k p] [Module (ZMod p) k] (ι : k →+* R) (mι : ∀ j, IsMean₂ p fun (a : k) (w : W j) => ι a • w)
+~~~
+
+## Files here
+
+Imports precede their local users. The last column gives one local dependency when available, otherwise a project dependency or an external import.
+
+| File | Object or construction | Result | Reads |
+| --- | --- | --- | --- |
+| [LatticeSummands.lean](LatticeSummands.lean) | [<code>cut</code>](LatticeSummands.lean#L19) | [<code>mem_range_evalTensor</code>](LatticeSummands.lean#L83) | [SphereSpectrum/CanonicalLifts](../CanonicalLifts.lean) |
+| [CorrespondenceFibre.lean](CorrespondenceFibre.lean) | [<code>CorrespondenceFibre₆</code>](CorrespondenceFibre.lean#L14) | [<code>smul_zker_mem_tests</code>](CorrespondenceFibre.lean#L204) | [LatticeSummands](LatticeSummands.lean) |
+| [PushforwardCocycle.lean](PushforwardCocycle.lean) | [<code>IsCoef</code>](PushforwardCocycle.lean#L15) | [<code>exists_push</code>](PushforwardCocycle.lean#L102) | [LatticeSummands](LatticeSummands.lean) |
+| [Main.lean](Main.lean) | [<code>schwartzOnInvertibles</code>](Main.lean#L16) | [<code>isSphZeta</code>](Main.lean#L191) | [PushforwardCocycle](PushforwardCocycle.lean) |
+
+## Inputs from outside
+
+14 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| PoincareDuality | 3 | [PoincareDuality/HermitianTwist](../PoincareDuality/HermitianTwist.lean) → [ZetaOperator/Main](Main.lean) |
+| SphericalMaps | 3 | [SphericalMaps/Pullback](../SphericalMaps/Pullback.lean) → [ZetaOperator/Main](Main.lean) |
+| EquivariantOperator | 2 | [EquivariantOperator/Main](../EquivariantOperator/Main.lean) → [ZetaOperator/Main](Main.lean) |
+| SphereTwists | 2 | [SphereTwists/Defs](../SphereTwists/Defs.lean) → [ZetaOperator/CorrespondenceFibre](CorrespondenceFibre.lean) |
+| CanonicalLifts.lean | 1 | [SphereSpectrum/CanonicalLifts](../CanonicalLifts.lean) → [ZetaOperator/LatticeSummands](LatticeSummands.lean) |
+
+## Used outside by
+
+1 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| ZetaOperator.lean | 1 | [ZetaOperator/Main](Main.lean) → [SphereSpectrum/ZetaOperator](../ZetaOperator.lean) |
+
+Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

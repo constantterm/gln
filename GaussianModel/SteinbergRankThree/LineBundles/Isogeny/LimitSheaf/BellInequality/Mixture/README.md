@@ -1,0 +1,58 @@
+# Mixture
+
+[Project guide](../../../../../../../README.md) · [Up to BellInequality](../README.md)
+
+<code>GaussianModel.SteinbergRankThree.LineBundles.Isogeny.LimitSheaf.BellInequality.Mixture</code>
+
+**Scope.** 3 local files, 3 Lean files including subdirectories, 200 lines.
+
+In [Codes, flows and spectral bounds](../../../../../../README.md).
+
+Source headings in this subtree · 7 def, 19 theorem.
+
+## Reading path
+
+One exit from this directory is [DirectSums](DirectSums.lean), imported by [LimitSheaf/BellInequality/Mixture](../Mixture.lean). Follow that import in reverse to see the surrounding argument.
+
+[Mixture/DirectSums](DirectSums.lean) → [BellInequality/Mixture](../Mixture.lean) → … 12 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
+
+From [DirectSums.lean](DirectSums.lean#L56) at line 56
+
+~~~lean
+theorem realDim_mix (n : ∀ a x, θ a x ≠ 0) (h : dim (⊤ : Submodule R H) = 1) : realDim (mix R H θ E) = ∑ a, (finrank ℂ (E a) : ℝ) := by
+~~~
+
+From [GridLineBundle.lean](GridLineBundle.lean#L33) at line 33
+
+~~~lean
+theorem det_le_planar (ap : Apart τ y) (s : M false true = M true false) (p : 0 < M true true) (l : ∀ i, M i i < Fintype.card α) (i k) :
+~~~
+
+## Files here
+
+Imports precede their local users. The last column gives one local dependency when available, otherwise a project dependency or an external import.
+
+| File | Object or construction | Result | Reads |
+| --- | --- | --- | --- |
+| [TensorProduct.lean](TensorProduct.lean) | [<code>rows</code>](TensorProduct.lean#L10) | [<code>complexValue_le</code>](TensorProduct.lean#L65) | <code>Mathlib.LinearAlgebra.Dual.Lemmas</code> |
+| [DirectSums.lean](DirectSums.lean) | [<code>mix</code>](DirectSums.lean#L8) | [<code>realDim_mix</code>](DirectSums.lean#L56) | [SurfaceCount/TensorFunctions](../../SurfaceCount/TensorFunctions.lean) |
+| [GridLineBundle.lean](GridLineBundle.lean) | [<code>pair</code>](GridLineBundle.lean#L9) | [<code>det_le_planar</code>](GridLineBundle.lean#L33) | [TensorProduct](TensorProduct.lean) |
+
+## Inputs from outside
+
+2 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| SurfaceCount | 1 | [SurfaceCount/TensorFunctions](../../SurfaceCount/TensorFunctions.lean) → [Mixture/DirectSums](DirectSums.lean) |
+| ThetaFunctions | 1 | [ThetaFunctions/Determinant](../../../ThetaFunctions/Determinant.lean) → [Mixture/GridLineBundle](GridLineBundle.lean) |
+
+## Used outside by
+
+2 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| Mixture.lean | 2 | [Mixture/DirectSums](DirectSums.lean) → [BellInequality/Mixture](../Mixture.lean) |
+
+Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -1,0 +1,66 @@
+# Product Formula
+
+[Project guide](../../../../../../README.md) · [Up to TrivialZeros](../README.md)
+
+<code>ArtinConjecture.AllFields.EveryField.Automorphy.TrivialZeros.ProductFormula</code>
+
+**Scope.** 4 local files, 4 Lean files including subdirectories, 536 lines.
+
+In [Artin representations over varying fields](../../../../../README.md).
+
+Source headings in this subtree · 4 def, 1 structure, 57 theorem.
+
+## Reading path
+
+One exit from this directory is [Main](Main.lean), imported by [Automorphy/TrivialZeros/ProductFormula](../ProductFormula.lean). Follow that import in reverse to see the surrounding argument.
+
+[ProductFormula/Main](Main.lean) → [TrivialZeros/ProductFormula](../ProductFormula.lean) → … 6 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
+
+From [Main.lean](Main.lean#L66) at line 66
+
+~~~lean
+theorem isProd [MC.OverWitt p W] (inp : MC.Inputs) (un : X.B.Under X.𝔜) (f) : ∀ᶠ S in high A, (X.zeta (Companions₂.zetaOfOperator 𝔬 k.dual) k f).IsProd S := by
+~~~
+
+From [Theta.lean](Theta.lean#L194) at line 194
+
+~~~lean
+theorem product {𝔱 : ComplexChoices W D} (𝔬 : MC.FieldChoices 𝔨 𝔱.𝔫) (d) {a b : ℕ} (e : a + b + 1 = n) : ∀ᶠ S in high A, ∃ u : (L.Op.Witt p)ˣ,
+~~~
+
+## Files here
+
+Imports precede their local users. The last column gives one local dependency when available, otherwise a project dependency or an external import.
+
+| File | Object or construction | Result | Reads |
+| --- | --- | --- | --- |
+| [Normalisations.lean](Normalisations.lean) | [<code>IsNorm</code>](Normalisations.lean#L21) | [<code>sheet_summand</code>](Normalisations.lean#L103) | [LocalAtP/Lift](../../../LocalAtP/Lift.lean) |
+| [EulerNormRelation.lean](EulerNormRelation.lean) | [<code>elt</code>](EulerNormRelation.lean#L26) | [<code>integ_eq_zero</code>](EulerNormRelation.lean#L102) | [LocalAtP/Kurihara](../../../LocalAtP/Kurihara.lean) |
+| [Theta.lean](Theta.lean) | [<code>th</code>](Theta.lean#L24) | [<code>product</code>](Theta.lean#L194) | [EulerNormRelation](EulerNormRelation.lean) |
+| [Main.lean](Main.lean) | — | [<code>isProd</code>](Main.lean#L66) | [Theta](Theta.lean) |
+
+## Inputs from outside
+
+18 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| MainConjecture | 8 | [MainConjecture/MeasureSystem](../../../MainConjecture/MeasureSystem.lean) → [ProductFormula/Main](Main.lean) |
+| LocalAtP | 4 | [LocalAtP/Kurihara](../../../LocalAtP/Kurihara.lean) → [ProductFormula/EulerNormRelation](EulerNormRelation.lean) |
+| RankInduction | 2 | [RankInduction/SummandsAndTwists](../../../RankInduction/SummandsAndTwists.lean) → [ProductFormula/Normalisations](Normalisations.lean) |
+| Companions | 1 | [Companions/ParallelLocusDefs](../../../Companions/ParallelLocusDefs.lean) → [ProductFormula/Theta](Theta.lean) |
+| Compressions | 1 | [Compressions/OperatorZeta](../../../Compressions/OperatorZeta.lean) → [ProductFormula/Theta](Theta.lean) |
+
+## Used outside by
+
+14 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| CriticalZero | 3 | [ProductFormula/EulerNormRelation](EulerNormRelation.lean) → [CriticalZero/GeneralPoint](../CriticalZero/GeneralPoint.lean) |
+| CentreOrder | 2 | [ProductFormula/Theta](Theta.lean) → [CentreOrder/ThetaValue](../CentreOrder/ThetaValue.lean) |
+| MeasureRatio | 2 | [ProductFormula/EulerNormRelation](EulerNormRelation.lean) → [MeasureRatio/EulerFactor](../MeasureRatio/EulerFactor.lean) |
+| Companions | 1 | [ProductFormula/Theta](Theta.lean) → [ParallelLocusPoints/CharacterSum](../../../Companions/ParallelLocusPoints/CharacterSum.lean) |
+| Compressions | 1 | [ProductFormula/EulerNormRelation](EulerNormRelation.lean) → [Faces/UniversalRoot](../../../Compressions/Faces/UniversalRoot.lean) |
+
+Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

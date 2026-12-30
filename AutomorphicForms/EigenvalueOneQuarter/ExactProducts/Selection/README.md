@@ -1,0 +1,62 @@
+# Selection
+
+[Project guide](../../../../README.md) · [Up to ExactProducts](../README.md)
+
+<code>AutomorphicForms.EigenvalueOneQuarter.ExactProducts.Selection</code>
+
+**Scope.** 4 local files, 4 Lean files including subdirectories, 405 lines.
+
+In [Local parameters and global automorphic forms](../../../README.md).
+
+Source headings in this subtree · 4 def, 1 structure, 34 theorem.
+
+## Reading path
+
+One exit from this directory is [Main](Main.lean), imported by [ExactProducts/Basic/Main](../Basic/Main.lean). Follow that import in reverse to see the surrounding argument.
+
+[Selection/Main](Main.lean) → [Basic/Main](../Basic/Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
+
+From [Main.lean](Main.lean#L24) at line 24
+
+~~~lean
+theorem exists_rigid (repair : Repair K) (X₀ : Family K) (good : X₀.Good) :
+~~~
+
+From [CompactFamilies.lean](CompactFamilies.lean#L119) at line 119
+
+~~~lean
+theorem Good.mix (hX : X.Good) (hY : Y.Good) : (X.mix Y ha hb hab).Good := fun P _ _ _ _ _ u p =>
+~~~
+
+## Files here
+
+Imports precede their local users. The last column gives one local dependency when available, otherwise a project dependency or an external import.
+
+| File | Object or construction | Result | Reads |
+| --- | --- | --- | --- |
+| [CompactVectors.lean](CompactVectors.lean) | [<code>IsLowerFace</code>](CompactVectors.lean#L55) | [<code>exists_lower_extreme</code>](CompactVectors.lean#L81) | <code>Mathlib.Analysis.LocallyConvex.Separation</code> |
+| [ConvexDegreeLimits.lean](ConvexDegreeLimits.lean) | [<code>TendstoDegree</code>](ConvexDegreeLimits.lean#L40) | [<code>hasOrderGE_mixDegree</code>](ConvexDegreeLimits.lean#L127) | [Rotation/UpperBound](../Rotation/UpperBound.lean) |
+| [CompactFamilies.lean](CompactFamilies.lean) | [<code>mix</code>](CompactFamilies.lean#L87) | [<code>Good.mix</code>](CompactFamilies.lean#L119) | [ConvexDegreeLimits](ConvexDegreeLimits.lean) |
+| [Main.lean](Main.lean) | — | [<code>exists_rigid</code>](Main.lean#L24) | [CompactFamilies](CompactFamilies.lean) |
+
+## Inputs from outside
+
+3 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| Basic | 1 | [Basic/DegreeFamilies](../Basic/DegreeFamilies.lean) → [Selection/CompactFamilies](CompactFamilies.lean) |
+| ForMathlib | 1 | [Topology/Ultralimit](../../../../ForMathlib/Topology/Ultralimit.lean) → [Selection/ConvexDegreeLimits](ConvexDegreeLimits.lean) |
+| Rotation | 1 | [Rotation/UpperBound](../Rotation/UpperBound.lean) → [Selection/ConvexDegreeLimits](ConvexDegreeLimits.lean) |
+
+## Used outside by
+
+4 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| Twists | 2 | [Selection/CompactFamilies](CompactFamilies.lean) → [Twists/Main](../Twists/Main.lean) |
+| Basic | 1 | [Selection/Main](Main.lean) → [Basic/Main](../Basic/Main.lean) |
+| Pieces | 1 | [Selection/ConvexDegreeLimits](ConvexDegreeLimits.lean) → [Pieces/Parts](../Pieces/Parts.lean) |
+
+Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -1,0 +1,63 @@
+# Derivation Weights
+
+[Project guide](../../../../README.md) · [Up to CuspSections](../README.md)
+
+<code>AnabelianGeometry.AbsoluteGrothendieckConjecture.CuspSections.DerivationWeights</code>
+
+**Scope.** 9 local files, 9 Lean files including subdirectories, 925 lines.
+
+In [Reconstructing curves and covers from groups](../../../README.md).
+
+Source headings in this subtree · 12 def, 1 structure, 3 abbrev, 79 theorem.
+
+## Reading path
+
+One exit from this directory is [Main](Main.lean), imported by [CuspSections/Assembly/VertexStep](../Assembly/VertexStep.lean). Follow that import in reverse to see the surrounding argument.
+
+[DerivationWeights/Main](Main.lean) → [Assembly/VertexStep](../Assembly/VertexStep.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
+
+From [Main.lean](Main.lean#L92) at line 92
+
+~~~lean
+theorem truncated_derivation_weight_one : TruncatedDerivationWeightOne p := by
+~~~
+
+From [GaugeExistence.lean](GaugeExistence.lean#L46) at line 46
+
+~~~lean
+theorem exists_gauge_mem_lengthFiltration_three {m : ℕ} (hT : IsAugmentedDerivation T) (hPP : derivationLinearPart T * derivationLinearPart T = derivationLinearPart T) (hSS : IsDiagonalisableModLengthTh…
+~~~
+
+## Files here
+
+Imports precede their local users. The last column gives one local dependency when available, otherwise a project dependency or an external import.
+
+| File | Object or construction | Result | Reads |
+| --- | --- | --- | --- |
+| [Filtration.lean](Filtration.lean) | [<code>IsAugmentedDerivation</code>](Filtration.lean#L110) | [<code>seriesMatrixToLin_w2</code>](Filtration.lean#L159) | [TruncatedSeries/MagnusTruncation](../TruncatedSeries/MagnusTruncation.lean) |
+| [WeightVectors.lean](WeightVectors.lean) | — | [<code>derivation_sq_sub_mem_lengthFiltration_two</code>](WeightVectors.lean#L66) | [Filtration](Filtration.lean) |
+| [WeightPolynomial.lean](WeightPolynomial.lean) | [<code>cubicWeightPoly</code>](WeightPolynomial.lean#L8) | [<code>aeval_cubicWeightPoly_mem_of_diagonalisable</code>](WeightPolynomial.lean#L67) | [WeightVectors](WeightVectors.lean) |
+| [WeightProjectors.lean](WeightProjectors.lean) | [<code>twiceWeightProjectorPoly</code>](WeightProjectors.lean#L8) | [<code>quarticWeightPoly_mul</code>](WeightProjectors.lean#L72) | [WeightPolynomial](WeightPolynomial.lean) |
+| [Commutator.lean](Commutator.lean) | [<code>seriesCommutator</code>](Commutator.lean#L8) | [<code>weightProjector_zero_mem_lengthFiltration_two</code>](Commutator.lean#L141) | [WeightProjectors](WeightProjectors.lean) |
+| [TensorVanishing.lean](TensorVanishing.lean) | — | [<code>matrices_eq_zero_of_tensor_commutator_sum</code>](TensorVanishing.lean#L22) | [Commutator](Commutator.lean) |
+| [GlobalWeightZero.lean](GlobalWeightZero.lean) | — | [<code>weightProjector_zero_mem_lengthFiltration_three</code>](GlobalWeightZero.lean#L79) | [TensorVanishing](TensorVanishing.lean) |
+| [GaugeExistence.lean](GaugeExistence.lean) | — | [<code>exists_gauge_mem_lengthFiltration_three</code>](GaugeExistence.lean#L46) | [GlobalWeightZero](GlobalWeightZero.lean) |
+| [Main.lean](Main.lean) | [<code>seriesMatrixToLin</code>](Main.lean#L7) | [<code>truncated_derivation_weight_one</code>](Main.lean#L92) | [GaugeExistence](GaugeExistence.lean) |
+
+## Inputs from outside
+
+1 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| TruncatedSeries | 1 | [TruncatedSeries/MagnusTruncation](../TruncatedSeries/MagnusTruncation.lean) → [DerivationWeights/Filtration](Filtration.lean) |
+
+## Used outside by
+
+1 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| Assembly | 1 | [DerivationWeights/Main](Main.lean) → [Assembly/VertexStep](../Assembly/VertexStep.lean) |
+
+Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

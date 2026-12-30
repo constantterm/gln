@@ -1,0 +1,68 @@
+# Angle Separation
+
+[Project guide](../../../../../../README.md) · [Up to LargePrime](../README.md)
+
+<code>GaussianModel.RankTwo.SecondReduction.Orbits.LargePrime.AngleSeparation</code>
+
+**Scope.** 10 local files, 10 Lean files including subdirectories, 1,161 lines.
+
+In [Codes, flows and spectral bounds](../../../../../README.md).
+
+Source headings in this subtree · 15 def, 6 structure, 3 abbrev, 85 theorem.
+
+## Reading path
+
+One exit from this directory is [Main](Main.lean), imported by [SecondReduction/Orbits/Main](../../Main.lean). Follow that import in reverse to see the surrounding argument.
+
+[AngleSeparation/Main](Main.lean) → [Orbits/Main](../../Main.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
+
+From [Main.lean](Main.lean#L92) at line 92
+
+~~~lean
+theorem exists_moves {c} (u : F.HasUnit Q c) (R : S.Realises Y) (lim : Y.HasLimits) (h : Y.Faithful) : ∃ T : Set (Member × G), T.Countable ∧
+~~~
+
+From [DistinctJets.lean](DistinctJets.lean#L79) at line 79
+
+~~~lean
+theorem Differs.exists_jets (n : Angle.frac y = φ) (d : Differs Y.toRules (slide φ)) {C : ℝ} (z : 0 < C) : ∃ δ > 0, ∃ (r : Leg) (g : G),
+~~~
+
+## Files here
+
+Imports precede their local users. The last column gives one local dependency when available, otherwise a project dependency or an external import.
+
+| File | Object or construction | Result | Reads |
+| --- | --- | --- | --- |
+| [FiniteOrderAngles.lean](FiniteOrderAngles.lean) | — | [<code>exists_inverse</code>](FiniteOrderAngles.lean#L92) | [Lattices/Mertens](../../../../Lattices/Mertens.lean) |
+| [RationalMatrixGroups.lean](RationalMatrixGroups.lean) | [<code>Frac</code>](RationalMatrixGroups.lean#L9) | [<code>exists_dense</code>](RationalMatrixGroups.lean#L132) | [FiniteOrderAngles](FiniteOrderAngles.lean) |
+| [CongruentPairs.lean](CongruentPairs.lean) | [<code>Pair</code>](CongruentPairs.lean#L11) | [<code>eventually_near</code>](CongruentPairs.lean#L60) | [Planes/FarLineRegularity](../../../../Planes/FarLineRegularity.lean) |
+| [ValueStabiliser.lean](ValueStabiliser.lean) | [<code>Ray</code>](ValueStabiliser.lean#L37) | [<code>mem_stabiliser_of_not_differs</code>](ValueStabiliser.lean#L113) | [CongruentPairs](CongruentPairs.lean) |
+| [NearlyConstantJets.lean](NearlyConstantJets.lean) | — | [<code>Circle.exists_error</code>](NearlyConstantJets.lean#L120) | [Jets/Independence](../../Jets/Independence.lean) |
+| [ReductionToFiniteOrder.lean](ReductionToFiniteOrder.lean) | [<code>Probe</code>](ReductionToFiniteOrder.lean#L11) | [<code>moves_of_tells</code>](ReductionToFiniteOrder.lean#L83) | [FiniteOrderAngles](FiniteOrderAngles.lean) |
+| [FibreValue.lean](FibreValue.lean) | [<code>HasValue</code>](FibreValue.lean#L12) | [<code>eventually_near</code>](FibreValue.lean#L75) | [NearlyConstantJets](NearlyConstantJets.lean) |
+| [Hecke.lean](Hecke.lean) | [<code>unipotentCommutator</code>](Hecke.lean#L56) | [<code>differs</code>](Hecke.lean#L100) | [ValueStabiliser](ValueStabiliser.lean) |
+| [DistinctJets.lean](DistinctJets.lean) | [<code>kernels</code>](DistinctJets.lean#L50) | [<code>Differs.exists_jets</code>](DistinctJets.lean#L79) | [NearlyConstantJets](NearlyConstantJets.lean) |
+| [Main.lean](Main.lean) | [<code>HasFlags</code>](Main.lean#L16) | [<code>exists_moves</code>](Main.lean#L92) | [DistinctJets](DistinctJets.lean) |
+
+## Inputs from outside
+
+19 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| Points | 3 | [Line/MemberDirections](../../../../Points/Line/MemberDirections.lean) → [AngleSeparation/Hecke](Hecke.lean) |
+| Jets | 2 | [Jets/Existence](../../Jets/Existence.lean) → [AngleSeparation/NearlyConstantJets](NearlyConstantJets.lean) |
+| Lattices | 2 | [Lattices/Mertens](../../../../Lattices/Mertens.lean) → [AngleSeparation/FiniteOrderAngles](FiniteOrderAngles.lean) |
+| Planes | 2 | [Planes/FarLineRegularity](../../../../Planes/FarLineRegularity.lean) → [AngleSeparation/CongruentPairs](CongruentPairs.lean) |
+| Cover | 1 | [Cover/LatticesOnCover](../../Cover/LatticesOnCover.lean) → [AngleSeparation/Main](Main.lean) |
+
+## Used outside by
+
+1 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| Main.lean | 1 | [AngleSeparation/Main](Main.lean) → [Orbits/Main](../../Main.lean) |
+
+Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

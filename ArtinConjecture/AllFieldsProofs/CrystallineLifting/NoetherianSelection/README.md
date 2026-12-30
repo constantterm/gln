@@ -1,0 +1,59 @@
+# Noetherian Selection
+
+[Project guide](../../../../README.md) · [Up to CrystallineLifting](../README.md)
+
+<code>ArtinConjecture.AllFieldsProofs.CrystallineLifting.NoetherianSelection</code>
+
+**Scope.** 3 local files, 3 Lean files including subdirectories, 808 lines.
+
+In [Artin representations over varying fields](../../../README.md).
+
+Source headings in this subtree · 6 def, 19 theorem.
+
+## Reading path
+
+One exit from this directory is [Main](Main.lean), imported by [DeformationComponents/WeightChoice/SelmerSequence](../../DeformationComponents/WeightChoice/SelmerSequence.lean). Follow that import in reverse to see the surrounding argument.
+
+[NoetherianSelection/Main](Main.lean) → [WeightChoice/SelmerSequence](../../DeformationComponents/WeightChoice/SelmerSequence.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
+
+From [Main.lean](Main.lean#L19) at line 19
+
+~~~lean
+theorem main : ST.subsequenceSelection (p := p) := by
+~~~
+
+From [TopologicalGenerators.lean](TopologicalGenerators.lean#L104) at line 104
+
+~~~lean
+theorem gen_fin (H : Subgroup (Γ p)) (hH : IsOpen (H : Set (Γ p))) :
+~~~
+
+## Files here
+
+Imports precede their local users. The last column gives one local dependency when available, otherwise a project dependency or an external import.
+
+| File | Object or construction | Result | Reads |
+| --- | --- | --- | --- |
+| [Evaluation.lean](Evaluation.lean) | [<code>ClosedCoordinateFunctionRing</code>](Evaluation.lean#L14) | [<code>sel</code>](Evaluation.lean#L127) | [WeightChoice/Statements](../../DeformationComponents/WeightChoice/Statements.lean) |
+| [TopologicalGenerators.lean](TopologicalGenerators.lean) | [<code>cong</code>](TopologicalGenerators.lean#L69) | [<code>gen_fin</code>](TopologicalGenerators.lean#L104) | [WeightChoice/Statements](../../DeformationComponents/WeightChoice/Statements.lean) |
+| [Main.lean](Main.lean) | [<code>wAt</code>](Main.lean#L13) | [<code>main</code>](Main.lean#L19) | [TopologicalGenerators](TopologicalGenerators.lean) |
+
+## Inputs from outside
+
+6 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| Reciprocity | 3 | [ChangeOfWeight/PowerSeriesQuotients](../../../../Reciprocity/RegularWeight/Families/ChangeOfWeight/PowerSeriesQuotients.lean) → [NoetherianSelection/Evaluation](Evaluation.lean) |
+| DeformationComponents | 2 | [WeightChoice/Statements](../../DeformationComponents/WeightChoice/Statements.lean) → [NoetherianSelection/Evaluation](Evaluation.lean) |
+| Functoriality | 1 | [LocalLiftingRings/UniversalProperty](../../../../Functoriality/SmallRank/GaloisRepresentations/LocalLiftingRings/UniversalProperty.lean) → [NoetherianSelection/Evaluation](Evaluation.lean) |
+
+## Used outside by
+
+1 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| DeformationComponents | 1 | [NoetherianSelection/Main](Main.lean) → [WeightChoice/SelmerSequence](../../DeformationComponents/WeightChoice/SelmerSequence.lean) |
+
+Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

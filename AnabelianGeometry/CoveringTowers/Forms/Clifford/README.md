@@ -1,0 +1,69 @@
+# Clifford
+
+[Project guide](../../../../README.md) · [Up to Forms](../README.md)
+
+<code>AnabelianGeometry.CoveringTowers.Forms.Clifford</code>
+
+**Scope.** 10 local files, 10 Lean files including subdirectories, 1,691 lines.
+
+In [Reconstructing curves and covers from groups](../../../README.md).
+
+Source headings in this subtree · 15 def, 3 structure, 1 instance, 153 theorem.
+
+## Reading path
+
+One exit from this directory is [Main](Main.lean), imported by [CoveringTowers/Forms/Eigenform](../Eigenform.lean). Follow that import in reverse to see the surrounding argument.
+
+[Clifford/Main](Main.lean) → [Forms/Eigenform](../Eigenform.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
+
+From [Main.lean](Main.lean#L39) at line 39
+
+~~~lean
+theorem determinantStep {X : Level p g 1 G} (h : Standing ρ X) : DeterminantStep ρ X := fun _ hV =>
+~~~
+
+From [DepthOne.lean](DepthOne.lean#L114) at line 114
+
+~~~lean
+theorem exists_hasDeterminants (hg : 1 ≤ g) (hV : IsIntegralFamily ρ X V) (h : IsUnimodular ρ X V) :
+~~~
+
+## Files here
+
+Imports precede their local users. The last column gives one local dependency when available, otherwise a project dependency or an external import.
+
+| File | Object or construction | Result | Reads |
+| --- | --- | --- | --- |
+| [Mean.lean](Mean.lean) | [<code>periods</code>](Mean.lean#L13) | [<code>trace_mean</code>](Mean.lean#L162) | <code>Mathlib</code> |
+| [Character.lean](Character.lean) | [<code>projector</code>](Character.lean#L30) | [<code>eigenspace</code>](Character.lean#L240) | [Mean](Mean.lean) |
+| [Orthogonality.lean](Orthogonality.lean) | [<code>IsIrreducibleRep</code>](Orthogonality.lean#L15) | [<code>exists_complete_family</code>](Orthogonality.lean#L113) | [Mean](Mean.lean) |
+| [Basic.lean](Basic.lean) | [<code>conjRep</code>](Basic.lean#L18) | [<code>finite_isTrivialOn</code>](Basic.lean#L182) | [Orthogonality](Orthogonality.lean) |
+| [Existence.lean](Existence.lean) | [<code>Extends</code>](Existence.lean#L115) | [<code>exists_system</code>](Existence.lean#L203) | [Basic](Basic.lean) |
+| [Expansion.lean](Expansion.lean) | [<code>Clifford.IsClassFunction</code>](Expansion.lean#L15) | [<code>eq_of_coefficient_eq</code>](Expansion.lean#L213) | [Basic](Basic.lean) |
+| [Induction.lean](Induction.lean) | [<code>inflation</code>](Induction.lean#L16) | [<code>not_isReducible</code>](Induction.lean#L151) | [Expansion](Expansion.lean) |
+| [Components.lean](Components.lean) | — | [<code>exists_components</code>](Components.lean#L66) | [Induction](Induction.lean) |
+| [DepthOne.lean](DepthOne.lean) | — | [<code>exists_hasDeterminants</code>](DepthOne.lean#L114) | [Components](Components.lean) |
+| [Main.lean](Main.lean) | — | [<code>determinantStep</code>](Main.lean#L39) | [DepthOne](DepthOne.lean) |
+
+## Inputs from outside
+
+8 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| Algebra | 3 | [Algebra/Charpoly](../../Algebra/Charpoly.lean) → [Clifford/DepthOne](DepthOne.lean) |
+| TypeSteps.lean | 2 | [Forms/TypeSteps](../TypeSteps.lean) → [Clifford/Existence](Existence.lean) |
+| Profinite | 1 | [Profinite/Level](../../Profinite/Level.lean) → [Clifford/Basic](Basic.lean) |
+| Traces | 1 | [Traces/Stabilizer](../../Traces/Stabilizer.lean) → [Clifford/Induction](Induction.lean) |
+| Types.lean | 1 | [Forms/Types](../Types.lean) → [Clifford/Basic](Basic.lean) |
+
+## Used outside by
+
+2 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| Eigenform.lean | 1 | [Clifford/Main](Main.lean) → [Forms/Eigenform](../Eigenform.lean) |
+| Matching.lean | 1 | [Clifford/DepthOne](DepthOne.lean) → [Forms/Matching](../Matching.lean) |
+
+Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

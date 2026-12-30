@@ -1,0 +1,65 @@
+# Regular Place
+
+[Project guide](../../../../README.md) · [Up to Valuations](../README.md)
+
+<code>AnabelianGeometry.Foundations.Valuations.RegularPlace</code>
+
+**Scope.** 8 local files, 8 Lean files including subdirectories, 566 lines.
+
+In [Reconstructing curves and covers from groups](../../../README.md).
+
+Source headings in this subtree · 7 def, 26 theorem.
+
+## Reading path
+
+One exit from this directory is [Main](Main.lean), imported by [GaloisCohomology/FrobeniusNormalization/Main](../../GaloisCohomology/FrobeniusNormalization/Main.lean). Follow that import in reverse to see the surrounding argument.
+
+[RegularPlace/Main](Main.lean) → [FrobeniusNormalization/Main](../../GaloisCohomology/FrobeniusNormalization/Main.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
+
+From [Main.lean](Main.lean#L8) at line 8
+
+~~~lean
+theorem existsTameInertiaElement_holds : ExistsTameInertiaElement := existsTameInertiaElement_of existsRegularPlaceAtConstant_holds tameInertiaAtRegularPlace_holds
+~~~
+
+From [InertiaAction.lean](InertiaAction.lean#L9) at line 9
+
+~~~lean
+theorem tameInertiaAtRegularPlace_holds : TameInertiaAtRegularPlace := by
+~~~
+
+## Files here
+
+Imports precede their local users. The last column gives one local dependency when available, otherwise a project dependency or an external import.
+
+| File | Object or construction | Result | Reads |
+| --- | --- | --- | --- |
+| [RationalValuation.lean](RationalValuation.lean) | [<code>Rep</code>](RationalValuation.lean#L11) | [<code>vq_nonneg_of_valuation_le_one</code>](RationalValuation.lean#L78) | <code>Mathlib</code> |
+| [Reduction.lean](Reduction.lean) | [<code>ExistsRegularPlaceAtConstant</code>](Reduction.lean#L10) | [<code>existsTameInertiaElement_of</code>](Reduction.lean#L30) | [FrobeniusNormalization/Reduction](../../GaloisCohomology/FrobeniusNormalization/Reduction.lean) |
+| [TrivialCase.lean](TrivialCase.lean) | [<code>HasTameNormalisedValuation</code>](TrivialCase.lean#L37) | [<code>triv</code>](TrivialCase.lean#L49) | [Reduction](Reduction.lean) |
+| [Existence.lean](Existence.lean) | — | [<code>existsRegularPlaceAtConstant_holds</code>](Existence.lean#L85) | [Reduction](Reduction.lean) |
+| [ValuationProperties.lean](ValuationProperties.lean) | [<code>adj</code>](ValuationProperties.lean#L14) | [<code>vS_mul_and_min_le_add</code>](ValuationProperties.lean#L66) | [TrivialCase](TrivialCase.lean) |
+| [TameElement.lean](TameElement.lean) | — | [<code>tame</code>](TameElement.lean#L31) | [ValuationProperties](ValuationProperties.lean) |
+| [InertiaAction.lean](InertiaAction.lean) | — | [<code>tameInertiaAtRegularPlace_holds</code>](InertiaAction.lean#L9) | [TameElement](TameElement.lean) |
+| [Main.lean](Main.lean) | — | [<code>existsTameInertiaElement_holds</code>](Main.lean#L8) | [InertiaAction](InertiaAction.lean) |
+
+## Inputs from outside
+
+7 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| FieldTheory | 3 | [ConstantFieldExtension/AlgebraicOverRationalField](../../FieldTheory/ConstantFieldExtension/AlgebraicOverRationalField.lean) → [RegularPlace/Existence](Existence.lean) |
+| GaloisCohomology | 2 | [FrobeniusNormalization/Reduction](../../GaloisCohomology/FrobeniusNormalization/Reduction.lean) → [RegularPlace/Reduction](Reduction.lean) |
+| GaloisRepresentations | 1 | [FrobeniusCharacters/FrobeniusOnConstants](../../GaloisRepresentations/FrobeniusCharacters/FrobeniusOnConstants.lean) → [RegularPlace/ValuationProperties](ValuationProperties.lean) |
+| TameGenerator | 1 | [TameGenerator/Statement](../TameGenerator/Statement.lean) → [RegularPlace/Reduction](Reduction.lean) |
+
+## Used outside by
+
+1 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| GaloisCohomology | 1 | [RegularPlace/Main](Main.lean) → [FrobeniusNormalization/Main](../../GaloisCohomology/FrobeniusNormalization/Main.lean) |
+
+Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

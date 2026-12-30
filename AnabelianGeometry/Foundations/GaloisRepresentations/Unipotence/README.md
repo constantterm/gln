@@ -1,0 +1,67 @@
+# Unipotence
+
+[Project guide](../../../../README.md) · [Up to GaloisRepresentations](../README.md)
+
+<code>AnabelianGeometry.Foundations.GaloisRepresentations.Unipotence</code>
+
+**Scope.** 8 local files, 8 Lean files including subdirectories, 619 lines.
+
+In [Reconstructing curves and covers from groups](../../../README.md).
+
+Source headings in this subtree · 4 def, 25 theorem.
+
+## Reading path
+
+One exit from this directory is [ConjugacyOfPlaces](ConjugacyOfPlaces.lean), imported by [ClassFieldTheory/WittVectors/TraceOneElement](../../ClassFieldTheory/WittVectors/TraceOneElement.lean). Follow that import in reverse to see the surrounding argument.
+
+[Unipotence/ConjugacyOfPlaces](ConjugacyOfPlaces.lean) → [WittVectors/TraceOneElement](../../ClassFieldTheory/WittVectors/TraceOneElement.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
+
+From [ConjugacyOfPlaces.lean](ConjugacyOfPlaces.lean#L25) at line 25
+
+~~~lean
+theorem unipotentInertiaLevel_of_tame (hT : TameInertiaRelation) : UnipotentInertiaLevel :=
+~~~
+
+From [InertiaFrobenius.lean](InertiaFrobenius.lean#L65) at line 65
+
+~~~lean
+theorem two_le_card_residueField_of_frobAt {F : HE.GK K} {w : ValuationSubring (HE.Cl K)} (hF : HE.FrobAt F w) :
+~~~
+
+## Files here
+
+Imports precede their local users. The last column gives one local dependency when available, otherwise a project dependency or an external import.
+
+| File | Object or construction | Result | Reads |
+| --- | --- | --- | --- |
+| [MatrixIdentities.lean](MatrixIdentities.lean) | — | [<code>trace_pow_eq_pow_add_inv_pow</code>](MatrixIdentities.lean#L98) | <code>Mathlib</code> |
+| [Defs.lean](Defs.lean) | [<code>PlacesOverConjugate</code>](Defs.lean#L12) | — | [WithLevel/Conclusion](../WithLevel/Conclusion.lean) |
+| [RootsOfUnity.lean](RootsOfUnity.lean) | — | [<code>eq_one_of_pow_prime_of_norm_lt</code>](RootsOfUnity.lean#L40) | [RootExponent/PrincipalUnits](../../LFunctions/RootExponent/PrincipalUnits.lean) |
+| [InertiaFrobenius.lean](InertiaFrobenius.lean) | — | [<code>two_le_card_residueField_of_frobAt</code>](InertiaFrobenius.lean#L65) | [MarkedCurves/GaloisActionOnPlaces](../../Families/MarkedCurves/GaloisActionOnPlaces.lean) |
+| [RootOfUnityNearOne.lean](RootOfUnityNearOne.lean) | — | [<code>rootOfUnity_eq_one_of_norm_lt</code>](RootOfUnityNearOne.lean#L23) | [RootsOfUnity](RootsOfUnity.lean) |
+| [Main.lean](Main.lean) | — | [<code>unipotentInertiaLevel_of</code>](Main.lean#L69) | [InertiaFrobenius](InertiaFrobenius.lean) |
+| [UnipotentMatrix.lean](UnipotentMatrix.lean) | — | [<code>unipotentOfConjPow_holds</code>](UnipotentMatrix.lean#L14) | [RootOfUnityNearOne](RootOfUnityNearOne.lean) |
+| [ConjugacyOfPlaces.lean](ConjugacyOfPlaces.lean) | — | [<code>unipotentInertiaLevel_of_tame</code>](ConjugacyOfPlaces.lean#L25) | [UnipotentMatrix](UnipotentMatrix.lean) |
+
+## Inputs from outside
+
+7 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| LFunctions | 3 | [PlacesAbove/ResidueDegree](../../LFunctions/PlacesAbove/ResidueDegree.lean) → [Unipotence/ConjugacyOfPlaces](ConjugacyOfPlaces.lean) |
+| ClassFieldTheory | 1 | [TameDescent/DegreeCharacter](../../ClassFieldTheory/TameDescent/DegreeCharacter.lean) → [Unipotence/ConjugacyOfPlaces](ConjugacyOfPlaces.lean) |
+| Families | 1 | [MarkedCurves/GaloisActionOnPlaces](../../Families/MarkedCurves/GaloisActionOnPlaces.lean) → [Unipotence/InertiaFrobenius](InertiaFrobenius.lean) |
+| FundamentalGroups | 1 | [AdditiveRelation/InfiniteConstants](../../FundamentalGroups/AdditiveRelation/InfiniteConstants.lean) → [Unipotence/ConjugacyOfPlaces](ConjugacyOfPlaces.lean) |
+| WithLevel | 1 | [WithLevel/Conclusion](../WithLevel/Conclusion.lean) → [Unipotence/Defs](Defs.lean) |
+
+## Used outside by
+
+5 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| ClassFieldTheory | 3 | [Unipotence/ConjugacyOfPlaces](ConjugacyOfPlaces.lean) → [WittVectors/ResidueEmbedding](../../ClassFieldTheory/WittVectors/ResidueEmbedding.lean) |
+| Curves | 2 | [Unipotence/ConjugacyOfPlaces](ConjugacyOfPlaces.lean) → [ConverseTheorem/GL1Converse](../../Curves/ConverseTheorem/GL1Converse.lean) |
+
+Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

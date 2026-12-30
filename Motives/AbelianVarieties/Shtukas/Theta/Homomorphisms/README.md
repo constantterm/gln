@@ -1,0 +1,64 @@
+# Homomorphisms
+
+[Project guide](../../../../../README.md) · [Up to Theta](../README.md)
+
+<code>Motives.AbelianVarieties.Shtukas.Theta.Homomorphisms</code>
+
+**Scope.** 5 local files, 5 Lean files including subdirectories, 743 lines.
+
+In [Weights and cohomological realizations](../../../../README.md).
+
+Source headings in this subtree · 5 def, 2 abbrev, 1 instance, 58 theorem.
+
+## Reading path
+
+One exit from this directory is [Main](Main.lean), imported by [Shtukas/Gluing/Main](../../Gluing/Main.lean). Follow that import in reverse to see the surrounding argument.
+
+[Homomorphisms/Main](Main.lean) → [Gluing/Main](../../Gluing/Main.lean) → … 4 modules … → [Results/Definitions](../../../../../Results/Definitions.lean) → [Results/All](../../../../../Results/All.lean)
+
+From [Main.lean](Main.lean#L114) at line 114
+
+~~~lean
+theorem bdd_of_into (into : ∀ᶠ i in I.𝒰, ∀ (v : AlgebraicPrime) (A : κ → _), v.p = 0 → (∀ q, X.HasMatrix X' (x i) (x' i) v (f q i) (A q)) →
+~~~
+
+From [DirectSumVirtualLattices.lean](DirectSumVirtualLattices.lean#L70) at line 70
+
+~~~lean
+theorem exists_copies [Module.Free R M] (h : W.LowLattice Y s) (κ : Type) [Fintype κ] [DecidableEq κ] :
+~~~
+
+## Files here
+
+Imports precede their local users. The last column gives one local dependency when available, otherwise a project dependency or an external import.
+
+| File | Object or construction | Result | Reads |
+| --- | --- | --- | --- |
+| [ModerateRightInverse.lean](ModerateRightInverse.lean) | [<code>ModerateMatrix</code>](ModerateRightInverse.lean#L8) | [<code>exists_left</code>](ModerateRightInverse.lean#L68) | [Basic/Size](../../Basic/Size.lean) |
+| [VirtualLatticeIntegralMaps.lean](VirtualLatticeIntegralMaps.lean) | [<code>IsIntegralLatticeMap</code>](VirtualLatticeIntegralMaps.lean#L20) | [<code>exact_transfer</code>](VirtualLatticeIntegralMaps.lean#L137) | [Noise/Basic](../../Noise/Basic.lean) |
+| [BettiInfinitePlaces.lean](BettiInfinitePlaces.lean) | [<code>ins</code>](BettiInfinitePlaces.lean#L15) | [<code>count_le</code>](BettiInfinitePlaces.lean#L168) | [VirtualLatticeIntegralMaps](VirtualLatticeIntegralMaps.lean) |
+| [DirectSumVirtualLattices.lean](DirectSumVirtualLattices.lean) | [<code>sumBoxes</code>](DirectSumVirtualLattices.lean#L10) | [<code>exists_copies</code>](DirectSumVirtualLattices.lean#L70) | [VirtualLatticeIntegralMaps](VirtualLatticeIntegralMaps.lean) |
+| [Main.lean](Main.lean) | [<code>ofMatrix</code>](Main.lean#L42) | [<code>bdd_of_into</code>](Main.lean#L114) | [DirectSumVirtualLattices](DirectSumVirtualLattices.lean) |
+
+## Inputs from outside
+
+8 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| Basic | 3 | [Basic/Size](../../Basic/Size.lean) → [Homomorphisms/ModerateRightInverse](ModerateRightInverse.lean) |
+| Average | 1 | [Average/Defs](../../Average/Defs.lean) → [Homomorphisms/VirtualLatticeIntegralMaps](VirtualLatticeIntegralMaps.lean) |
+| Chart | 1 | [Chart/BetaFlags](../../Chart/BetaFlags.lean) → [Homomorphisms/BettiInfinitePlaces](BettiInfinitePlaces.lean) |
+| Defs.lean | 1 | [Theta/Defs](../Defs.lean) → [Homomorphisms/BettiInfinitePlaces](BettiInfinitePlaces.lean) |
+| Noise | 1 | [Noise/Basic](../../Noise/Basic.lean) → [Homomorphisms/VirtualLatticeIntegralMaps](VirtualLatticeIntegralMaps.lean) |
+
+## Used outside by
+
+2 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| Gluing | 1 | [Homomorphisms/Main](Main.lean) → [Gluing/Main](../../Gluing/Main.lean) |
+| Main.lean | 1 | [Homomorphisms/Main](Main.lean) → [Theta/Main](../Main.lean) |
+
+Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

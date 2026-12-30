@@ -1,0 +1,64 @@
+# Polynomial Rates
+
+[Project guide](../../../../README.md) · [Up to Frames](../README.md)
+
+<code>GaussianModel.SteinbergForms.Frames.PolynomialRates</code>
+
+**Scope.** 4 local files, 4 Lean files including subdirectories, 555 lines.
+
+In [Codes, flows and spectral bounds](../../../README.md).
+
+Source headings in this subtree · 4 def, 3 structure, 1 abbrev, 29 theorem.
+
+## Reading path
+
+One exit from this directory is [HolderFunctions](HolderFunctions.lean), imported by [Model/RationalFrames/NearlyConstantCoordinates](../../Model/RationalFrames/NearlyConstantCoordinates.lean). Follow that import in reverse to see the surrounding argument.
+
+[PolynomialRates/HolderFunctions](HolderFunctions.lean) → [RationalFrames/NearlyConstantCoordinates](../../Model/RationalFrames/NearlyConstantCoordinates.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
+
+From [HolderFunctions.lean](HolderFunctions.lean#L76) at line 76
+
+~~~lean
+theorem exists_tiled_cell {α : Profile G} (q : t.Pos) (e : 0 < ε) (b : v.field B) (h : ∀ᶠ ψ in G.plateau t, v.acts ψ B B ≤ ε) (a : tsupport α ⊆ S.nhd)
+~~~
+
+From [PolynomialWidth.lean](PolynomialWidth.lean#L185) at line 185
+
+~~~lean
+theorem HasRates.hasPolynomialWidth_sys {X : K.Sub Unit} (h : v.HasRates (j · X)) (a : ∀ s, v.field (j s X)) (pos : 0 < exc ⊤ X) : v.HasPolynomialWidth fun s => sys ⊤ (j s X) := by
+~~~
+
+## Files here
+
+Imports precede their local users. The last column gives one local dependency when available, otherwise a project dependency or an external import.
+
+| File | Object or construction | Result | Reads |
+| --- | --- | --- | --- |
+| [Defs.lean](Defs.lean) | [<code>Variety.Var.HasRates</code>](Defs.lean#L9) | — | [Frames/RationalField](../RationalField.lean) |
+| [PolynomialWidth.lean](PolynomialWidth.lean) | [<code>Fills</code>](PolynomialWidth.lean#L31) | [<code>HasRates.hasPolynomialWidth_sys</code>](PolynomialWidth.lean#L185) | [Defs](Defs.lean) |
+| [HolderFunctions.lean](HolderFunctions.lean) | [<code>holder</code>](HolderFunctions.lean#L36) | [<code>exists_tiled_cell</code>](HolderFunctions.lean#L76) | [PolynomialWidth](PolynomialWidth.lean) |
+| [Main.lean](Main.lean) | [<code>embAt</code>](Main.lean#L135) | [<code>HasRates.exists_tame</code>](Main.lean#L156) | [HolderFunctions](HolderFunctions.lean) |
+
+## Inputs from outside
+
+8 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| RationalTowers | 2 | [RationalTowers/BoundedWidth](../RationalTowers/BoundedWidth.lean) → [PolynomialRates/PolynomialWidth](PolynomialWidth.lean) |
+| SteinbergRankThree | 2 | [Smoothing/PolynomialCells](../../../SteinbergRankThree/Frames/PolynomialGrowth/Smoothing/PolynomialCells.lean) → [PolynomialRates/HolderFunctions](HolderFunctions.lean) |
+| JetSystems | 1 | [JetSystems/Entropy](../JetSystems/Entropy.lean) → [PolynomialRates/Main](Main.lean) |
+| RationalField.lean | 1 | [Frames/RationalField](../RationalField.lean) → [PolynomialRates/Defs](Defs.lean) |
+| Variety | 1 | [Variety/Vanishing](../../Variety/Vanishing.lean) → [PolynomialRates/PolynomialWidth](PolynomialWidth.lean) |
+
+## Used outside by
+
+5 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| Model | 2 | [PolynomialRates/HolderFunctions](HolderFunctions.lean) → [RationalFrames/NearlyConstantCoordinates](../../Model/RationalFrames/NearlyConstantCoordinates.lean) |
+| RationalTowers | 2 | [PolynomialRates/Main](Main.lean) → [RationalTowers/Main](../RationalTowers/Main.lean) |
+| ThickPoints | 1 | [PolynomialRates/Defs](Defs.lean) → [ThickPoints/Conjugates](../ThickPoints/Conjugates.lean) |
+
+Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

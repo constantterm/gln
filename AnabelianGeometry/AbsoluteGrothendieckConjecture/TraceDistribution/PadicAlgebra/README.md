@@ -1,0 +1,59 @@
+# Padic Algebra
+
+[Project guide](../../../../README.md) · [Up to TraceDistribution](../README.md)
+
+<code>AnabelianGeometry.AbsoluteGrothendieckConjecture.TraceDistribution.PadicAlgebra</code>
+
+**Scope.** 2 local files, 2 Lean files including subdirectories, 384 lines.
+
+In [Reconstructing curves and covers from groups](../../../README.md).
+
+Source headings in this subtree · 15 theorem.
+
+## Reading path
+
+One exit from this directory is [BinomialEstimate](BinomialEstimate.lean), imported by [TraceDistribution/CrossedHomomorphisms/SurfaceSubgroupLift](../CrossedHomomorphisms/SurfaceSubgroupLift.lean). Follow that import in reverse to see the surrounding argument.
+
+[PadicAlgebra/BinomialEstimate](BinomialEstimate.lean) → [CrossedHomomorphisms/SurfaceSubgroupLift](../CrossedHomomorphisms/SurfaceSubgroupLift.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
+
+From [BinomialEstimate.lean](BinomialEstimate.lean#L90) at line 90
+
+~~~lean
+theorem E1_thm : E1_Cut p := by
+~~~
+
+From [CyclotomicIrreducibility.lean](CyclotomicIrreducibility.lean#L232) at line 232
+
+~~~lean
+theorem T3a_thm : TracePowCoprimeEqTrace p := fun M _ _ _ T n b hT hb => T3a_aux p n M T b hT hb
+~~~
+
+## Files here
+
+Imports precede their local users. The last column gives one local dependency when available, otherwise a project dependency or an external import.
+
+| File | Object or construction | Result | Reads |
+| --- | --- | --- | --- |
+| [BinomialEstimate.lean](BinomialEstimate.lean) | — | [<code>E1_thm</code>](BinomialEstimate.lean#L90) | [Statements/IntermediateStatements](../Statements/IntermediateStatements.lean) |
+| [CyclotomicIrreducibility.lean](CyclotomicIrreducibility.lean) | — | [<code>T3a_thm</code>](CyclotomicIrreducibility.lean#L232) | [Statements/IntermediateStatements](../Statements/IntermediateStatements.lean) |
+
+## Inputs from outside
+
+2 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| Statements | 2 | [Statements/IntermediateStatements](../Statements/IntermediateStatements.lean) → [PadicAlgebra/BinomialEstimate](BinomialEstimate.lean) |
+
+## Used outside by
+
+10 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| CrossedHomomorphisms | 4 | [PadicAlgebra/BinomialEstimate](BinomialEstimate.lean) → [CrossedHomomorphisms/SurfaceSubgroupLift](../CrossedHomomorphisms/SurfaceSubgroupLift.lean) |
+| ProcyclicMoments | 3 | [PadicAlgebra/BinomialEstimate](BinomialEstimate.lean) → [OrbitSums/Assembly](../../ProcyclicMoments/OrbitSums/Assembly.lean) |
+| Assembly.lean | 2 | [PadicAlgebra/BinomialEstimate](BinomialEstimate.lean) → [TraceDistribution/Assembly](../Assembly.lean) |
+| ClosedSurfaceWeights | 1 | [PadicAlgebra/CyclotomicIrreducibility](CyclotomicIrreducibility.lean) → [UniformWeights/TracePowers](../../ClosedSurfaceWeights/UniformWeights/TracePowers.lean) |
+
+Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

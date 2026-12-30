@@ -1,0 +1,69 @@
+# Selmer Matrices
+
+[Project guide](../../../../README.md) · [Up to GaloisPoints](../README.md)
+
+<code>ArtinConjecture.AllFields.GaloisPoints.SelmerMatrices</code>
+
+**Scope.** 8 local files, 8 Lean files including subdirectories, 1,147 lines.
+
+In [Artin representations over varying fields](../../../README.md).
+
+Source headings in this subtree · 22 def, 2 structure, 1 abbrev, 2 instance, 117 theorem.
+
+## Reading path
+
+One exit from this directory is [TripleProduct](TripleProduct.lean), imported by [AllFields/GaloisPoints/DiamondRationalFunction](../DiamondRationalFunction.lean). Follow that import in reverse to see the surrounding argument.
+
+[SelmerMatrices/TripleProduct](TripleProduct.lean) → [GaloisPoints/DiamondRationalFunction](../DiamondRationalFunction.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
+
+From [TripleProduct.lean](TripleProduct.lean#L133) at line 133
+
+~~~lean
+theorem pull {F' : Fld E} {S' : F'.Lev} (γ : 𝔾 p) (hγ : ∀ x ∈ F'.G, γ * x * γ⁻¹ ∈ F.G) (π : F'.G →* F.G)
+~~~
+
+From [Kummer.lean](Kummer.lean#L159) at line 159
+
+~~~lean
+theorem lifts_triple (fk : IsField k) : (∃ x', B.map d *ᵥ x = mvec B x') ↔ ∀ c s' e, IsArrow A S (ρ.base k).dual c s' true →
+~~~
+
+## Files here
+
+Imports precede their local users. The last column gives one local dependency when available, otherwise a project dependency or an external import.
+
+| File | Object or construction | Result | Reads |
+| --- | --- | --- | --- |
+| [MatrixEquivalence.lean](MatrixEquivalence.lean) | [<code>matrixNullity</code>](MatrixEquivalence.lean#L15) | [<code>rel_eq_zero</code>](MatrixEquivalence.lean#L106) | <code>Mathlib</code> |
+| [DualNumbers.lean](DualNumbers.lean) | [<code>Bdd</code>](DualNumbers.lean#L10) | [<code>PresAll.jet</code>](DualNumbers.lean#L144) | [Representations/Presentations](../../../SolubleLayers/SelmerGroups/Representations/Presentations.lean) |
+| [Transpose.lean](Transpose.lean) | — | [<code>presents_transpose</code>](Transpose.lean#L104) | [Representations/Presentations](../../../SolubleLayers/SelmerGroups/Representations/Presentations.lean) |
+| [TripleProduct.lean](TripleProduct.lean) | [<code>lc</code>](TripleProduct.lean#L70) | [<code>pull</code>](TripleProduct.lean#L133) | [Monodromy/Lemmas](../../Monodromy/Lemmas.lean) |
+| [Versality.lean](Versality.lean) | [<code>Twists</code>](Versality.lean#L14) | [<code>versal</code>](Versality.lean#L26) | [DualNumbers](DualNumbers.lean) |
+| [LiftingCriterion.lean](LiftingCriterion.lean) | [<code>IsHom</code>](LiftingCriterion.lean#L28) | [<code>Orth.lifts</code>](LiftingCriterion.lean#L184) | [TripleProduct](TripleProduct.lean) |
+| [Arrows.lean](Arrows.lean) | — | [<code>tripleMatrix</code>](Arrows.lean#L74) | [TripleProduct](TripleProduct.lean) |
+| [Kummer.lean](Kummer.lean) | — | [<code>lifts_triple</code>](Kummer.lean#L159) | [LiftingCriterion](LiftingCriterion.lean) |
+
+## Inputs from outside
+
+13 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| SolubleLayers | 5 | [Representations/Basic](../../../SolubleLayers/SelmerGroups/Representations/Basic.lean) → [SelmerMatrices/TripleProduct](TripleProduct.lean) |
+| Monodromy | 2 | [Monodromy/Lemmas](../../Monodromy/Lemmas.lean) → [SelmerMatrices/TripleProduct](TripleProduct.lean) |
+| SelmerMatrixDefs.lean | 2 | [GaloisPoints/SelmerMatrixDefs](../SelmerMatrixDefs.lean) → [SelmerMatrices/Arrows](Arrows.lean) |
+| TripleProductDefs.lean | 2 | [GaloisPoints/TripleProductDefs](../TripleProductDefs.lean) → [SelmerMatrices/TripleProduct](TripleProduct.lean) |
+| BaseChange | 1 | [Towers/UnitsKummerClasses](../../BaseChange/Towers/UnitsKummerClasses.lean) → [SelmerMatrices/Kummer](Kummer.lean) |
+
+## Used outside by
+
+9 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| SelmerMatrix.lean | 4 | [SelmerMatrices/Arrows](Arrows.lean) → [GaloisPoints/SelmerMatrix](../SelmerMatrix.lean) |
+| EisensteinDivisor | 2 | [SelmerMatrices/DualNumbers](DualNumbers.lean) → [Filling/LinkSmoothPoint](../../EisensteinDivisor/Ladder/Filling/LinkSmoothPoint.lean) |
+| EveryField | 2 | [SelmerMatrices/MatrixEquivalence](MatrixEquivalence.lean) → [SelmerCorank/GenericRank](../../EveryField/RankInduction/Purity/SelmerCorank/GenericRank.lean) |
+| DiamondRationalFunction.lean | 1 | [SelmerMatrices/TripleProduct](TripleProduct.lean) → [GaloisPoints/DiamondRationalFunction](../DiamondRationalFunction.lean) |
+
+Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -1,0 +1,76 @@
+# Products
+
+[Project guide](../../../../README.md) · [Up to Lamination](../README.md)
+
+<code>GaussianModel.SteinbergRankThree.Lamination.Products</code>
+
+**Scope.** 14 local files, 14 Lean files including subdirectories, 1,585 lines.
+
+In [Codes, flows and spectral bounds](../../../README.md).
+
+Source headings in this subtree · 22 def, 4 structure, 2 abbrev, 1 instance, 160 theorem.
+
+## Reading path
+
+One exit from this directory is [SectionsOfCopies](SectionsOfCopies.lean), imported by [Trees/FullFrames/Rescaling](../../Picard/WildClass/Trees/FullFrames/Rescaling.lean). Follow that import in reverse to see the surrounding argument.
+
+[Products/SectionsOfCopies](SectionsOfCopies.lean) → [FullFrames/Rescaling](../../Picard/WildClass/Trees/FullFrames/Rescaling.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
+
+From [SectionsOfCopies.lean](SectionsOfCopies.lean#L115) at line 115
+
+~~~lean
+theorem sub_T_copy (ρ) : (T.copy g).sub ((L.copy g).T j ρ) = perm g (T.sub (L.T j ρ)) :=
+~~~
+
+From [Labels.lean](Labels.lean#L148) at line 148
+
+~~~lean
+theorem in_copy (g : Equiv.Perm Site) {Λ} {s : P → Bop K} : (L.copy g).In Λ (fun z => g • s z) ↔ L.In Λ s :=
+~~~
+
+## Files here
+
+Imports precede their local users. The last column gives one local dependency when available, otherwise a project dependency or an external import.
+
+| File | Object or construction | Result | Reads |
+| --- | --- | --- | --- |
+| [OperatorProduct.lean](OperatorProduct.lean) | [<code>prod</code>](OperatorProduct.lean#L11) | [<code>prod_sum</code>](OperatorProduct.lean#L68) | [Adic/BoundedOperators](../../Adic/BoundedOperators.lean) |
+| [MeasurableExtension.lean](MeasurableExtension.lean) | [<code>CutPair</code>](MeasurableExtension.lean#L91) | [<code>exists_isCutting</code>](MeasurableExtension.lean#L107) | [Adic/SaturatedComplete](../../Adic/SaturatedComplete.lean) |
+| [ImagesKernels.lean](ImagesKernels.lean) | — | [<code>_root_.SteinbergRankThree.Lam.iInf_inf_iSup</code>](ImagesKernels.lean#L55) | [OperatorProduct](OperatorProduct.lean) |
+| [ProductCharts.lean](ProductCharts.lean) | [<code>Renames</code>](ProductCharts.lean#L15) | [<code>Spanned.pi</code>](ProductCharts.lean#L139) | [OperatorProduct](OperatorProduct.lean) |
+| [Mixtures.lean](Mixtures.lean) | — | [<code>Label.lies</code>](Mixtures.lean#L100) | [ProductCharts](ProductCharts.lean) |
+| [Labels.lean](Labels.lean) | [<code>Part</code>](Labels.lean#L31) | [<code>in_copy</code>](Labels.lean#L148) | [Mixtures](Mixtures.lean) |
+| [ProductJets.lean](ProductJets.lean) | [<code>pi</code>](ProductJets.lean#L58) | [<code>across_onFactor</code>](ProductJets.lean#L137) | [Mixtures](Mixtures.lean) |
+| [LabelProduct.lean](LabelProduct.lean) | [<code>Apart</code>](LabelProduct.lean#L26) | [<code>measurable_window</code>](LabelProduct.lean#L100) | [ProductJets](ProductJets.lean) |
+| [Defs.lean](Defs.lean) | — | — | [LabelProduct](LabelProduct.lean) |
+| [SectionsOfCopies.lean](SectionsOfCopies.lean) | [<code>copy</code>](SectionsOfCopies.lean#L86) | [<code>sub_T_copy</code>](SectionsOfCopies.lean#L115) | [Labels](Labels.lean) |
+| [Slices.lean](Slices.lean) | [<code>slice</code>](Slices.lean#L34) | [<code>mem_sections</code>](Slices.lean#L93) | [LabelProduct](LabelProduct.lean) |
+| [ExternalProduct.lean](ExternalProduct.lean) | [<code>Separate</code>](ExternalProduct.lean#L29) | [<code>le_tensor</code>](ExternalProduct.lean#L147) | [Slices](Slices.lean) |
+| [SourceProduct.lean](SourceProduct.lean) | [<code>Apart.factor</code>](SourceProduct.lean#L15) | [<code>sub_ker_pair</code>](SourceProduct.lean#L125) | [ExternalProduct](ExternalProduct.lean) |
+| [Lemmas.lean](Lemmas.lean) | — | — | [SourceProduct](SourceProduct.lean) |
+
+## Inputs from outside
+
+19 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| Adic | 6 | [Adic/Douglas](../../Adic/Douglas.lean) → [Products/SectionsOfCopies](SectionsOfCopies.lean) |
+| Dimension | 3 | [Dimension/Subspaces](../Dimension/Subspaces.lean) → [Products/SectionsOfCopies](SectionsOfCopies.lean) |
+| Labels | 3 | [Jets/CauchyBounds](../../Labels/Jets/CauchyBounds.lean) → [Products/Labels](Labels.lean) |
+| Ordinary | 3 | [Ordinary/Factors](../Ordinary/Factors.lean) → [Products/ProductJets](ProductJets.lean) |
+| PoincareSeries | 2 | [PoincareSeries/Lemmas](../PoincareSeries/Lemmas.lean) → [Products/SectionsOfCopies](SectionsOfCopies.lean) |
+
+## Used outside by
+
+30 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| LineBundles | 11 | [Products/Defs](Defs.lean) → [Product/IsogenyTwist](../../LineBundles/Product/IsogenyTwist.lean) |
+| SteinbergForms | 8 | [Products/Lemmas](Lemmas.lean) → [Lamination/Defs](../../../SteinbergForms/Lamination/Defs.lean) |
+| FrameRank | 3 | [Products/Lemmas](Lemmas.lean) → [FrameRank/LowerBounds](../FrameRank/LowerBounds.lean) |
+| Picard | 2 | [Products/SectionsOfCopies](SectionsOfCopies.lean) → [FullFrames/Rescaling](../../Picard/WildClass/Trees/FullFrames/Rescaling.lean) |
+| Cells | 1 | [Products/Lemmas](Lemmas.lean) → [Cells/Frame](../Cells/Frame.lean) |
+
+Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

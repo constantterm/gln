@@ -1,0 +1,69 @@
+# Breaks
+
+[Project guide](../../../../README.md) · [Up to PadicHodgeTheory](../README.md)
+
+<code>ArtinConjecture.GaloisFields.PadicHodgeTheory.Breaks</code>
+
+**Scope.** 10 local files, 10 Lean files including subdirectories, 873 lines.
+
+In [Artin representations over varying fields](../../../README.md).
+
+Source headings in this subtree · 3 def, 38 theorem.
+
+## Reading path
+
+One exit from this directory is [CharacterSum](CharacterSum.lean), imported by [LinearMethod/Assembly/Part03](../../../SolubleLayers/LinearMethod/Assembly/Part03.lean). Follow that import in reverse to see the surrounding argument.
+
+[Breaks/CharacterSum](CharacterSum.lean) → [Assembly/Part03](../../../SolubleLayers/LinearMethod/Assembly/Part03.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
+
+From [CharacterSum.lean](CharacterSum.lean#L5) at line 5
+
+~~~lean
+theorem ArtinGalois.Data.b1_1_holds : ArtinGalois.Data.B1_1 := ArtinGaloisProofs.b1_b11.main
+~~~
+
+From [IrreducibleWeilDeligne.lean](IrreducibleWeilDeligne.lean#L5) at line 5
+
+~~~lean
+theorem ArtinGalois.BNodes2.b1_2p_holds : ArtinGalois.BNodes2.B1_2p := by
+~~~
+
+## Files here
+
+Imports precede their local users. The last column gives one local dependency when available, otherwise a project dependency or an external import.
+
+| File | Object or construction | Result | Reads |
+| --- | --- | --- | --- |
+| [MinimalSumInequality.lean](MinimalSumInequality.lean) | — | [<code>comb</code>](MinimalSumInequality.lean#L31) | <code>Mathlib</code> |
+| [SchurLemma.lean](SchurLemma.lean) | — | [<code>schur</code>](SchurLemma.lean#L75) | [WeilDeligne/SymmetricPowerMatrix](../../../../Reciprocity/RegularWeight/GaloisRepresentations/WeilDeligne/SymmetricPowerMatrix.lean) |
+| [CharacterSlope.lean](CharacterSlope.lean) | [<code>ch</code>](CharacterSlope.lean#L15) | [<code>slope_one</code>](CharacterSlope.lean#L114) | [CongruenceRelation/Main](../../../../Reciprocity/RegularWeight/GaloisRepresentations/CongruenceRelation/Main.lean) |
+| [FrobeniusScalarNorm.lean](FrobeniusScalarNorm.lean) | — | [<code>norm_one</code>](FrobeniusScalarNorm.lean#L29) | [SchurLemma](SchurLemma.lean) |
+| [ProductCharacter.lean](ProductCharacter.lean) | [<code>psi</code>](ProductCharacter.lean#L75) | [<code>psi_props</code>](ProductCharacter.lean#L84) | [CharacterSlope](CharacterSlope.lean) |
+| [IrreducibleNoBreak.lean](IrreducibleNoBreak.lean) | — | [<code>main</code>](IrreducibleNoBreak.lean#L39) | [FrobeniusScalarNorm](FrobeniusScalarNorm.lean) |
+| [ExteriorPowerDiagonal.lean](ExteriorPowerDiagonal.lean) | — | [<code>twistedExteriorPower_eq_diagonal</code>](ExteriorPowerDiagonal.lean#L30) | [ProductCharacter](ProductCharacter.lean) |
+| [IrreducibleWeilDeligne.lean](IrreducibleWeilDeligne.lean) | — | [<code>ArtinGalois.BNodes2.b1_2p_holds</code>](IrreducibleWeilDeligne.lean#L5) | [IrreducibleNoBreak](IrreducibleNoBreak.lean) |
+| [CharacterSumCriterion.lean](CharacterSumCriterion.lean) | — | [<code>main</code>](CharacterSumCriterion.lean#L44) | [ExteriorPowerDiagonal](ExteriorPowerDiagonal.lean) |
+| [CharacterSum.lean](CharacterSum.lean) | — | [<code>ArtinGalois.Data.b1_1_holds</code>](CharacterSum.lean#L5) | [CharacterSumCriterion](CharacterSumCriterion.lean) |
+
+## Inputs from outside
+
+18 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| Reciprocity | 11 | [CongruenceRelation/Main](../../../../Reciprocity/RegularWeight/GaloisRepresentations/CongruenceRelation/Main.lean) → [Breaks/FrobeniusScalarNorm](FrobeniusScalarNorm.lean) |
+| Functoriality | 4 | [RankOne/DeterminantNormalisations](../../../../Functoriality/SmallRank/GaloisRepresentations/RankOne/DeterminantNormalisations.lean) → [Breaks/FrobeniusScalarNorm](FrobeniusScalarNorm.lean) |
+| Statements | 2 | [Families/DataSlopesBreaks](../../Statements/Families/DataSlopesBreaks.lean) → [Breaks/CharacterSlope](CharacterSlope.lean) |
+| ExteriorPowers | 1 | [ExteriorPowers/Main](../ExteriorPowers/Main.lean) → [Breaks/IrreducibleNoBreak](IrreducibleNoBreak.lean) |
+
+## Used outside by
+
+5 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| SolubleLayers | 3 | [Breaks/CharacterSum](CharacterSum.lean) → [AutomorphicFamilies/Gluing](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/Gluing.lean) |
+| Assembly | 1 | [Breaks/CharacterSum](CharacterSum.lean) → [PartnerRepresentation/Properties](../../Assembly/PartnerRepresentation/Properties.lean) |
+| GaloisRepresentations | 1 | [Breaks/CharacterSlope](CharacterSlope.lean) → [LocalGlobalCompatibility/Diagonalization](../../GaloisRepresentations/LocalGlobalCompatibility/Diagonalization.lean) |
+
+Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

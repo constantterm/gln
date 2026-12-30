@@ -1,0 +1,63 @@
+# Symmetry
+
+[Project guide](../../../../../README.md) · [Up to ThetaRing](../README.md)
+
+<code>AbcConjecture.NumberFields.ThetaHeights.ThetaRing.Symmetry</code>
+
+**Scope.** 3 local files, 3 Lean files including subdirectories, 377 lines.
+
+In [Heights, jets and uniform bounds](../../../../README.md).
+
+Source headings in this subtree · 3 def, 18 theorem.
+
+## Reading path
+
+One exit from this directory is [Composition](Composition.lean), imported by [ThetaRing/Vanishing/AlmostMaximalTranslate](../Vanishing/AlmostMaximalTranslate.lean). Follow that import in reverse to see the surrounding argument.
+
+[Symmetry/Composition](Composition.lean) → [Vanishing/AlmostMaximalTranslate](../Vanishing/AlmostMaximalTranslate.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
+
+From [Composition.lean](Composition.lean#L104) at line 104
+
+~~~lean
+theorem ThetaSymmetry.norm_thetaNull_map {M : ℕ} (Γ : ThetaSymmetry g M) (x : baseOpen g) :
+~~~
+
+From [Orbit.lean](Orbit.lean#L90) at line 90
+
+~~~lean
+theorem exists_finset_pullback_eq {M : ℕ} {F : BaseRing g} (hF : F ∈ modularRing g M) :
+~~~
+
+## Files here
+
+Imports precede their local users. The last column gives one local dependency when available, otherwise a project dependency or an external import.
+
+| File | Object or construction | Result | Reads |
+| --- | --- | --- | --- |
+| [Composition.lean](Composition.lean) | [<code>ThetaSymmetry.compose</code>](Composition.lean#L17) | [<code>ThetaSymmetry.norm_thetaNull_map</code>](Composition.lean#L104) | [ThetaRing/Forms](../Forms.lean) |
+| [Orbit.lean](Orbit.lean) | [<code>levelRoots</code>](Orbit.lean#L17) | [<code>exists_finset_pullback_eq</code>](Orbit.lean#L90) | [ThetaRing/Grading](../Grading.lean) |
+| [SameType.lean](SameType.lean) | [<code>ThetaSymmetry.typeKey</code>](SameType.lean#L17) | [<code>ThetaSymmetry.pullback_eq_of_typeKey_eq</code>](SameType.lean#L81) | [ThetaRing/Grading](../Grading.lean) |
+
+## Inputs from outside
+
+6 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| ThetaForms | 3 | [ThetaForms/ReductionAndIntegrality](../../ThetaForms/ReductionAndIntegrality.lean) → [Symmetry/Composition](Composition.lean) |
+| Grading.lean | 2 | [ThetaRing/Grading](../Grading.lean) → [Symmetry/Orbit](Orbit.lean) |
+| Forms.lean | 1 | [ThetaRing/Forms](../Forms.lean) → [Symmetry/Composition](Composition.lean) |
+
+## Used outside by
+
+9 direct project import edges across this boundary. Up to five leading branches shown.
+
+| Other branch | Edges | Example · imported module → importer |
+| --- | ---: | --- |
+| ThetaRelations | 3 | [Symmetry/Composition](Composition.lean) → [ThetaRelations/SiegelLemmaRelation](../../ThetaRelations/SiegelLemmaRelation.lean) |
+| Dimension.lean | 2 | [Symmetry/Orbit](Orbit.lean) → [ThetaRing/Dimension](../Dimension.lean) |
+| Growth | 2 | [Symmetry/Composition](Composition.lean) → [Growth/Cone](../Growth/Cone.lean) |
+| Fiber | 1 | [Symmetry/SameType](SameType.lean) → [Fiber/Proper](../Fiber/Proper.lean) |
+| Vanishing | 1 | [Symmetry/Composition](Composition.lean) → [Vanishing/AlmostMaximalTranslate](../Vanishing/AlmostMaximalTranslate.lean) |
+
+Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.
