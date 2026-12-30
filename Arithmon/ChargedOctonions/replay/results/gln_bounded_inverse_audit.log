@@ -1,0 +1,3 @@
+PASS: linear-growth integral left inverses {1: 240, 2: 128}
+PASS: centered complementary residues, 5*Q bound, doubled-column negative controls 368
+Largest observed max-entry(U)/Q (rounded): 2.0

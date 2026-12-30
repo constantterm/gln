@@ -1,0 +1,159 @@
+Clean end-to-end reproduction, 2026-12-30
+Tested commit: 7add1b45c2d65dfe02812ddbacb632c56d9c526f
+Pinned upstream: 9924a353b78b2920c20fdf585ae0e302d6206451
+Pinned Mathlib: d13f23b723b8a846827a245b89c10fc7d3f11612
+New checkout and initially nonexistent reproduction workspace; clean Git status before and after.
+All nine package revisions fetched and checked. Official prebuilt Mathlib cache (8908 files); Mathlib itself was not rebuilt from source.
+One uninterrupted driver invocation, without --resume. Exit status 0.
+39 compiled Lean modules: 23 unmodified upstream dependencies and 16 contributed modules.
+No warning or error diagnostics in the 39 module logs; local modules used warningAsError=true.
+
+Observed driver output (dependency fetch progress omitted):
+Clean checkout: 7add1b45c2d65dfe02812ddbacb632c56d9c526f
+Start UTC: 2026-12-30T09:39:25Z
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]
+SymPy 1.14.0
+Command: python3 Arithmon/ChargedOctonions/reproduce.py --workspace ../fresh-workspace
+Verified and copied 23 unaltered native source modules.
+Run: lake exe cache get Mathlib; lake build +GaussianModel.Foundations.ChargedBits.InitialAction +GaussianModel.Foundations.Slopes.Morphism
+Verified 23 native source modules, including unmodified import headers.
+Pinned package revisions verified.
+Full Mathlib cache available.
+Compiled Arithmon.ChargedOctonions.FiniteCertificate (14.8s)
+Compiled Arithmon.ChargedOctonions.MatrixWitness (6.2s)
+Compiled Arithmon.ChargedOctonions.TraceConjugacyCertificate (22.8s)
+Compiled Arithmon.ChargedOctonions.ScalarContraction (2.4s)
+Compiled Arithmon.ChargedOctonions.WitnessTraceContraction (1.6s)
+Compiled Arithmon.ChargedOctonions.MatrixTraceBridge (61.1s)
+Compiled Arithmon.ChargedOctonions.RationalTraceBridge (4.9s)
+Compiled Arithmon.ChargedOctonions.TraceArchBound (3.5s)
+Compiled Arithmon.ChargedOctonions.RationalPlaceBounds (10.6s)
+Compiled Arithmon.ChargedOctonions.FactorialSizeBounds (3.8s)
+Compiled Arithmon.ChargedOctonions.ScalarSizeBounds (3.2s)
+Compiled Arithmon.ChargedOctonions.TraceSequenceBounds (3.6s)
+Compiled Arithmon.ChargedOctonions.StaticSizeBounds (4.0s)
+Compiled GaussianModel.Foundations.LinearAlgebra.Basic (38.4s)
+Compiled GaussianModel.Foundations.LinearAlgebra.Lattice (8.4s)
+Compiled GaussianModel.Foundations.LinearAlgebra.Rank (8.9s)
+Compiled GaussianModel.Foundations.LinearAlgebra.Homomorphisms (9.1s)
+Compiled GaussianModel.Foundations.Defs.TensorSubobjectAxioms (5.6s)
+Compiled GaussianModel.Foundations.Flow.Defs (6.5s)
+Compiled GaussianModel.Foundations.Flow.HaarVolume (5.9s)
+Compiled GaussianModel.Foundations.Defs.Code (5.2s)
+Compiled GaussianModel.Foundations.ChargedBits.LargeMatrices (8.1s)
+Compiled GaussianModel.Foundations.Defs.FactorExchange (4.2s)
+Compiled GaussianModel.Foundations.Flag.Defs (5.7s)
+Compiled GaussianModel.Foundations.ChargedBits.Defs (5.2s)
+Compiled GaussianModel.Foundations.ChargedBits.InitialAction (6.0s)
+Compiled GaussianModel.Foundations.Slopes.Height (7.8s)
+Compiled GaussianModel.Foundations.Slopes.Degree (25.0s)
+Compiled GaussianModel.Foundations.Classes.GeneratedClasses (7.1s)
+Compiled GaussianModel.Foundations.Classes.IntegerMatrices (6.9s)
+Compiled GaussianModel.Foundations.Classes.DirectSums (13.1s)
+Compiled GaussianModel.Foundations.Classes.Metric (9.0s)
+Compiled GaussianModel.Foundations.Classes.PartialEmbeddings (8.7s)
+Compiled GaussianModel.Foundations.Classes.LinearRelations (11.4s)
+Compiled GaussianModel.Foundations.Classes.GraphMaps (12.0s)
+Compiled GaussianModel.Foundations.Slopes.Morphism (11.1s)
+Compiled Arithmon.ChargedOctonions.NativeLargeBridge (10.1s)
+Compiled Arithmon.ChargedOctonions.NativeGraphTransport (7.6s)
+Compiled Arithmon.ChargedOctonions.NativeFirstWorldHeight (18.1s)
+PASS: {"basis_triples": 15360, "closed_seed_controls": 3584, "nonclosed_seed_power_checks": 276, "class_counts": {"closed": 7, "d1": 15, "d2": 8}}
+PASS: static rational conjugators for all 23 witnesses; exact trace and scalar contraction {1: 240, 2: 128}
+PASS: 368 doubled-trace numerator obstructions; no nonzero inverse assumed in Large
+PASS: 299 witness powers (d=1: 195, d=2: 104), m in 1..12 and 24
+      all swap-and-sum inequalities hold and are saturated; 2*ht = ddeg(P) (ht = 4md of 8md, i.e. c/2); ht(G_f) = ht(G_f^-1)
+      negative controls: twist P - 1 fails in both directions (299 powers); 7 closed markings have height 0
+PASS: linear-growth integral left inverses {1: 240, 2: 128}
+PASS: centered complementary residues, 5*Q bound, doubled-column negative controls 368
+Largest observed max-entry(U)/Q (rounded): 2.0
+PASS: native theorem cone (unaltered upstream imports), axiom checks, exact replays.
+End UTC: 2026-12-30T09:47:38Z
+PASS: clean invocation completed without --resume
+
+Final native theorem axiom reports:
+'Arithmon.ChargedOctonions.NativeFirstWorldHeight.asMap_mor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmon.ChargedOctonions.NativeFirstWorldHeight.action_mor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmon.ChargedOctonions.NativeFirstWorldHeight.action_trace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Arithmon.ChargedOctonions.NativeFirstWorldHeight.action_contraction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Arithmon.ChargedOctonions.NativeFirstWorldHeight.trace_height_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Arithmon.ChargedOctonions.NativeFirstWorldHeight.matrix_height_exact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Arithmon.ChargedOctonions.NativeFirstWorldHeight.charge_necessary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Arithmon.ChargedOctonions.NativeFirstWorldHeight.charge_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmon.ChargedOctonions.NativeFirstWorldHeight.trace_height_exact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Arithmon.ChargedOctonions.NativeFirstWorldHeight.zero_height_of_neutral_charge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Arithmon.ChargedOctonions.NativeFirstWorldHeight.native_charge_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Arithmon.ChargedOctonions.NativeFirstWorldHeight.native_graph_height' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+SHA-256 of all 39 compiled Lean source files (checkout and workspace matched):
+37a6184dd77ef1c7cb1d0aa2b8f22aa1adcc5a9ad47a120aee9d65f554709bf6  Arithmon/ChargedOctonions/FiniteCertificate.lean
+c63ab81c32c663828fecaa1dec1d87a9d18ff13e1f4ea183589170a7a0ab3a47  Arithmon/ChargedOctonions/MatrixWitness.lean
+75c18a6fcf8d571a0d02f555b38c6ee9b543d6a32bf22c467c53b002e0f7411c  Arithmon/ChargedOctonions/TraceConjugacyCertificate.lean
+8f8849f606b1312322f30b31976b90d2fe9a3c10b7e75d596df471a9704a0c17  Arithmon/ChargedOctonions/ScalarContraction.lean
+9b53213a87296210e2311332fb257cf0079769ec3360ff35885bf46a08be5743  Arithmon/ChargedOctonions/WitnessTraceContraction.lean
+e0d540fd9c1afa3e92f1dd81cbae93489e291ed4fd53b9ad593991d72388b795  Arithmon/ChargedOctonions/MatrixTraceBridge.lean
+6290d8e6f5569c7beed9af921f08bdd30e0ee594e796c99a25e3dd72a749f043  Arithmon/ChargedOctonions/RationalTraceBridge.lean
+022b667d55507e54044e1296f561167ad33f2caa6a8cf6cbb6e1dcbd31367a8f  Arithmon/ChargedOctonions/TraceArchBound.lean
+4a4b362fe870bfa43181f43770888ad0d90babff9f284e48d6ce9162175abf1e  Arithmon/ChargedOctonions/RationalPlaceBounds.lean
+e396bb0e07c7b6d082c2e98d751c66c83619d31eba8f195e1b34b6159ab5f5b6  Arithmon/ChargedOctonions/FactorialSizeBounds.lean
+9cde458d4fa3038901d4727f36d166b6aaaf24073432a21f4e1fd82d5c3e028b  Arithmon/ChargedOctonions/ScalarSizeBounds.lean
+d016a537132e8a86d5dfb89d840920a00508109d51f6e70c02ee28f43c685234  Arithmon/ChargedOctonions/TraceSequenceBounds.lean
+936ce5841191547ad12c94456b0954cfdf5d57a6e50ceffe57921b4d0e11eede  Arithmon/ChargedOctonions/StaticSizeBounds.lean
+142f9168b9eec5e31011e1f05f830d6cd19f8fd343011f6eaf4b3e1b175c5ff3  GaussianModel/Foundations/LinearAlgebra/Basic.lean
+9640ce798ed09ff0e79042d3ab78cba0da1daf26ce6db95d0b702c2b1441c235  GaussianModel/Foundations/LinearAlgebra/Lattice.lean
+98462bdf0aa876088cd50d5f31fc5ec9422ff672d0dae2f6cd86017292ff7374  GaussianModel/Foundations/LinearAlgebra/Rank.lean
+6cb8ba1d3ed124ce17a66fcea3f6bc073277fafaca60cbee7fab7e769cceb9cf  GaussianModel/Foundations/LinearAlgebra/Homomorphisms.lean
+32b17fa08ec5bdd2d1a2ea53bf284c6d29fa160c47b6fff2e474224b1ca3d312  GaussianModel/Foundations/Defs/TensorSubobjectAxioms.lean
+d3efad3b929ff7f51bb65dc8b3655ad14b2d5a63df7614bc99351f8431b19b64  GaussianModel/Foundations/Flow/Defs.lean
+c894925d6201887f00f05d25a3af59c33ebf165b94416bcb0b1019a53a29af00  GaussianModel/Foundations/Flow/HaarVolume.lean
+5f142bd3538d7686b1431b26a4babb59d6d56368652d5b08f358af26b4bc8e91  GaussianModel/Foundations/Defs/Code.lean
+59084820092a6da7b722973be52cb82ba32b6326b5caa54d0c9034d911564d4f  GaussianModel/Foundations/ChargedBits/LargeMatrices.lean
+e5578d012de55183d351048b3e3f05daff01110cfddde200a01b34c777ffdee2  GaussianModel/Foundations/Defs/FactorExchange.lean
+c9226da900764e3e1435471fecb4a821c458f997b2eeaa1a1b77294f3a4b0038  GaussianModel/Foundations/Flag/Defs.lean
+5a5def6ac23c3ff24339f12b254be7449e478453a649c1631a60333913db3042  GaussianModel/Foundations/ChargedBits/Defs.lean
+f74a9c73c7deca85040be5a6805dee4bd5847f7230f2b2d1c015f1061c7430e8  GaussianModel/Foundations/ChargedBits/InitialAction.lean
+6fd64a3901a58491f5fad88f8e8a61a48a90a778146d3084b286f443f76b0908  GaussianModel/Foundations/Slopes/Height.lean
+1b4212957dee0b0e6b5edbfb3122c6eeff0c4569e68f7a47a9d549a97f5a56b5  GaussianModel/Foundations/Slopes/Degree.lean
+9f2e0c34a9ba7f289b81c9390b6d5479e610b69144214da5b05618b5b17e1547  GaussianModel/Foundations/Classes/GeneratedClasses.lean
+2ed8fad43fe262703f26167228d4312a0a7a34f5bd7de454c7c36f89d8fc336a  GaussianModel/Foundations/Classes/IntegerMatrices.lean
+33b6d24a5a9da6028600e94f2a553109bda14c06ea8d540d9cffc0c65830b91d  GaussianModel/Foundations/Classes/DirectSums.lean
+c88532b57521d6d9264b20b1cd9888680d791a2d1caeeaada21b112fc60aa9a5  GaussianModel/Foundations/Classes/Metric.lean
+f7838b8eac5db2f858d4d00cd005533e406b9413dd3d0baa7f7ce9e9bdfce58d  GaussianModel/Foundations/Classes/PartialEmbeddings.lean
+432fe2199690eaef19c951e0326f47e7ceda6f8adf5f94ec5d0282d910edcb14  GaussianModel/Foundations/Classes/LinearRelations.lean
+b9075fd0710cdafa42f0f77977400e1f4862a272b50953c1fc3e926799747330  GaussianModel/Foundations/Classes/GraphMaps.lean
+2c14af958726d8e09c7cdcb60e85b52c6bfa4a0416f3442e2d8e907385e17625  GaussianModel/Foundations/Slopes/Morphism.lean
+351601441670138c044c1cc4bbf7ac6f0375e86607dc57b1f286bee9b0d06c7c  Arithmon/ChargedOctonions/NativeLargeBridge.lean
+b3d07b235fdf0f9aeedc7b3363cbf05194154d77f8369c5b6d2a066141355cb5  Arithmon/ChargedOctonions/NativeGraphTransport.lean
+6efe172f537ed81c1240e22ab54251641ef15115f4a25746e4c32f13c377b25f  Arithmon/ChargedOctonions/NativeFirstWorldHeight.lean
+
+SHA-256 of the driver, replay sources and expected results:
+61b0012d1ee0db2f8090c5ccf7745b267f6513eb1f12d1ef2dc3bf0a857a3c37  Arithmon/ChargedOctonions/prepare_native_probe.py
+bde0f6f1b17aa56c8215b685fd1fa646632e77814c4fc8a9bb063c016309d216  Arithmon/ChargedOctonions/replay/gln_bounded_inverse_audit.py
+7b409f2681ec43b426ecd551c1a72200a293fc7891ad176e09d9c9b20e7f6bdd  Arithmon/ChargedOctonions/replay/gln_half_height_audit.py
+a8cd13bb14cf55b5bba7de4064d314d8102b1dee722d904d1d3e64ab2510b118  Arithmon/ChargedOctonions/replay/gln_trace_height_audit.py
+b547f4fe5ba1f358c693a3fc52c859ff44230c6ccc6104d4b4a1ad3696ccd305  Arithmon/ChargedOctonions/replay/height_growth.py
+aaf178d9e34674f69808894ba2e9d748b7ffc7c20efb259dfecb15fd67f70b7f  Arithmon/ChargedOctonions/replay/replay.py
+e3a6b5f5ec8fdae712f7404f760f74e925a8bd1971830c3b5851e5d3e7e6c8f6  Arithmon/ChargedOctonions/replay/results/gln_bounded_inverse_audit.log
+f94de4a2b4e12cf5f1f1c20d97797596ac16d02304eed974c2e6f9910917e4a0  Arithmon/ChargedOctonions/replay/results/gln_half_height_audit.log
+3d94da5bf1516f0746efeb4f5be1587c6769cdd9efde95c0f935ba0ac12e326f  Arithmon/ChargedOctonions/replay/results/gln_trace_height_audit.log
+ab399daf2ac317416ff45cc17b48f7be511ffea5e956795d4765e4136c523fcc  Arithmon/ChargedOctonions/replay/results/height_growth.json
+dc7979eccd22ae236eff89b479cade75e08565f18c78a41597c0a3946bd837e7  Arithmon/ChargedOctonions/reproduce.py
